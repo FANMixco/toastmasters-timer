@@ -234,6 +234,7 @@ function resetState() {
     wholeTime = 0;
     displayTimeLeft(wholeTime);
     lastColor = bgColors[selectedColor];
+    delete document.getElementById('controls').dataset.timerInk;
     document.body.style.background = lastColor;
     clappingStarted = false;
     setInitialValues();
@@ -267,12 +268,10 @@ function timer(seconds) { //counts time, takes seconds
             execAction(greenBgnCss, "green", 'min');
         } else if (counter >= average && counter < maximum) {
             yellow++;
-            document.body.style.background = yellowBgnCss;
             execAction(yellowBgnCss, "yellow", 'opt');
         } else if (counter >= maximum) {
             red++;
             execAction(redBgnCss, "red", 'max');
-            document.body.style.background = redBgnCss;
         }
         if (counter >= maximum + clappingTime) {
             if (!clappingStarted)
@@ -285,6 +284,7 @@ function timer(seconds) { //counts time, takes seconds
 
 function execAction(bgn, color, icon) {
     document.body.style.background = bgn;
+    document.getElementById('controls').dataset.timerInk = bgn === defRedCBBgn ? 'light' : 'dark';
     startBeep();
     startAlert();
     startVibrate();

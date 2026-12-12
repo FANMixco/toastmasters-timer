@@ -626,6 +626,12 @@ body {
     border-radius: 4px;
 }
 #controls button:disabled { opacity: .35; }
+/* Compensate for the dark theme's body inversion on timing backgrounds. */
+body:has(#controls[data-timer-ink]) { transition: none; }
+#controls[data-timer-ink] #remainTime { font-weight: 300; }
+#controls[data-timer-ink] button { color: #000; opacity: 1; }
+html:not(.dark-timer) #controls[data-timer-ink="light"],
+.dark-timer #controls[data-timer-ink="dark"] { filter: invert(100%); }
 #controls img {
     display: block;
     width: 68%;
@@ -968,6 +974,10 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     #bodyCustomTimes { width: min(100%, 640px); box-sizing: border-box; align-self: center; }
 }
 @media (horizontal-viewport-segments: 2) {
+    .ui-snackbar {
+        left: calc(env(viewport-segment-left 0 0) + env(viewport-segment-width 0 0) / 2);
+        max-width: calc(env(viewport-segment-width 0 0) - 24px);
+    }
     dialog.ui-dialog {
         right: calc(100vw - env(viewport-segment-right 0 0));
         left: env(viewport-segment-left 0 0);
@@ -975,6 +985,10 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     }
 }
 @media (vertical-viewport-segments: 2) {
+    .ui-snackbar {
+        bottom: calc(100dvh - env(viewport-segment-bottom 0 0) + 12px);
+        max-height: calc(env(viewport-segment-height 0 0) - 24px);
+    }
     dialog.ui-dialog {
         top: env(viewport-segment-top 0 0);
         bottom: calc(100dvh - env(viewport-segment-bottom 0 0));
