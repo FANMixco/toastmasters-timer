@@ -101,6 +101,7 @@
     "retainCustom": "Zachovat vlastní časy",
     "clapTime": "Mezi 15 s a 1:45 min.",
     "autoClean": "Automatické čištění každý den",
+    "showMeetingPanelOnLargeScreens": "Zobrazit panel schůzky na velkých obrazovkách",
     "saveTemplate": "Opravdu chcete uložit aktuální předem naplánovanou agendu jako šablonu?",
     "overwriteAgenda": "Ukončete schůzku, abyste přepsali naplánovaný program.",
     "saveCompleted": "Šablona byla uložena.",

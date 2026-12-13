@@ -430,16 +430,6 @@ th,
 	margin-top: -10px;
 }
 
-#imgRestart {
-	width: 2rem;
-	margin-top: -5px;
-}
-
-#imgStop {
-	width: 2rem;
-	margin-top: -8px;
-}
-
 #e-pointer {
 	transition: transform 0.7s;
 }
@@ -573,7 +563,7 @@ body {
     margin: 0;
     object-fit: contain;
 }
-#playControl {
+#circleCntrls {
     grid-area: dial;
     display: grid;
     min-width: 0;
@@ -591,67 +581,107 @@ body {
     #innerPlayContainer { --dial-size: min(100cqw, 100cqh, var(--dial-limit)); }
 }
 .circle, .circle svg { display: block; width: 100%; height: 100%; }
+/* Timer controls from the Android and Windows frontend. */
 #controls {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+#circleCntrls #controls {
+    --button-size: clamp(48px, calc(var(--dial-size) * .24), 128px);
+    --glyph-size: clamp(20px, calc(var(--dial-size) * .125), 80px);
     inset: 0;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: calc(var(--dial-size) * .025);
+    width: 100%;
+    transform: none;
+}
+#circleCntrls #controls.contestMode {
+    --glyph-size: clamp(26px, calc(var(--dial-size) * .21), 132px);
 }
 #remainTime {
+    font-size: clamp(26px, calc(var(--dial-size) * .18), 115px);
+    line-height: 1.05;
     margin: 0;
-    font-size: calc(var(--dial-size) * .163);
-    font-variant-numeric: tabular-nums;
-    line-height: 1;
+    white-space: nowrap;
 }
-#controls .row {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    justify-items: center;
-    width: 67%;
-    margin: 0;
-}
-#controls .row::after { display: none; }
-#controls .column { float: none; width: auto; }
-#controls button {
-    --control-size: max(44px, calc(var(--dial-size) * .155));
-    display: grid;
-    box-sizing: border-box;
-    place-items: center;
-    width: var(--control-size);
-    height: var(--control-size);
-    margin: 0;
-    padding: 0;
-    border-radius: 4px;
-}
-#controls button:disabled { opacity: .35; }
 /* Compensate for the dark theme's body inversion on timing backgrounds. */
 body:has(#controls[data-timer-ink]) { transition: none; }
 #controls[data-timer-ink] #remainTime { font-weight: 300; }
-#controls[data-timer-ink] button { color: #000; opacity: 1; }
+#controls[data-timer-ink] #ctrlOpts button { color: #000; opacity: 1; }
 html:not(.dark-timer) #controls[data-timer-ink="light"],
 .dark-timer #controls[data-timer-ink="dark"] { filter: invert(100%); }
-#controls img {
-    display: block;
-    width: 68%;
-    height: 68%;
+#ctrlOpts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    width: min(79%, 400px);
+    margin: 0 auto;
+}
+#ctrlOpts::after { display: none; }
+#controls.contestModeOff #ctrlOpts {
+    --button-size: clamp(48px, calc(var(--dial-size) * .175), 84px);
+    --control-gap: clamp(4px, calc(var(--dial-size) * .012), 8px);
+    width: calc(3 * var(--button-size) + 2 * var(--control-gap));
+    column-gap: var(--control-gap);
+    margin-top: calc(5px - (var(--button-size) - var(--glyph-size)) / 2);
+}
+#ctrlOpts .column { width: 100%; min-width: 0; display: grid; justify-items: center; }
+#ctrlOpts button {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--button-size);
+    height: var(--button-size);
     margin: 0;
-    object-fit: contain;
+    padding: 0;
 }
-#controls .play::before, #controls .pause::after {
+#controls #ctrlOpts button:disabled { opacity: .35; }
+#ctrlOpts img { display: block; width: var(--glyph-size); height: var(--glyph-size); margin: 0; }
+#ctrlOpts #imgStop { width: calc(var(--glyph-size) * 1.12); height: calc(var(--glyph-size) * 1.12); }
+/* Match the regular Restart to Stop and keep the arrow the same size when crossed out. */
+#ctrlOpts #imgRestart {
+    width: calc(var(--glyph-size) * .694);
+    height: calc(var(--glyph-size) * .694);
+    transform: translateY(7.15%);
+}
+#ctrlOpts .play::before, #ctrlOpts .pause::after {
     position: static;
-    width: 70%;
-    height: 70%;
+    display: block;
+    width: var(--glyph-size);
+    height: var(--glyph-size);
     border: 0;
+    border-radius: 0;
     background: currentColor;
-    content: '';
 }
-#controls .play::before { clip-path: polygon(12% 0, 96% 50%, 12% 100%); }
-#controls .pause::after { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
-#controls.contestMode, #controls.contestModeOff { transform: none; }
-#controls.contestMode .row { width: 78%; }
-#controls.contestMode button { --control-size: max(44px, calc(var(--dial-size) * .22)); }
+#ctrlOpts .play::before { clip-path: polygon(22% 12%, 84% 50%, 22% 88%); }
+#ctrlOpts .pause::after {
+    background: linear-gradient(to right, transparent 22%, currentColor 22% 41%, transparent 41% 59%, currentColor 59% 78%, transparent 78%);
+    clip-path: inset(14% 0);
+}
+#controls.contestMode #ctrlOpts .play::before,
+#controls.contestMode #ctrlOpts .pause::after { transform: scale(1.38); }
+#ctrlOpts .play::before, #ctrlOpts .pause::after { content: ""; }
+@media (min-width: 660px) and (min-aspect-ratio: 6/5), (min-width: 500px) and (max-height: 450px) and (min-aspect-ratio: 4/3) {
+    #controls.contestMode #ctrlOpts { width: clamp(min(79%, 400px), 74%, 1200px); }
+}
+@media (min-width: 600px) and (orientation: portrait) {
+    #controls.contestMode #ctrlOpts { width: min(79%, 500px); }
+}
+@media (min-width: 1600px) and (min-height: 850px) and (min-aspect-ratio: 6/5) {
+    #circleCntrls #controls {
+        --button-size: clamp(112px, calc(var(--dial-size) * .225), 320px);
+        --glyph-size: clamp(76px, calc(var(--dial-size) * .125), 200px);
+    }
+    #circleCntrls #controls.contestMode { --glyph-size: clamp(132px, calc(var(--dial-size) * .21), 320px); }
+    #controls.contestModeOff #ctrlOpts {
+        --button-size: clamp(108px, calc(var(--dial-size) * .15), 240px);
+        --control-gap: clamp(8px, .42vw, 18px);
+    }
+    #remainTime { font-size: clamp(108px, calc(var(--dial-size) * .18), 288px); }
+}
 #footerApp {
     grid-area: footer;
     position: static;
@@ -673,8 +703,6 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
         padding-inline: max(12px, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
     }
     .timer-setup { width: min(100%, max(720px, 40vw)); }
-    #controls .row { width: 75%; }
-    #controls.contestMode .row { width: 82%; }
 }
 @media (horizontal-viewport-segments: 2) {
     #superContainer {
@@ -831,11 +859,37 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     margin: 0;
 }
 #divSpeakers { min-height: 0; overflow: auto; }
-#tblResults { font-size: min(1em, 25px); }
-#tblResults th, #tblResults td { padding-inline: clamp(6px, 1.5vw, 24px); }
-#tblResults :is(th.minSizeCol, td.tdDel) { width: 24px; text-align: center; }
+#tblResults {
+    font-family: var(--control-font, Roboto, Helvetica, Arial, sans-serif);
+    font-size: var(--dialog-body, max(16px, 1rem));
+    line-height: 1.4;
+    background: var(--dialog-surface, #fff);
+    border-color: color-mix(in srgb, currentColor 20%, transparent);
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: none;
+}
+#tblResults :is(th, td) { vertical-align: middle; }
+#tblResults th {
+    padding: 0 18px;
+    font-weight: 400;
+    font-size: inherit;
+    line-height: inherit;
+    background: var(--dialog-bar, #fff);
+}
+#tblResults td {
+    padding: 12px 18px;
+    border: 0;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+#tblResults :is(th, td):first-of-type { padding-left: 24px; }
+#tblResults :is(th, td):last-of-type { padding-right: 24px; }
+#tblResults :is(th.minSizeCol, td.tdDel) { width: 40px; padding-inline: 4px; text-align: center; }
 #tblResults td.tdDel { height: auto; }
-#tblResults td { border-bottom: 1px solid #8885; }
+@media (min-width: 1600px) and (min-height: 850px) and (min-aspect-ratio: 6/5) {
+    #tblResults, #tblResults th { font-size: var(--dialog-body, clamp(18px, 1.16vw, 44px)); line-height: 1.3; }
+    #tblResults :is(th, td) { height: clamp(54px, 2.75vw, 108px); padding-block: .4em; }
+}
 
 #customTimes { --dialog-width: calc(var(--dialog-body) * 30); }
 #divCustom { margin-bottom: 12px; }
@@ -1010,7 +1064,7 @@ button:focus-visible, #cmbSpeechType:focus-visible {
         row-gap: 0;
     }
     .timer-setup { align-self: start; }
-    #playControl { margin-block: 8px; }
+    #circleCntrls { margin-block: 8px; }
     #footerApp {
         grid-area: 1 / 1;
         align-self: end;

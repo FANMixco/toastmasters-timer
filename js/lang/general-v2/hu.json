@@ -101,6 +101,7 @@
     "retainCustom": "Egyéni idők megtartása",
     "clapTime": "15 másodperc és 1:45 perc között",
     "autoClean": "Automatikus tisztítás minden nap",
+    "showMeetingPanelOnLargeScreens": "Az ülés paneljének megjelenítése nagy képernyőkön",
     "saveTemplate": "Biztosan sablonként szeretné tárolni az aktuális előre tervezett napirendet?",
     "overwriteAgenda": "Az ütemezett napirend felülbírálásához fejezze be az ülést.",
     "saveCompleted": "A sablon elmentve.",

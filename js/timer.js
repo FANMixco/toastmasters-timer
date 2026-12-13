@@ -186,7 +186,7 @@ function checkMode() {
         document.getElementById('remainTime').classList.add('hideTime');
         document.getElementById('controls').classList.add('contestMode');
     } else {
-        document.getElementById('remainTime').classList.remove('contestMode');
+        document.getElementById('controls').classList.remove('contestMode');
         document.getElementById('controls').classList.remove('hideTime');
         document.getElementById('remainTime').classList.add('showTime');
         document.getElementById('controls').classList.add('contestModeOff');
@@ -248,7 +248,7 @@ function resetState() {
     disableLinks(false);
     isStopped = true;
     isPaused = false;
-    imgRestart.src = "img/icons-svg/restart.svg";
+    imgRestart.src = "img/icons-svg/restart-off.svg";
     timeLeft = 0;
     currentState = 1;
     browserChangeFavIcon('');
@@ -342,6 +342,7 @@ function pauseTimer() {
     }
 
     btnRestart.disabled = !isPaused;
+    imgRestart.src = isPaused ? "img/icons-svg/restart.svg" : "img/icons-svg/restart-off.svg";
     if (!isPaused) {
         const sponsor = document.getElementById('bmc-wbtn');
         fade.to(document.getElementById('divSpeechType'), fastTransition, 0.1);

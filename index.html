@@ -72,7 +72,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/loading.min.css" />
     <link rel="stylesheet" type="text/css" href="browserSpecific/css/dialog-polyfill.min.css" />
 
-    <link rel="stylesheet" href="css/timer.min.css?v=material-components-4" />
+    <link rel="stylesheet" href="css/timer.min.css?v=restart-arrow-scale-20261213" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js"></script>
@@ -163,7 +163,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 <label class="ui-textfield__label" for="txtSpeaker" data-tag="pMember"></label>
             </div>
         </div>
-        <div id="playControl">
+        <div id="circleCntrls">
             <div id="innerPlayContainer">
                 <div class="circle">
                     <svg width="300" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
@@ -180,10 +180,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 </div>
                 <div id="controls">
                     <div id="remainTime" class="display-remain-time">00:00:00</div>
-                    <div class="row">
+                    <div id="ctrlOpts" class="row">
                         <div class="column">
                             <button aria-label='reset' class="btnAction" id="btnRestart" disabled><img
-                                    src="img/icons-svg/restart.svg" alt="restart" id="imgRestart" height="32"
+                                    src="img/icons-svg/restart-off.svg" alt="restart" id="imgRestart" height="32"
                                     width="32" /></button>
                         </div>
                         <div class="column">
@@ -622,7 +622,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="js/db/dbHandler.min.js?v=material-components-1"></script>
     <script src="js/functions/genericActions.min.js?v=material-components-1"></script>
     <script src="js/lib/ua-parser.min.js"></script>
-    <script src="js/timer.min.js?v=material-components-3"></script>
+    <script src="js/timer.min.js?v=shared-timer-controls-20261213"></script>
     <script src="js/lib/extras.min.js"></script>
 
     <!--script type="module">

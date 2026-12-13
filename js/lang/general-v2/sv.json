@@ -101,6 +101,7 @@
     "retainCustom": "Behåll anpassade tider",
     "clapTime": "Mellan 15s och 1:45 min",
     "autoClean": "Autostädning varje dag",
+    "showMeetingPanelOnLargeScreens": "Visa mötespanelen på stora skärmar",
     "saveTemplate": "Är du säker på att du vill lagra den aktuella förplanerade agendan som en mall?",
     "overwriteAgenda": "Avsluta mötet för att åsidosätta den schemalagda dagordningen.",
     "saveCompleted": "Mallen sparades.",

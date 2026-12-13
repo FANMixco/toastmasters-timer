@@ -101,6 +101,7 @@
     "retainCustom": "Păstrați orele personalizate",
     "clapTime": "Între 15s și 1:45 minute",
     "autoClean": "Curăță automat în fiecare zi",
+    "showMeetingPanelOnLargeScreens": "Afișează panoul întâlnirii pe ecrane mari",
     "saveTemplate": "Sunteți sigur că doriți să stocați agenda curentă preplanificată ca șablon?",
     "overwriteAgenda": "Încheiați întâlnirea pentru a anula ordinea de zi programată.",
     "saveCompleted": "Șablonul a fost salvat.",

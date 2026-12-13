@@ -101,6 +101,7 @@
     "retainCustom": "Conservar tiempos personalizados",
     "clapTime": "Entre 15 s y 1:45 min",
     "autoClean": "Limpieza automática todos los días",
+    "showMeetingPanelOnLargeScreens": "Mostrar el panel de la reunión en pantallas grandes",
     "saveTemplate": "¿Desea guardar la agenda preplanificada actual como plantilla?",
     "overwriteAgenda": "Finalice la reunión para sobrescribir la agenda planificada.",
     "saveCompleted": "La plantilla se guardó.",

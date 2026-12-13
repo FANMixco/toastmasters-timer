@@ -101,6 +101,7 @@
     "retainCustom": "Aangepaste tijden behouden",
     "clapTime": "Tussen 15s en 1:45 min.",
     "autoClean": "Elke dag automatisch opschonen",
+    "showMeetingPanelOnLargeScreens": "Vergaderpaneel op grote schermen weergeven",
     "saveTemplate": "Weet u zeker dat u de huidige vooraf geplande agenda als sjabloon wilt opslaan?",
     "overwriteAgenda": "Beëindig de vergadering om de geplande agenda te negeren.",
     "saveCompleted": "De sjabloon is opgeslagen.",
