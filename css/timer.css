@@ -641,10 +641,10 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 #controls #ctrlOpts button:disabled { opacity: .35; }
 #ctrlOpts img { display: block; width: var(--glyph-size); height: var(--glyph-size); margin: 0; }
 #ctrlOpts #imgStop { width: calc(var(--glyph-size) * 1.12); height: calc(var(--glyph-size) * 1.12); }
-/* Match the regular Restart to Stop and keep the arrow the same size when crossed out. */
+/* Balance the open Restart arrow against Stop with the same scale in both Restart states. */
 #ctrlOpts #imgRestart {
-    width: calc(var(--glyph-size) * .694);
-    height: calc(var(--glyph-size) * .694);
+    width: calc(var(--glyph-size) * .7634);
+    height: calc(var(--glyph-size) * .7634);
     transform: translateY(7.15%);
 }
 #ctrlOpts .play::before, #ctrlOpts .pause::after {
