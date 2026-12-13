@@ -25,7 +25,7 @@ function dbConn() {
             clearTimetable();
         else {
             let transaction = db.transaction(["timeTable"], "readonly").objectStore("timeTable").count();
-            transaction.onsuccess = function() {
+            transaction.onsuccess = () => {
                 if (transaction.result === 0)
                     restoreData();
             };
@@ -33,7 +33,7 @@ function dbConn() {
     };
 
     //Create tables
-    request.onupgradeneeded = function(evt) {
+    request.onupgradeneeded = (evt) => {
         let objectStore = evt.currentTarget.result.createObjectStore("timeTable", { keyPath: "id", autoIncrement: true });
         objectStore.createIndex("member", "member", { unique: false });
         objectStore.createIndex("role", "role", { unique: false });
@@ -56,7 +56,7 @@ function initializeDB(currentVersion, latestVersion) {
 
 function clearTimetable() {
     var objectStoreRequest = db.transaction(["timeTable"], "readwrite").objectStore("timeTable").clear();
-    objectStoreRequest.onsuccess = function() {
+    objectStoreRequest.onsuccess = () => {
         saveData();
     };
 }
@@ -105,7 +105,7 @@ function saveData() {
     let transaction = db.transaction(["timeTable"], "readwrite").objectStore("timeTable").openCursor();
 
     let data = [];
-    transaction.onsuccess = function(evt) {
+    transaction.onsuccess = (evt) => {
         let cursor = evt.target.result;
         if (cursor) {
             data.push(JSON.stringify(cursor.value));
