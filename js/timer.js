@@ -901,7 +901,8 @@ function insertIAd() {
     // Set the attributes for the script element
     script.async = true;
     script.setAttribute('data-cfasync', 'false');
-    script.src = '//thubanoa.com/1?z=7667293';
+    script.dataset.zone = '12486976';
+    script.src = 'https://al5sm.com/tag.min.js';
 
     // Append the script to the head or body
     document.body.appendChild(script);
