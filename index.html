@@ -35,7 +35,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, user-scalable=no">
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, interactive-widget=resizes-visual">
     <meta name="description" content="The top-rated Toastmasters timer for your club meetings. Simple, fast, and accurate timing for speeches and table topics. Available as a PWA.">
     <meta name="keywords"
         content="Timer,Stopwatch,Material Design,HTML,CSS,JavaScript,Toastmasters,The Leader Ship,Lodz,Poland,Polska,Easter Egg,Android,iOS,PWA,Windows 10,Windows 11,Federico Navarrete,Spain,India, España,Madrid,El Salvador">
@@ -72,7 +72,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/loading.min.css" />
     <link rel="stylesheet" type="text/css" href="browserSpecific/css/dialog-polyfill.min.css" />
 
-    <link rel="stylesheet" href="css/timer.min.css?v=footer-20261213" />
+    <link rel="stylesheet" href="css/timer.min.css?v=android-dialog-controls-20261214" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js"></script>
@@ -207,11 +207,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     </div>
     <dialog class="ui-dialog" id="timeTable" aria-labelledby="titleMeeting">
         <header class="dialog-header" tabindex="-1" autofocus>
-            <button class="dialog-close-icon" type="button" aria-label="Close"><img src="img/icons-svg/close.svg" width="18" height="18" alt=""></button>
+            <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" id="titleMeeting"></h2>
         </header>
         <div class="ui-dialog__content">
-            <div class="results-toolbar">
+            <div class="agenda-actions">
                 <button aria-label='choose multiple' id="btnMultiple" type="button" class="btnPopUp"><img
                         src="img/icons-svg/checkbox-outline.svg" loading="lazy" id="imgMultiple" class="timetable-icons"
                         height="26" width="24" alt="multiple" /></button>
@@ -271,7 +271,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     </dialog>
     <dialog class="ui-dialog" id="aboutDialog" aria-labelledby="about-tab">
         <header class="dialog-header" tabindex="-1" autofocus>
-            <button class="dialog-close-icon" type="button" aria-label="Close"><img src="img/icons-svg/close.svg" width="18" height="18" alt=""></button>
+            <button class="dialog-close-icon" type="button" aria-label="Close"></button>
         </header>
         <main class="ui-layout__content">
             <div class="ui-tabs">
@@ -545,7 +545,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     </dialog>
     <dialog class="ui-dialog" id="customTimes" aria-labelledby="custom-title">
         <header class="dialog-header" tabindex="-1" autofocus>
-            <button class="dialog-close-icon" type="button" aria-label="Close"><img src="img/icons-svg/close.svg" width="18" height="18" alt=""></button>
+            <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" id="custom-title" data-tag="opt12"></h2>
         </header>
         <div class="ui-dialog__content" id="bodyCustomTimes">
