@@ -685,11 +685,28 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 #footerApp {
     grid-area: footer;
     position: static;
+    box-sizing: border-box;
     width: 100%;
     margin: 0;
+    padding-inline: 16px;
     text-align: center;
-    font-size: clamp(12px, 1vw, 21px);
+    font-size: 1rem;
     line-height: 1.4;
+}
+@media (orientation: landscape) and (min-height: 451px) {
+    #footerApp { grid-column: 1 / -1; }
+}
+@media (horizontal-viewport-segments: 2) {
+    #footerApp { grid-area: footer; }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+    #footerApp { font-size: 11px; }
+}
+@media (min-width: 600px) and (min-height: 1100px) and (orientation: portrait) {
+    #footerApp { padding-block: 8px 12px; font-size: clamp(15px, 1.9vw, 17px); line-height: 1.45; }
+}
+@media (min-width: 1600px) and (min-height: 850px) and (min-aspect-ratio: 6/5) {
+    #footerApp { padding-block: .6em; font-size: clamp(16px, .75vw, 29px); line-height: 1.35; }
 }
 .dark-timer { --timer-accent: #7f343b; }
 @media (orientation: landscape) {

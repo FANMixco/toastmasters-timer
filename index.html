@@ -72,7 +72,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/loading.min.css" />
     <link rel="stylesheet" type="text/css" href="browserSpecific/css/dialog-polyfill.min.css" />
 
-    <link rel="stylesheet" href="css/timer.min.css?v=restart-optical-size-20261213" />
+    <link rel="stylesheet" href="css/timer.min.css?v=footer-20261213" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js"></script>
@@ -202,9 +202,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <span data-tag="copyright1"></span><a rel='noreferrer' class="externalLinks" target="_blank"
                 href="https://federiconavarrete.com">Federico Navarrete</a><span data-tag="copyright2"></span><a
                 rel='noreferrer' class="externalLinks" target="_blank" href="https://bit.ly/3uK4lKI">The Leader Ship
-                Toastmasters</a><span id='spanCopyright3' data-tag="copyright3"></span>. <a rel='noreferrer'
-                class="externalLinks" href="https://github.com/sponsors/FANMixco" target="_blank"><span id='sponsorUs'
-                    data-tag="sponsorUs"></span></a>.
+                Toastmasters</a><span id='spanCopyright3' data-tag="copyright3"></span>.
         </footer>
     </div>
     <dialog class="ui-dialog" id="timeTable" aria-labelledby="titleMeeting">
@@ -647,6 +645,48 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         data-id="fanmixco" data-description="Support me on Buy me a coffee!"
         data-message="Empower me to improve this incredible app! Buy me a coffee!" data-color="#5F7FFF"
         data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+    <script>
+        (() => {
+            const footer = document.getElementById('footerApp');
+            const gap = 12;
+            const watchWidget = new MutationObserver(connectWidget);
+            watchWidget.observe(document.body, { childList: true, subtree: true });
+            connectWidget();
+
+            function connectWidget() {
+                const button = document.getElementById('bmc-wbtn');
+                if (!button) return;
+                watchWidget.disconnect();
+
+                const originalBottom = button.style.getPropertyValue('bottom');
+                const originalPriority = button.style.getPropertyPriority('bottom');
+                const margin = parseFloat(getComputedStyle(button).bottom) || 18;
+                const update = () => {
+                    const buttonBounds = button.getBoundingClientRect();
+                    const footerBounds = footer.getBoundingClientRect();
+                    const current = parseFloat(getComputedStyle(button).bottom);
+                    if (!Number.isFinite(current)) return;
+                    const restingBottom = buttonBounds.bottom + current - margin;
+                    const restingTop = restingBottom - buttonBounds.height;
+                    const overlaps = buttonBounds.left < footerBounds.right && buttonBounds.right > footerBounds.left &&
+                        restingTop < footerBounds.bottom + gap && restingBottom > footerBounds.top - gap;
+                    const next = overlaps ? Math.ceil(margin + restingBottom - footerBounds.top + gap) : margin;
+                    if (next === current) return;
+                    button.style.setProperty('bottom', next === margin ? originalBottom : next + 'px',
+                        next === margin ? originalPriority : 'important');
+                };
+                new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ['style'] });
+                if ('ResizeObserver' in window) {
+                    const observer = new ResizeObserver(update);
+                    observer.observe(footer);
+                    observer.observe(button);
+                }
+                window.addEventListener('resize', update);
+                window.visualViewport?.addEventListener('resize', update);
+                update();
+            }
+        })();
+    </script>
 </body>
 
 </html>
