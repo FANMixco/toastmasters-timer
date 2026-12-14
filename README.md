@@ -15,8 +15,6 @@ Feel free to level up your meetings using it anywhere at any time in all your me
 
 Do you need some extra ideas on how to use it with [Prezi Video][4]? Check my [YouTube Channel Series][5] and empower your meetings to a New Level ⏫! 
 
-**This edition is based on the feedback provided by multiple contributors from all over the world for one year (Jan 2018 to Jan 2019).**
-
 ![toastmasters](https://i.sstatic.net/TFTH7.jpg)
 
 This App provides you with different options, for example:
