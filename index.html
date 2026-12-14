@@ -72,7 +72,23 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/loading.min.css" />
     <link rel="stylesheet" type="text/css" href="browserSpecific/css/dialog-polyfill.min.css" />
 
-    <link rel="stylesheet" href="css/timer.min.css?v=android-dialog-controls-20261214" />
+    <script>
+        (() => {
+            const touch = window.matchMedia('(any-pointer: coarse)');
+            const orientation = window.screen.orientation;
+            function syncTouchOrientation() {
+                const portrait = orientation?.type?.startsWith('portrait') ??
+                    (typeof window.orientation === 'number' ? window.orientation % 180 === 0 :
+                        window.screen.height >= window.screen.width);
+                document.documentElement.classList.toggle('touch-portrait', touch.matches && portrait);
+            }
+            syncTouchOrientation();
+            touch.addEventListener?.('change', syncTouchOrientation);
+            if (orientation?.addEventListener) orientation.addEventListener('change', syncTouchOrientation);
+            else window.addEventListener('resize', syncTouchOrientation);
+        })();
+    </script>
+    <link rel="stylesheet" href="css/timer.min.css?v=portrait-keyboard-20261214" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js"></script>
@@ -649,14 +665,22 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         (() => {
             const footer = document.getElementById('footerApp');
             const gap = 12;
+            let widget;
+            let disconnectPositioning;
             const watchWidget = new MutationObserver(connectWidget);
             watchWidget.observe(document.body, { childList: true, subtree: true });
             connectWidget();
 
             function connectWidget() {
-                const button = document.getElementById('bmc-wbtn');
+                const buttons = [...document.querySelectorAll('#bmc-wbtn')];
+                const button = buttons.includes(widget) ? widget : buttons[0];
+                for (const duplicate of buttons) {
+                    if (duplicate !== button) duplicate.remove();
+                }
+                if (button === widget) return;
+                disconnectPositioning?.();
+                widget = button;
                 if (!button) return;
-                watchWidget.disconnect();
 
                 const originalBottom = button.style.getPropertyValue('bottom');
                 const originalPriority = button.style.getPropertyPriority('bottom');
@@ -675,14 +699,20 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                     button.style.setProperty('bottom', next === margin ? originalBottom : next + 'px',
                         next === margin ? originalPriority : 'important');
                 };
-                new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ['style'] });
-                if ('ResizeObserver' in window) {
-                    const observer = new ResizeObserver(update);
-                    observer.observe(footer);
-                    observer.observe(button);
-                }
+                const styleObserver = new MutationObserver(update);
+                styleObserver.observe(button, { attributes: true, attributeFilter: ['style'] });
+                const sizeObserver = 'ResizeObserver' in window ? new ResizeObserver(update) : null;
+                sizeObserver?.observe(footer);
+                sizeObserver?.observe(button);
                 window.addEventListener('resize', update);
                 window.visualViewport?.addEventListener('resize', update);
+                disconnectPositioning = () => {
+                    styleObserver.disconnect();
+                    sizeObserver?.disconnect();
+                    window.removeEventListener('resize', update);
+                    window.visualViewport?.removeEventListener('resize', update);
+                    disconnectPositioning = undefined;
+                };
                 update();
             }
         })();

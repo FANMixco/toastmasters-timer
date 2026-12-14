@@ -694,13 +694,13 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
     line-height: 1.4;
 }
 @media (orientation: landscape) and (min-height: 451px) {
-    #footerApp { grid-column: 1 / -1; }
+    :where(html:not(.touch-portrait)) #footerApp { grid-column: 1 / -1; }
 }
 @media (horizontal-viewport-segments: 2) {
     #footerApp { grid-area: footer; }
 }
 @media (orientation: landscape) and (max-height: 450px) {
-    #footerApp { font-size: 11px; }
+    :where(html:not(.touch-portrait)) #footerApp { font-size: 11px; }
 }
 @media (min-width: 600px) and (min-height: 1100px) and (orientation: portrait) {
     #footerApp { padding-block: 8px 12px; font-size: clamp(15px, 1.9vw, 17px); line-height: 1.45; }
@@ -710,7 +710,14 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 }
 .dark-timer { --timer-accent: #7f343b; }
 @media (orientation: landscape) {
-    #superContainer {
+    /* A soft keyboard can make a portrait touch viewport shorter than it is wide. */
+    :where(html.touch-portrait) #superContainer {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        grid-template-rows: auto minmax(min(55vw, 240px), 1fr) auto;
+    }
+    :where(html:not(.touch-portrait)) #superContainer {
         --field-font: clamp(16px, 1.45vw, 42px);
         --field-height: clamp(44px, 4.6vw, 112px);
         --shortcut-size: clamp(48px, 5vw, 112px);
@@ -719,7 +726,7 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
         column-gap: clamp(12px, 4vw, 96px);
         padding-inline: max(12px, 4vw, env(safe-area-inset-left), env(safe-area-inset-right));
     }
-    .timer-setup { width: min(100%, max(720px, 40vw)); }
+    :where(html:not(.touch-portrait)) .timer-setup { width: min(100%, max(720px, 40vw)); }
 }
 @media (horizontal-viewport-segments: 2) {
     #superContainer {
@@ -730,8 +737,8 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
     }
 }
 @media (max-height: 360px) and (orientation: landscape) {
-    #superContainer { gap: 4px 12px; }
-    #options { margin-top: 8px; }
+    :where(html:not(.touch-portrait)) #superContainer { gap: 4px 12px; }
+    :where(html:not(.touch-portrait)) #options { margin-top: 8px; }
 }
 
 /* Compact dialogs and full-screen phone pages share the same title tokens. */
