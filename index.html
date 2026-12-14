@@ -665,22 +665,14 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         (() => {
             const footer = document.getElementById('footerApp');
             const gap = 12;
-            let widget;
-            let disconnectPositioning;
             const watchWidget = new MutationObserver(connectWidget);
             watchWidget.observe(document.body, { childList: true, subtree: true });
             connectWidget();
 
             function connectWidget() {
-                const buttons = [...document.querySelectorAll('#bmc-wbtn')];
-                const button = buttons.includes(widget) ? widget : buttons[0];
-                for (const duplicate of buttons) {
-                    if (duplicate !== button) duplicate.remove();
-                }
-                if (button === widget) return;
-                disconnectPositioning?.();
-                widget = button;
+                const button = document.getElementById('bmc-wbtn');
                 if (!button) return;
+                watchWidget.disconnect();
 
                 const originalBottom = button.style.getPropertyValue('bottom');
                 const originalPriority = button.style.getPropertyPriority('bottom');
@@ -699,20 +691,14 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                     button.style.setProperty('bottom', next === margin ? originalBottom : next + 'px',
                         next === margin ? originalPriority : 'important');
                 };
-                const styleObserver = new MutationObserver(update);
-                styleObserver.observe(button, { attributes: true, attributeFilter: ['style'] });
-                const sizeObserver = 'ResizeObserver' in window ? new ResizeObserver(update) : null;
-                sizeObserver?.observe(footer);
-                sizeObserver?.observe(button);
+                new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ['style'] });
+                if ('ResizeObserver' in window) {
+                    const observer = new ResizeObserver(update);
+                    observer.observe(footer);
+                    observer.observe(button);
+                }
                 window.addEventListener('resize', update);
                 window.visualViewport?.addEventListener('resize', update);
-                disconnectPositioning = () => {
-                    styleObserver.disconnect();
-                    sizeObserver?.disconnect();
-                    window.removeEventListener('resize', update);
-                    window.visualViewport?.removeEventListener('resize', update);
-                    disconnectPositioning = undefined;
-                };
                 update();
             }
         })();
