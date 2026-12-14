@@ -9,13 +9,11 @@
   </a>
 </p>
 
-The best [Toastmasters Timer][3] for your meetings, it's simple, fast, and accurate. It was developed by [Federico Navarrete][1] of **[The Leader Ship Toastmasters][2]** in Łódź, Poland.
+The best [Toastmasters Timer][3] for your meetings, it's simple, fast, and accurate. It was developed by [Federico Navarrete][1] from **[The Leader Ship Toastmasters][2]** in Łódź, Poland.
 
 Feel free to level up your meetings using it anywhere at any time in all your meetings!
 
 Do you need some extra ideas on how to use it with [Prezi Video][4]? Check my [YouTube Channel Series][5] and empower your meetings to a New Level ⏫! 
-
-**This edition is based on the feedback provided by multiple contributors from all over the world for one year (Jan 2018 to Jan 2019).**
 
 ![toastmasters](https://i.sstatic.net/TFTH7.jpg)
 
