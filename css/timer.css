@@ -55,9 +55,6 @@ a[disabled] {
 		color: black;
 		padding: 0px;
 	}
-	.btnClock {
-		left: calc(100% - 32px) !important;
-	}
 }
 
 @supports not (-webkit-overflow-scrolling: touch) {
@@ -65,9 +62,6 @@ a[disabled] {
 		font-size: xx-large;
 		text-align: center;
 		color: black;
-	}
-	.btnClock {
-		left: calc(100% - 28px) !important;
 	}
 }
 
@@ -104,18 +98,7 @@ a[disabled] {
 	width: 33.33%;
 }
 
-.columnClap {
-	float: left;
-	width: 50%;
-}
-
 .row:after {
-	content: "";
-	display: table;
-	clear: both;
-}
-
-.rowFull:after {
 	content: "";
 	display: table;
 	clear: both;
@@ -149,11 +132,6 @@ th,
 	margin: auto;
 }
 
-.rowFull {
-	padding-left: 5px;
-	margin: auto;
-}
-
 .hiddenObject {
 	display: none;
 }
@@ -164,15 +142,6 @@ th,
 
 .chkOpt {
 	padding-left: 0!important;
-}
-
-.hCustom {
-	margin: 24px 0 5px;
-	padding-top: 5px;
-}
-
-.customSections {
-	margin-top: -22px;
 }
 
 .fullscreen-dialog {
@@ -247,12 +216,6 @@ th,
 	height: 26px;
 	width: 24px;
 	margin-top: -4px;
-}
-
-.custom-icons-acts {
-	height: 26px;
-	width: 24px;
-	margin-top: -6px;
 }
 
 .timetable-icons {

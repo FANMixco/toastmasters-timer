@@ -16,7 +16,6 @@ const displayOutput = document.querySelector('.display-remain-time'),
     btnYesConfirm = document.getElementById('btnYesConfirm'),
     btnYesChanges = document.getElementById('btnYesChanges'),
     btnSave = document.getElementById('btnSave'),
-    btnSaveClap = document.getElementById('btnSaveClap'),
     btnAbout = document.getElementById('btnAbout'),
     imgClap = document.getElementById('imgClap'),
     imgRestart = document.getElementById('imgRestart'),
@@ -31,14 +30,11 @@ const displayOutput = document.querySelector('.display-remain-time'),
     dialogCustomTimes = document.getElementById('customTimes'),
     dialogEasterEgg = document.getElementById('easterEggDialog'),
     dialogAbout = document.getElementById('aboutDialog'),
-    dialogClapping = document.getElementById('clappingDialog'),
     txtSpeaker = document.getElementById('txtSpeaker'),
     txtCustom = document.getElementById('txtCustom'),
     txtMin = document.getElementById('txtMin'),
     txtAvg = document.getElementById('txtAvg'),
     txtMax = document.getElementById('txtMax'),
-    clapM = document.getElementById('clapM'),
-    clapS = document.getElementById('clapS'),
     cmbSpeechType = document.getElementById('cmbSpeechType'),
     btnEditCustom = document.getElementById('btnEditCustom'),
     remainTime = document.getElementById('remainTime'),
@@ -584,7 +580,6 @@ function invertColors() {
         setInvFilter(dialogCustomTimes, invert100);
         setInvFilter(memoryGameIframe, invert100);
         setInvFilter(dialogEasterEgg, invert100);
-        setInvFilter(dialogClapping, invert100);
         setInvFilter(speakers, invert100);
         setInvFilter(dialogAbout, invert100);
         setInvFilter(document.body, invert100);
@@ -593,7 +588,6 @@ function invertColors() {
         setBgd(dialogChanges, bgColors[2]);
         setBgd(dialogCustomTimes, bgColors[2]);
         setBgd(dialogTimeTable, bgColors[2]);
-        setBgd(dialogClapping, bgColors[2]);
     }
     else {
         currentInv = invert0;
@@ -604,7 +598,6 @@ function invertColors() {
         setInvFilter(dialogCustomTimes, invert0);
         setInvFilter(memoryGameIframe, invert0);
         setInvFilter(dialogEasterEgg, invert0);
-        setInvFilter(dialogClapping, invert0);
         setInvFilter(speakers, invert0);
         setInvFilter(dialogAbout, invert0);
         setInvFilter(document.body, invert0);
@@ -613,7 +606,6 @@ function invertColors() {
         setBgd(dialogChanges, bgColors[0]);
         setBgd(dialogCustomTimes, bgColors[0]);
         setBgd(dialogTimeTable, bgColors[0]);
-        setBgd(dialogClapping, bgColors[0]);
     }
 
     [].forEach.call(document.getElementsByClassName("noInvert"), (el) => {
@@ -758,9 +750,7 @@ btnBeep.addEventListener('click', (event) => {
 
 btnClap.addEventListener('click', (event) => {
     if (event.detail === 3) {
-        clapM.value = Math.floor(clappingTime / 60);
-        clapS.value = clappingTime % 60;
-        dialogClapping.showModal();
+        setNewTime(null, getTimeStamp(clappingTime), 105, true);
     } else {
         isClappingEnabled = !isClappingEnabled;
         setClappingImg();
@@ -769,13 +759,6 @@ btnClap.addEventListener('click', (event) => {
 });
 
 btnSave.addEventListener('click', saveChanges);
-
-btnSaveClap.addEventListener('click', () => {
-    clappingTime = Number(clapM.value) * 60 + Number(clapS.value);
-    dialogClapping.close();
-});
-
-dialogClapping.querySelector('.close').addEventListener('click', () => dialogClapping.close());
 
 btnTimeTable.addEventListener('click', countTimetable);
 

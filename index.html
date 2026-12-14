@@ -88,10 +88,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             else window.addEventListener('resize', syncTouchOrientation);
         })();
     </script>
-    <link rel="stylesheet" href="css/timer.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="css/timer.min.css?v=dialogs-2" />
     <link rel="stylesheet" href="css/native-ui.min.css?v=basic-layout-1" />
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=widget-4" />
-    <link rel="stylesheet" href="css/native-dialogs.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=dialogs-3" />
     <link rel="stylesheet" href="css/responsive.min.css?v=basic-layout-1" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
@@ -268,15 +268,15 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnCloseMeeting" type="button" class="ui-button close" data-tag="close"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="welcomeDialog" aria-labelledby="welcomeDialog-title">
-        <h2 class="ui-dialog__title" id="welcomeDialog-title" data-tag="stickMsgTitle" tabindex="-1" autofocus></h2>
-        <div class="ui-dialog__content">
+    <dialog class="ui-dialog centeredDialog" id="welcomeDialog" aria-labelledby="welcomeTtl">
+        <h4 class="ui-dialog__title" id="welcomeTtl" data-tag="stickMsgTitle"></h4>
+        <div class="ui-dialog__content" tabindex="-1" autofocus>
             <p data-tag="stickMsg"></p>
         </div>
         <div class="ui-dialog__actions">
-            <button type="button" class="ui-button close" data-tag="cancel"></button>
             <button id="btnYesChallenge" type="button" class="ui-button ui-button--primary"
-                data-tag="confirm"></button>
+                    data-tag="confirm"></button>
+            <button id="btnNoChallenge" type="button" class="ui-button close" data-tag="cancel"></button>
         </div>
     </dialog>
     <dialog class="ui-dialog" id="confirmDialog" aria-labelledby="confirmDialog-title">
@@ -296,9 +296,9 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         <main class="ui-layout__content">
             <div class="ui-tabs">
                 <div class="ui-tabs__tab-bar" role="tablist">
-                    <button type="button" id="about-tab" role="tab" aria-controls="tab1-panel" aria-selected="true" tabindex="0" class="ui-tabs__tab" data-tag="about"></button>
-                    <button type="button" id="translators-tab" role="tab" aria-controls="tab2-panel" aria-selected="false" tabindex="-1" class="ui-tabs__tab" data-tag="translators"></button>
-                    <button type="button" id="help-tab" role="tab" aria-controls="tab3-panel" aria-selected="false" tabindex="-1" class="ui-tabs__tab" data-tag="help"></button>
+                    <button type="button" id="about-tab" role="tab" aria-controls="tab1-panel" aria-selected="true" tabindex="0" class="ui-tabs__tab"><img class="ui-tab-icon" src="img/icons-svg/information-variant.svg" alt=""><span class="ui-tab-label" data-tag="about"></span></button>
+                    <button type="button" id="translators-tab" role="tab" aria-controls="tab2-panel" aria-selected="false" tabindex="-1" class="ui-tabs__tab"><img class="ui-tab-icon" src="img/icons-svg/translate.svg" alt=""><span class="ui-tab-label" data-tag="translators"></span></button>
+                    <button type="button" id="help-tab" role="tab" aria-controls="tab3-panel" aria-selected="false" tabindex="-1" class="ui-tabs__tab"><span class="ui-tab-label" data-tag="help"></span></button>
                 </div>
 
                 <div class="ui-tabs__panel" id="tab1-panel" role="tabpanel" aria-labelledby="about-tab">
@@ -394,48 +394,48 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                         <table class="ui-data-table ui-shadow--2dp">
                             <thead>
                                 <tr>
-                                    <th style="text-align: center" data-tag="fHeader1"></th>
-                                    <th style="text-align: center" data-tag="fHeader2"></th>
+                                    <th class="centeredText" data-tag="fHeader1"></th>
+                                    <th class="centeredText" data-tag="fHeader2"></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td style="text-align: center">ctrl + p<br /><img src="img/icons-svg/play-gray.svg"
+                                    <td class="centeredText">ctrl + p<br /><img src="img/icons-svg/play-gray.svg"
                                             loading="lazy" alt="play" class="about-icons" height="13" width="20" /><img
                                             src="img/icons-svg/pause-gray.svg" alt="pause" class="about-icons"
                                             height="13" width="20" /></td>
-                                    <td style="text-align: center" data-tag="feature1"></td>
+                                    <td class="centeredText" data-tag="feature1"></td>
                                 </tr>
                                 <tr>
-                                    <td style="text-align: center">ctrl + s<br /><img src="img/icons-svg/stop-gray.svg"
+                                    <td class="centeredText">ctrl + s<br /><img src="img/icons-svg/stop-gray.svg"
                                             loading="lazy" alt="stop" class="about-icons" height="13" width="20" /></td>
-                                    <td style="text-align: center" data-tag="feature2"></td>
+                                    <td class="centeredText" data-tag="feature2"></td>
                                 </tr>
                                 <tr>
-                                    <td style="text-align: center">ctrl + r<br /><img
+                                    <td class="centeredText">ctrl + r<br /><img
                                             src="img/icons-svg/restart-gray.svg" loading="lazy" alt="restart"
                                             class="about-icons" height="13" width="20" /></td>
-                                    <td style="text-align: center" data-tag="feature3"></td>
+                                    <td class="centeredText" data-tag="feature3"></td>
                                 </tr>
                                 <tr>
                                     <td class="noInvert" style="background-color: #CCFFCC"></td>
-                                    <td style="text-align: center" data-tag="feature4"></td>
+                                    <td class="centeredText" data-tag="feature4"></td>
                                 </tr>
                                 <tr>
                                     <td id="bgnGreen" class="noInvert"></td>
-                                    <td style="text-align: center" data-tag="feature5"></td>
+                                    <td class="centeredText" data-tag="feature5"></td>
                                 </tr>
                                 <tr>
                                     <td id="bgnYellow" class="noInvert"></td>
-                                    <td style="text-align: center" data-tag="feature6"></td>
+                                    <td class="centeredText" data-tag="feature6"></td>
                                 </tr>
                                 <tr>
                                     <td id="bgnRed" class="noInvert"></td>
-                                    <td style="text-align: center" data-tag="feature7"></td>
+                                    <td class="centeredText" data-tag="feature7"></td>
                                 </tr>
                                 <tr>
                                     <td class="noInvert" style="background-color: black"></td>
-                                    <td style="text-align: center" data-tag="feature8"></td>
+                                    <td class="centeredText" data-tag="feature8"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -459,93 +459,23 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnYesChanges" type="button" class="ui-button ui-button--primary" data-tag="confirm"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="setTimeDialog" aria-labelledby="set-time-title">
-        <h2 class="ui-dialog__title" id="set-time-title" data-tag="setTime" tabindex="-1" autofocus></h2>
-        <div class="ui-dialog__content">
-            <div class="rowFull">
-                <div class="column">
-                    <button aria-label='increase hours' class="ui-button ui-button--icon"
-                        id='btnUpH'>
-                        <img src="img/icons-svg/plus.svg" loading="lazy" alt="plus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                    <br />
-                    <div class="ui-textfield ui-textfield--floating-label">
-                        <input class="ui-textfield__input centeredText" type="text" id="txtH" value="00" readonly>
-                        <label class="ui-textfield__label centeredText" for="txtH">H</label>
-                    </div>
-                    <br />
-                    <button aria-label='reduce hours' class="ui-button ui-button--icon"
-                        id='btnDownH'>
-                        <img src="img/icons-svg/minus.svg" loading="lazy" alt="minus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                </div>
-                <div class="column">
-                    <button aria-label='increase minutes' class="ui-button ui-button--icon"
-                        id='btnUpM'>
-                        <img src="img/icons-svg/plus.svg" loading="lazy" alt="plus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                    <br />
-                    <div class="ui-textfield ui-textfield--floating-label">
-                        <input class="ui-textfield__input centeredText" type="text" id="txtM" value="00" readonly>
-                        <label class="ui-textfield__label centeredText" for="txtM">M</label>
-                    </div>
-                    <br />
-                    <button aria-label='reduce minutes' class="ui-button ui-button--icon"
-                        id='btnDownM'>
-                        <img src="img/icons-svg/minus.svg" loading="lazy" alt="minus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                </div>
-                <div class="column">
-                    <button aria-label='increase seconds' class="ui-button ui-button--icon"
-                        id='btnUpS'>
-                        <img src="img/icons-svg/plus.svg" loading="lazy" alt="plus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                    <br />
-                    <div class="ui-textfield ui-textfield--floating-label">
-                        <input class="ui-textfield__input centeredText" type="text" id="txtS" value="00" readonly>
-                        <label class="ui-textfield__label centeredText" for="txtS">S</label>
-                    </div>
-                    <br />
-                    <button aria-label='reduce seconds' class="ui-button ui-button--icon"
-                        id='btnDownS'>
-                        <img src="img/icons-svg/minus.svg" loading="lazy" alt="minus" class="custom-icons-acts"
-                            height="26" width="24" />
-                    </button>
-                </div>
-            </div>
+    <dialog class="ui-dialog" id="setTimeDialog" aria-labelledby="setTimeTitle">
+        <h4 class="ui-dialog__title" id="setTimeTitle" data-tag="setTime"></h4>
+        <div class="ui-dialog__content duration-fields" tabindex="-1" autofocus>
+            <label for="txtH">H
+                <input id="txtH" type="number" min="0" max="99" step="1" value="0" inputmode="numeric">
+            </label>
+            <label for="txtM">M
+                <input id="txtM" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+            </label>
+            <label for="txtS">S
+                <input id="txtS" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
+            </label>
         </div>
         <div class="ui-dialog__actions">
-            <button aria-label='clear' id="btnClearTime" type="button" class="ui-button"
-                data-tag="clear"></button>
-            <button aria-label='cancel' type="button" class="ui-button close" data-tag="cancelBtn"></button>
-            <button aria-label='set' id="btnSetTime" type="button" class="ui-button ui-button--primary"
-                data-tag="set">Set</button>
-        </div>
-    </dialog>
-    <dialog class="ui-dialog" id="clappingDialog" aria-labelledby="clapping-title">
-        <h2 class="ui-dialog__title" id="clapping-title" data-tag="clapping" tabindex="-1" autofocus></h2>
-        <div class="ui-dialog__content clapping-fields">
-            <label for="clapM">M</label>
-            <label for="clapS">S</label>
-            <select id="clapM">
-                <option value="0">00</option>
-                <option value="1">01</option>
-            </select>
-            <select id="clapS">
-                <option value="0">00</option>
-                <option value="15">15</option>
-                <option value="30">30</option>
-                <option value="45">45</option>
-            </select>
-        </div>
-        <div class="ui-dialog__actions">
-            <button type="button" class="ui-button close" data-tag="cancel"></button>
-            <button id="btnSaveClap" type="button" class="ui-button ui-button--primary" data-tag="save"></button>
+            <button id="btnSetTime" type="button" class="ui-button ui-button--primary" data-tag="set"></button>
+            <button type="button" class="ui-button close" data-tag="cancelBtn"></button>
+            <button id="btnClearTime" type="button" class="ui-button" data-tag="clear"></button>
         </div>
     </dialog>
     <dialog class="ui-dialog fullscreen-dialog-iframe fullscreen-dialog" id="easterEggDialog">
@@ -563,7 +493,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 data-tag="close"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="customTimes" aria-labelledby="custom-title">
+    <dialog class="ui-dialog" id="customTimes" data-dialog-kind="preset" data-dialog-size="page" aria-labelledby="custom-title">
         <header class="dialog-header" tabindex="-1" autofocus>
             <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" id="custom-title" data-tag="opt12"></h2>
@@ -574,11 +504,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 <label class="ui-textfield__label" for="txtCustom" data-tag="chooseSpeech"></label>
             </div>
             <div class="customSections">
-                <div id="customMin">
+                <div id="customMin" class="customDivMin">
                     <h4 class="hCustom" data-tag="timeMinimum"></h4>
                 </div>
                 <div class="ui-textfield">
-                    <label id='lblMin' class="ui-button ui-button--icon btnClock" for="txtMin">
+                    <label id='lblMin' class="ui-button ui-button--icon clockIcon" for="txtMin">
                         <img src="img/icons-svg/av-timer.svg" loading="lazy" alt="timer" class="custom-icons"
                             height="26" width="24" />
                     </label>
@@ -587,11 +517,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 </div>
             </div>
             <div class="customSections">
-                <div id="customAvg">
+                <div id="customAvg" class="customDivAvg">
                     <h4 class="hCustom" data-tag="timeHalfway"></h4>
                 </div>
                 <div class="ui-textfield">
-                    <label id='lblAvg' class="ui-button ui-button--icon btnClock" for="txtAvg">
+                    <label id='lblAvg' class="ui-button ui-button--icon clockIcon" for="txtAvg">
                         <img src="img/icons-svg/av-timer.svg" loading="lazy" alt="timer" class="custom-icons"
                             height="26" width="24" />
                     </label>
@@ -600,11 +530,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 </div>
             </div>
             <div class="customSections">
-                <div id="customMax">
+                <div id="customMax" class="customDivMax">
                     <h4 class="hCustom" data-tag="timeMaximum"></h4>
                 </div>
                 <div class="ui-textfield">
-                    <label id='lblMax' class="ui-button ui-button--icon btnClock" for="txtMax">
+                    <label id='lblMax' class="ui-button ui-button--icon clockIcon" for="txtMax">
                         <img src="img/icons-svg/av-timer.svg" loading="lazy" alt="timer" class="custom-icons"
                             height="26" width="24" />
                     </label>
@@ -628,13 +558,13 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
     <script src="browserSpecific/js/actions.min.js?v=timer-cleanup-1"></script>
-    <script src="js/components/setTimeDialog.min.js?v=basic-layout-1"></script>
+    <script src="js/components/setTimeDialog.min.js?v=dialogs-2"></script>
     <script src="js/lib/darkModeHandler.min.js"></script>
     <script src="js/lib/moment.min.js"></script>
     <script src="js/db/dbHandler.min.js?v=timer-cleanup-1"></script>
     <script src="js/db/customDBActions.min.js?v=material-components-1"></script>
     <script src="js/lib/fadeTo.min.js" defer></script>
-    <script src="js/timer.min.js?v=parity-1"></script>
+    <script src="js/timer.min.js?v=dialogs-2"></script>
     <script src="browserSpecific/js/extras.min.js?v=widget-5"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"
