@@ -75,3 +75,23 @@
 
 /* The widget resets its inline transition after showing the message. */
 .coffee-message { transition-property: opacity, transform, visibility !important; }
+
+/* About dialog: move sponsorship action to the top bar. */
+@media (max-width: 600px), (max-height: 480px) {
+    #aboutDialog > #divCloseAbout {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 12px;
+        min-height: max(56px, var(--dialog-close-size));
+        align-items: center;
+        justify-content: end;
+        padding: 0;
+        border: 0;
+        z-index: 1;
+    }
+}
+
+#bodyAbout #easterEggLink {
+    font-size: inherit;
+    font-family: inherit;
+}
