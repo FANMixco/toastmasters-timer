@@ -206,4 +206,3 @@ dialog.ui-dialog--header-actions.dialog-page-active[open] {
 .ui-dialog--header-actions.dialog-page-active > .ui-dialog__actions .ui-button {
     font: 500 calc(var(--dialog-body-size) * .875)/1.4 system-ui, sans-serif;
 }
-.ui-dialog--header-actions:not(.dialog-page-active) [data-dialog-page-title] { display: none; }
