@@ -1,0 +1,260 @@
+/* Compact dialogs and full-screen phone pages share the same title tokens. */
+dialog.ui-dialog {
+    --dialog-body: clamp(16px, .85vw, 28px);
+    --dialog-close-size: max(48px, calc(var(--dialog-body) * 3));
+    --dialog-close-glyph: calc(var(--dialog-body) * 1.5);
+    --dialog-padding: calc(var(--dialog-body) * 1.5);
+    --dialog-width: calc(var(--dialog-body) * 24);
+    --dialog-shadow: 0, 0, 0;
+    --dialog-surface: #fff;
+    --dialog-bar: #fff;
+    box-sizing: border-box;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: var(--dialog-width);
+    height: fit-content;
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 24px);
+    flex-direction: column;
+    overflow: hidden;
+    border: 0;
+    border-radius: 4px;
+    transform: none;
+    box-shadow: 0 11px 15px -7px rgba(var(--dialog-shadow), .2),
+                0 24px 38px 3px rgba(var(--dialog-shadow), .14),
+                0 9px 46px 8px rgba(var(--dialog-shadow), .12);
+    background: var(--dialog-surface) !important;
+    color: #212121;
+    font: 400 var(--dialog-body)/1.5 system-ui, sans-serif;
+    text-align: start;
+}
+.dark-timer dialog {
+    --dialog-surface: #c0c0c0;
+    --dialog-bar: #dbdbdb;
+    --dialog-shadow: 255, 255, 255;
+    color: #101010;
+}
+dialog.ui-dialog:not([open]) { display: none; }
+dialog.ui-dialog[open] { display: flex; }
+dialog::backdrop, dialog.ui-dialog + .backdrop { background: #0008; }
+dialog .ui-dialog__title {
+    margin: 0;
+    padding: calc(var(--dialog-body) * 1.25) var(--dialog-padding) calc(var(--dialog-body) * .5);
+    font: 700 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+dialog :is(.ui-dialog__title, .dialog-header)[tabindex="-1"]:focus { outline: none; }
+dialog > :is(.ui-dialog__content, .ui-layout__content) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--dialog-body) * .75) var(--dialog-padding) var(--dialog-padding);
+    color: inherit;
+}
+dialog .ui-dialog__content p { font: inherit; }
+dialog .ui-dialog__content p:last-child { margin-bottom: 0; }
+dialog .ui-textfield { width: 100%; }
+dialog .ui-textfield__input { box-sizing: border-box; font-size: var(--dialog-body); }
+dialog > .ui-dialog__actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: end;
+    gap: 4px;
+    margin: 0;
+    padding: 8px;
+    border-top: 1px solid #7774;
+}
+dialog .ui-dialog__actions .ui-button {
+    min-height: 44px;
+    height: auto;
+    margin: 0;
+    padding: 8px 16px;
+    color: var(--timer-accent, #008577);
+    font: 500 calc(var(--dialog-body) * .875)/1.4 system-ui, sans-serif;
+    white-space: normal;
+}
+.dialog-close-icon {
+    display: none;
+    place-items: center;
+    flex: none;
+    width: var(--dialog-close-size);
+    height: var(--dialog-close-size);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+dialog .dialog-close-icon::before,
+dialog .dialog-close-icon::after {
+    grid-area: 1 / 1;
+    width: var(--dialog-close-glyph);
+    height: max(2px, calc(var(--dialog-body) * .14));
+    background: currentColor;
+    content: '';
+    transform: rotate(45deg);
+}
+dialog .dialog-close-icon::after {
+    transform: rotate(-45deg);
+}
+button:focus-visible, #cmbSpeechType:focus-visible {
+    outline: 2px solid var(--timer-accent, #008577);
+    outline-offset: -2px;
+}
+@media (hover: none) {
+    .btnAction:hover, .btnPopUp:hover, #pause:hover { opacity: 1; }
+    dialog button.ui-button:not(:active) { background-color: transparent; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    dialog.ui-dialog, dialog.ui-dialog::backdrop {
+        opacity: 0;
+        transition: opacity 195ms cubic-bezier(.4, 0, .2, 1), overlay 195ms allow-discrete, display 195ms allow-discrete;
+    }
+    dialog.ui-dialog[open], dialog.ui-dialog[open]::backdrop {
+        opacity: 1;
+        transition-duration: 225ms;
+    }
+    dialog.ui-dialog:not([open]), dialog.ui-dialog:not([open])::backdrop { pointer-events: none; }
+    @starting-style {
+        dialog.ui-dialog[open], dialog.ui-dialog[open]::backdrop { opacity: 0; }
+    }
+}
+
+#timeTable { --dialog-width: calc(var(--dialog-body) * 50); }
+#timeTable > .ui-dialog__content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.agenda-actions {
+    --agenda-icon-size: 34px;
+    --agenda-button-width: clamp(44px, 12vw, 50px);
+    --agenda-button-height: 48px;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(4px, 2vw, 12px);
+    margin-block-end: clamp(12px, 2.8vh, 22px);
+}
+.agenda-actions .btnPopUp {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--agenda-button-width, 48px);
+    height: var(--agenda-button-height, 48px);
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+}
+.agenda-actions .timetable-icons,
+.agenda-actions #imgMultiple {
+    display: block;
+    width: var(--agenda-icon-size);
+    height: var(--agenda-icon-size);
+    margin: 0;
+    object-fit: contain;
+}
+
+#divSpeakers { min-height: 0; overflow: auto; }
+#tblResults {
+    font-family: var(--control-font, Roboto, Helvetica, Arial, sans-serif);
+    font-size: var(--dialog-body, max(16px, 1rem));
+    line-height: 1.4;
+    background: var(--dialog-surface, #fff);
+    border-color: color-mix(in srgb, currentColor 20%, transparent);
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: none;
+}
+#tblResults :is(th, td) { vertical-align: middle; }
+#tblResults th {
+    padding: 0 18px;
+    font-weight: 400;
+    font-size: inherit;
+    line-height: inherit;
+    background: var(--dialog-bar, #fff);
+}
+#tblResults td {
+    padding: 12px 18px;
+    border: 0;
+    border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+#tblResults :is(th, td):first-of-type { padding-left: 24px; }
+#tblResults :is(th, td):last-of-type { padding-right: 24px; }
+#tblResults :is(th.minSizeCol, td.tdDel) { width: 40px; padding-inline: 4px; text-align: center; }
+#tblResults td.tdDel { height: auto; }
+
+#customTimes { --dialog-width: calc(var(--dialog-body) * 30); }
+#divCustom { margin-bottom: 12px; }
+#customTimes .customSections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(108px, max-content);
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    border-bottom: 1px solid #7774;
+}
+#customTimes .customSections > :first-child {
+    background: transparent;
+    border-inline-start: 4px solid var(--mark);
+    padding-inline-start: 8px;
+}
+#customMin { --mark: #60ad5e; }
+#customAvg { --mark: #d2ad00; }
+#customMax { --mark: #e53935; }
+/* The dark dialog filter inverts these values back to the timing colors. */
+.dark-timer #customMin { --mark: #9f52a1; }
+.dark-timer #customAvg { --mark: #2d52ff; }
+.dark-timer #customMax { --mark: #1ac6ca; }
+#customTimes .hCustom { margin: 0; padding: 0; font: inherit; overflow-wrap: anywhere; }
+#customTimes .customSections .ui-textfield {
+    box-sizing: border-box;
+    width: calc(var(--dialog-body) * 7.5);
+    padding: 0;
+}
+#customTimes .customSections input { min-height: 48px; padding-inline-end: 40px; border-bottom: 0; font-variant-numeric: tabular-nums; cursor: pointer; }
+#customTimes .customSections .ui-textfield__label:not(.btnClock) { display: none; }
+#customTimes .btnClock {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0 0 0 auto !important;
+    width: 44px;
+    height: 100%;
+    margin: 0;
+}
+#customTimes .btnClock img { display: block; margin: 0; }
+#setTimeDialog .rowFull, #clappingDialog .rowFull { padding: 0; text-align: center; }
+#setTimeDialog .ui-button--icon { width: 44px; height: 44px; }
+#setTimeDialog .ui-button--icon img { margin: 0; }
+#setTimeDialog .ui-textfield { width: 92%; }
+#setTimeDialog .ui-textfield :is(input, label) { text-align: center; }
+.clapping-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 16px;
+}
+.clapping-fields select {
+    min-height: 44px;
+    font: inherit;
+    color: inherit;
+    background: var(--dialog-surface);
+    border: 0;
+    border-bottom: 1px solid #7778;
+}
+
+#aboutDialog { --dialog-width: calc(var(--dialog-body) * 38); }
+#aboutDialog > main { padding: 0; }
+#aboutDialog .ui-tabs__tab-bar { position: sticky; top: 0; background: var(--dialog-surface); z-index: 1; }
+#aboutDialog .ui-tabs__tab { padding-inline: clamp(6px, 3vw, 24px); }
+#aboutDialog .ui-tabs__panel > .ui-dialog__content { padding: 16px var(--dialog-padding) var(--dialog-padding); color: inherit; text-align: center; }
+#aboutDialog .ui-tabs__panel p { margin-block: 0 12px; }

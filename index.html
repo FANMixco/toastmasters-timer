@@ -69,7 +69,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <meta name="author" content="Federico Navarrete">
     <title>Toastmasters Timer | Simple & Accurate Speech Timing Tool</title>
     <link rel="icon" type="image/png" href="img/favicon-32x32.png" />
-    <link rel="stylesheet" href="css/loading.min.css" />
+    <link rel="stylesheet" href="browserSpecific/css/loading.min.css" />
     <link rel="stylesheet" type="text/css" href="browserSpecific/css/dialog-polyfill.min.css" />
 
     <script>
@@ -88,7 +88,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             else window.addEventListener('resize', syncTouchOrientation);
         })();
     </script>
-    <link rel="stylesheet" href="css/timer.min.css?v=portrait-keyboard-20261214" />
+    <link rel="stylesheet" href="css/timer.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="css/native-ui.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=basic-layout-1" />
+    <link rel="stylesheet" href="css/responsive.min.css?v=basic-layout-1" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js"></script>
@@ -619,25 +623,22 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <div id="snackbarMsg" class="ui-snackbar" role="status" aria-atomic="true"></div>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8XCS79V4BL"></script>
-
-    <!--Browser ONLY actions-->
+    <script src="js/lib/genericActions.min.js?v=material-components-1"></script>
     <script src="browserSpecific/js/dialog-polyfill.min.js"></script>
     <script src="browserSpecific/js/getOS.min.js"></script>
+    <script src="browserSpecific/js/ua-parser.min.js"></script>
+    <script src="browserSpecific/js/actions.min.js?v=basic-layout-1"></script>
+    <script src="js/components/setTimeDialog.min.js?v=basic-layout-1"></script>
+    <script src="js/lib/darkModeHandler.min.js"></script>
+    <script src="js/lib/moment.min.js"></script>
+    <script src="js/db/dbHandler.min.js?v=material-components-1"></script>
+    <script src="js/db/customDBActions.min.js?v=material-components-1"></script>
+    <script src="js/lib/fadeTo.min.js" defer></script>
+    <script src="js/timer.min.js?v=basic-layout-1"></script>
+    <script src="browserSpecific/js/extras.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"
         defer></script>
-    <script src="browserSpecific/js/actions.min.js"></script>
-    <script src="js/effects/fadeTo.min.js" defer></script>
-
-    <script src="js/lib/darkModeHandler.min.js"></script>
-    <script src="js/components/setTimeDialog.min.js?v=material-components-1"></script>
-    <script src="js/lib/moment.min.js"></script>
-    <script src="js/db/customDBActions.min.js?v=material-components-1"></script>
-    <script src="js/db/dbHandler.min.js?v=material-components-1"></script>
-    <script src="js/functions/genericActions.min.js?v=material-components-1"></script>
-    <script src="js/lib/ua-parser.min.js"></script>
-    <script src="js/timer.min.js?v=monetag-12486976"></script>
-    <script src="js/lib/extras.min.js"></script>
 
     <!--script type="module">
         //PWA
@@ -647,62 +648,13 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             document.body.appendChild(el);
         }
     </script-->
-
-    <script>
-        if (typeof navigator.serviceWorker !== 'undefined') {
-            navigator.serviceWorker.register('pwabuilder-sw.js')
-        }
-    </script>
-
     <script src="https://5gvci.com/act/files/tag.min.js?z=12347646" data-cfasync="false" async></script>
 
-    <!--script src="js/lib/buyMeACoffee.min.js"></script-->
+    <!--script src="browserSpecific/js/buyMeACoffee.min.js"></script-->
     <script src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-name="BMC-Widget" data-cfasync="false"
         data-id="fanmixco" data-description="Support me on Buy me a coffee!"
         data-message="Empower me to improve this incredible app! Buy me a coffee!" data-color="#5F7FFF"
         data-position="Right" data-x_margin="18" data-y_margin="18"></script>
-    <script>
-        (() => {
-            const footer = document.getElementById('footerApp');
-            const gap = 12;
-            const watchWidget = new MutationObserver(connectWidget);
-            watchWidget.observe(document.body, { childList: true, subtree: true });
-            connectWidget();
-
-            function connectWidget() {
-                const button = document.getElementById('bmc-wbtn');
-                if (!button) return;
-                watchWidget.disconnect();
-
-                const originalBottom = button.style.getPropertyValue('bottom');
-                const originalPriority = button.style.getPropertyPriority('bottom');
-                const margin = parseFloat(getComputedStyle(button).bottom) || 18;
-                const update = () => {
-                    const buttonBounds = button.getBoundingClientRect();
-                    const footerBounds = footer.getBoundingClientRect();
-                    const current = parseFloat(getComputedStyle(button).bottom);
-                    if (!Number.isFinite(current)) return;
-                    const restingBottom = buttonBounds.bottom + current - margin;
-                    const restingTop = restingBottom - buttonBounds.height;
-                    const overlaps = buttonBounds.left < footerBounds.right && buttonBounds.right > footerBounds.left &&
-                        restingTop < footerBounds.bottom + gap && restingBottom > footerBounds.top - gap;
-                    const next = overlaps ? Math.ceil(margin + restingBottom - footerBounds.top + gap) : margin;
-                    if (next === current) return;
-                    button.style.setProperty('bottom', next === margin ? originalBottom : next + 'px',
-                        next === margin ? originalPriority : 'important');
-                };
-                new MutationObserver(update).observe(button, { attributes: true, attributeFilter: ['style'] });
-                if ('ResizeObserver' in window) {
-                    const observer = new ResizeObserver(update);
-                    observer.observe(footer);
-                    observer.observe(button);
-                }
-                window.addEventListener('resize', update);
-                window.visualViewport?.addEventListener('resize', update);
-                update();
-            }
-        })();
-    </script>
 </body>
 
 </html>

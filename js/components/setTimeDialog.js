@@ -22,10 +22,6 @@ let btnUpSPressed = false,
 let chosenInputText = "";
 let i = 0, j = 0, k = 0, timeOutS = 0, timeOutM = 0, timeOutH = 0;
 
-if (!dialogSetTime.showModal) {
-    dialogPolyfill.registerDialog(dialogSetTime);
-}
-
 btnSetTime.addEventListener('click', function() {
     document.getElementById(chosenInputText).value = `${txtH.value}:${txtM.value}:${txtS.value}`;
     hasCustomChange = true;

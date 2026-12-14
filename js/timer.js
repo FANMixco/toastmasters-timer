@@ -12,13 +12,9 @@ const displayOutput = document.querySelector('.display-remain-time'),
     btnDelete = document.getElementById('btnDelete'),
     btnInvert = document.getElementById('btnInvert'),
     btnMultiple = document.getElementById('btnMultiple'),
-    btnEmail = document.getElementById('btnEmail'),
-    btnShare = document.getElementById('btnShare'),
-    btnDownload = document.getElementById('btnDownload'),
     btnYesChallenge = document.getElementById('btnYesChallenge'),
     btnYesConfirm = document.getElementById('btnYesConfirm'),
     btnYesChanges = document.getElementById('btnYesChanges'),
-    btnSponsor2Us = document.getElementById('btnSponsor2Us'),
     btnSave = document.getElementById('btnSave'),
     btnSaveClap = document.getElementById('btnSaveClap'),
     btnAbout = document.getElementById('btnAbout'),
@@ -68,9 +64,6 @@ const defGreenBgn = "#60ad5e",
 let greenBgnCss = defGreenBgn,
     yellowBgnCss = defYellowBgn,
     redBgnCss = defRedBgn;
-
-// Detects if device is in standalone mode
-const isInStandaloneMode = () => ('standalone' in window.navigator) && (window.navigator.standalone);
 
 const titleMeeting = document.getElementById('titleMeeting');
 
@@ -139,8 +132,6 @@ let intervalTimer;
 let playEnableTimeout;
 
 var results = [];
-
-var browserResult = new UAParser().getResult();
 
 progressBar.style.strokeDasharray = length;
 
@@ -797,38 +788,6 @@ btnSaveClap.addEventListener('click', () => {
 
 dialogClapping.querySelector('.close').addEventListener('click', () => dialogClapping.close());
 
-if (!dialogTimeTable.showModal) {
-    dialogPolyfill.registerDialog(dialogTimeTable);
-}
-
-if (!dialogChanges.showModal) {
-    dialogPolyfill.registerDialog(dialogChanges);
-}
-
-if (!dialogAbout.showModal) {
-    dialogPolyfill.registerDialog(dialogAbout);
-}
-
-if (!dialogClapping.showModal) {
-    dialogPolyfill.registerDialog(dialogClapping);
-}
-
-if (!dialogCustomTimes.showModal) {
-    dialogPolyfill.registerDialog(dialogCustomTimes);
-}
-
-if (!dialogEasterEgg.showModal) {
-    dialogPolyfill.registerDialog(dialogEasterEgg);
-}
-
-if (!dialogWelcome.showModal) {
-    dialogPolyfill.registerDialog(dialogWelcome);
-}
-
-if (!dialogConfirm.showModal) {
-    dialogPolyfill.registerDialog(dialogConfirm);
-}
-
 btnTimeTable.addEventListener('click', countTimetable);
 
 btnDelete.addEventListener('click', deleteTimetable);
@@ -871,45 +830,6 @@ btnYesChanges.addEventListener('click', () => {
     dialogChanges.close();
 });
 
-btnSponsor2Us.addEventListener('click', () => {
-    window.open("https://github.com/sponsors/FANMixco");
-});
-
-btnShare.addEventListener('click', async () => {
-    const hNone = 'style="display: none!important;"';
-    const tmpTable = '<style>table, th, td { border: 1px solid black; border-collapse: collapse; }</style>' + document.getElementById('tblResults').outerHTML.replace(/id="thDel"/g, `id="thDel" ${hNone}`).replace(/class="tdDel/g, `${hNone} class="tdDel`).replace(/filter: invert\(100%\);/g, '').replace(/filter:invert\(100%\);/g, '');
-    const tableHtml = document.getElementById('titleMeeting').outerHTML + tmpTable + `<p><i>Exported by Toastmasters Timer. Created by <a href="https://federiconavarrete.com" target="_blank">Federico Navarrete</a></i>.</p>`;
-
-    try {
-        await navigator.share({
-            title: document.getElementById('titleMeeting').innerHTML,
-            text: 'Check out the meeting timing results. Exported by Toastmasters Timer. Created by Federico Navarrete, https://federiconavarrete.com',
-            files: [
-                new File([tableHtml], `${document.getElementById('titleMeeting').innerHTML.replace(/ /g, '_').replace(/\//g, '_')}.html`, { type: 'text/html' })
-            ]
-        });
-        insertIAd();
-    } catch (error) {
-        console.error('Error sharing:', error);
-    }
-});
-
-function insertIAd() {
-    // Create a new script element
-    const script = document.createElement('script');
-
-    // Set the attributes for the script element
-    script.async = true;
-    script.setAttribute('data-cfasync', 'false');
-    script.dataset.zone = '12486976';
-    script.src = 'https://al5sm.com/tag.min.js';
-
-    // Append the script to the head or body
-    document.body.appendChild(script);
-}
-
-btnEmail.addEventListener('click', () => { });
-
 btnAbout.addEventListener('click', () => {
     dialogAbout.showModal();
 });
@@ -926,7 +846,6 @@ txtAvg.addEventListener('click', () => {
     setNewTime('txtAvg', txtAvg.value);
 });
 
-btnDownload.addEventListener('click', browserExport);
 
 btnMultiple.addEventListener('click', () => {
     tickAll.checked = true;
@@ -1065,31 +984,6 @@ speakers.addEventListener('change', event => {
     if (event.target.matches('.result-checkbox')) tickAll.checked = !speakers.querySelector('.result-checkbox:not(:checked)');
 });
 
-(() => {
-    btnEmail.style.display = 'none';
-
-    if (os === "iOS") {
-        btnVibrate.style.display = "none";
-    }
-
-    if (browserResult.browser.name === '2345Explorer' || browserResult.browser.name === 'IE' || browserResult.browser.name === 'IEMobile')
-        alert('Unsupported Browser. Please download a modern browser like Chrome or Firefox');
-
-    setTimeout(() => {
-        // Checks if should display install popup notification:
-        if (os === "iOS" && !isInStandaloneMode())
-            showSnackbar(lngObject.installiOS, 3000);
-
-        try {
-            if (lngObject.copyright3) {
-                document.getElementById('spanCopyright3').innerHTML = `. ${lngObject.copyright3}`;
-            }
-        } catch { }
-
-        timeDialogInvert(selectedColor);
-    }, 1000);
-})();
-
 function hideKeyboard(element) {
     element.readOnly = true;
     setTimeout(() => {
@@ -1117,9 +1011,6 @@ document.addEventListener("keydown", (zEvent) => {
 });
 
 window.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('loading-container').style.display = "none";
-    document.getElementById('superContainer').style.removeProperty('display');
-
     if (isFirstRun) {
         if ((deviceDetector.device === 'phone' && isTouchDevice()) || deviceDetector.device !== 'phone') {
             if (window.innerWidth > 320) {

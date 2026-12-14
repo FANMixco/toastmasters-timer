@@ -1,3 +1,8 @@
+const btnEmail = document.getElementById('btnEmail'),
+    btnShare = document.getElementById('btnShare'),
+    btnDownload = document.getElementById('btnDownload'),
+    btnSponsor2Us = document.getElementById('btnSponsor2Us');
+
 let audioBeepElement, audioElementClapping;
 let os = getMobileOperatingSystem();
 let nMobile = (os === "iOS" || os === "Android");
@@ -63,6 +68,11 @@ function deactivateWakeLock() {
     catch (e) { }
 }
 
+window.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('loading-container').style.display = "none";
+    document.getElementById('superContainer').style.removeProperty('display');
+});
+
 if (!nMobile) {
     audioBeepElement = document.createElement('audio');
     audioBeepElement.src = './browserSpecific/sounds/beep.mp3';
@@ -72,14 +82,13 @@ if (!nMobile) {
     audioElementClapping.src = './browserSpecific/sounds/clapping.mp3';
     audioElementClapping.load();
 
-    btnVibrate.style.display = 'none';
-    btnEmail.style.display = 'none';
+    document.getElementById('btnVibrate').style.display = 'none';
 
     document.body.insertBefore(audioBeepElement, document.getElementById("snackbarMsg"));
     document.body.insertBefore(audioElementClapping, document.getElementById("snackbarMsg"));
 } else {
-    btnClap.style.display = 'none';
-    btnBeep.style.display = 'none';
+    document.getElementById('btnClap').style.display = 'none';
+    document.getElementById('btnBeep').style.display = 'none';
 }
 
 function browserExport() {
@@ -176,3 +185,34 @@ function browserExport() {
         insertIAd();
     }, 250);
 }
+
+for (const dialog of document.querySelectorAll('dialog.ui-dialog')) {
+    if (!dialog.showModal) dialogPolyfill.registerDialog(dialog);
+}
+
+btnSponsor2Us.addEventListener('click', () => {
+    window.open("https://github.com/sponsors/FANMixco");
+});
+
+btnShare.addEventListener('click', async () => {
+    const hNone = 'style="display: none!important;"';
+    const tmpTable = '<style>table, th, td { border: 1px solid black; border-collapse: collapse; }</style>' + document.getElementById('tblResults').outerHTML.replace(/id="thDel"/g, `id="thDel" ${hNone}`).replace(/class="tdDel/g, `${hNone} class="tdDel`).replace(/filter: invert\(100%\);/g, '').replace(/filter:invert\(100%\);/g, '');
+    const tableHtml = document.getElementById('titleMeeting').outerHTML + tmpTable + `<p><i>Exported by Toastmasters Timer. Created by <a href="https://federiconavarrete.com" target="_blank">Federico Navarrete</a></i>.</p>`;
+
+    try {
+        await navigator.share({
+            title: document.getElementById('titleMeeting').innerHTML,
+            text: 'Check out the meeting timing results. Exported by Toastmasters Timer. Created by Federico Navarrete, https://federiconavarrete.com',
+            files: [
+                new File([tableHtml], `${document.getElementById('titleMeeting').innerHTML.replace(/ /g, '_').replace(/\//g, '_')}.html`, { type: 'text/html' })
+            ]
+        });
+        insertIAd();
+    } catch (error) {
+        console.error('Error sharing:', error);
+    }
+});
+
+btnEmail.addEventListener('click', () => { });
+
+btnDownload.addEventListener('click', browserExport);
