@@ -119,6 +119,8 @@ const test = `(async () => {
 
     btnAbout.click(); await frame();
     const about = document.getElementById('aboutDialog'), header = about.querySelector('.dialog-header');
+    const pageTitle = header.querySelector('[data-dialog-page-title]');
+    check(pageTitle && pageTitle.checkVisibility() === about.classList.contains('dialog-page-active'), 'About title appears only in the full-screen header');
     if (innerWidth <= 600 || innerHeight <= 480) { const rect = about.getBoundingClientRect(); check(Math.abs(rect.width - innerWidth) < 1 && Math.abs(rect.height - innerHeight) < 1, 'About fills compact screens: '+[rect.width,rect.height,innerWidth,innerHeight,css(about).width,css(about).height]); }
     const actions = document.getElementById('divCloseAbout'), actionButton = document.getElementById('btnSponsor2Us');
     const compact = matchMedia('(max-width: 600px), (max-height: 480px)').matches;
