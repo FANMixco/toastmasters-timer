@@ -216,3 +216,12 @@ btnShare.addEventListener('click', async () => {
 btnEmail.addEventListener('click', () => { });
 
 btnDownload.addEventListener('click', browserExport);
+
+function browserSetTimerRunning(running) {
+    const button = document.getElementById('bmc-wbtn');
+    if (!button) return;
+
+    const opacity = isNinjaMode ? 0 : 0.1;
+    fade.to(button, fastTransition, running ? opacity : 1.5);
+    button.style.pointerEvents = running ? 'none' : '';
+}

@@ -335,7 +335,6 @@ function pauseTimer() {
     btnRestart.disabled = !isPaused;
     imgRestart.src = isPaused ? "img/icons-svg/restart.svg" : "img/icons-svg/restart-off.svg";
     if (!isPaused) {
-        const sponsor = document.getElementById('bmc-wbtn');
         fade.to(document.getElementById('divSpeechType'), fastTransition, 0.1);
         fade.to(document.getElementById('divSpeaker'), fastTransition, 0.1);
         fade.to(document.getElementById('options'), fastTransition, 0.1);
@@ -344,12 +343,8 @@ function pauseTimer() {
         if (isNinjaMode) {
             fade.to(document.getElementById('controls'), fastTransition, 0.5);
             fade.to(document.getElementsByClassName('circle')[0], fastTransition, 0);
-            if (sponsor) fade.to(sponsor, fastTransition, 0);
         }
-        else {
-            if (sponsor) fade.to(sponsor, fastTransition, 0.1);
-        }
-        if (sponsor) sponsor.style.pointerEvents = 'none';
+        browserSetTimerRunning(true);
     } else {
         unfadeElements();
     }
@@ -362,11 +357,7 @@ function unfadeElements() {
     fade.to(document.getElementsByTagName('footer')[0], fastTransition, 1.5);
     fade.to(document.getElementById('controls'), fastTransition, 1.5);
     fade.to(document.getElementsByClassName('circle')[0], fastTransition, 1.5);
-    const sponsor = document.getElementById('bmc-wbtn');
-    if (sponsor) {
-        fade.to(sponsor, fastTransition, 1.5);
-        sponsor.style.pointerEvents = '';
-    }
+    browserSetTimerRunning(false);
 }
 
 function displayTimeLeft(timeLeft) { //displays time on the input

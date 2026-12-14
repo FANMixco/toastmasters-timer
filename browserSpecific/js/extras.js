@@ -86,7 +86,7 @@ if (typeof navigator.serviceWorker !== 'undefined') {
         attachedButton = button;
 
         const message = button.nextElementSibling;
-        const dial = document.getElementById('circleCntrls');
+        const circle = document.querySelector('.circle');
         const margin = parseFloat(getComputedStyle(button).bottom) || 18;
         // Keep the widget's fade and scale, without animating layout changes.
         button.style.transitionProperty = 'opacity, transform, background-color';
@@ -98,39 +98,42 @@ if (typeof navigator.serviceWorker !== 'undefined') {
 
         const update = () => {
             const footerBounds = footer.getBoundingClientRect();
-            const area = dial.getBoundingClientRect();
+            const ring = circle.getBoundingClientRect();
             const width = document.documentElement.clientWidth;
             const height = document.documentElement.clientHeight;
             const buttonSize = button.offsetHeight;
             const right = width - margin;
-            const aboveFooter = right - button.offsetWidth - gap - 300 < footerBounds.right &&
-                right > footerBounds.left && footerBounds.top > area.top;
+            const aboveFooter = right - button.offsetWidth < footerBounds.right &&
+                right > footerBounds.left && footerBounds.top > 0;
             const bottom = aboveFooter ? Math.max(margin, Math.ceil(height - footerBounds.top + gap)) : margin;
-            const available = height - bottom - area.top;
+            const available = height - bottom - ring.bottom;
             const sideWidth = right - button.offsetWidth - gap - margin;
-            const stacked = sideWidth < 270 && available - area.width >= buttonSize + 96;
+            const stacked = sideWidth < 270 && available >= buttonSize + 96;
             message.style.fontSize = width < 600 || height < 850 ? '14px' : '16px';
             message.style.maxWidth = Math.min(300, stacked ? width - 2 * margin : sideWidth) + 'px';
             message.style.right = (stacked ? margin : margin + button.offsetWidth + gap) + 'px';
-            const row = Math.max(message.offsetHeight, buttonSize);
-            const groupHeight = stacked ? buttonSize + gap + message.offsetHeight : row;
-            button.style.bottom = bottom + (stacked ? 0 : (row - buttonSize) / 2) + 'px';
-            message.style.bottom = bottom + (stacked ? buttonSize + gap : (row - message.offsetHeight) / 2) + 'px';
 
-            // Only reserve space when the widget would reach the dial.
-            const clearance = area.bottom - (height - bottom - groupHeight - gap);
-            dial.style.paddingBottom = '0px';
-            const circle = dial.querySelector('.circle').getBoundingClientRect();
-            const room = area.bottom - circle.bottom;
-            const padding = clearance > room ? Math.min(clearance, 2 * (clearance - room)) : 0;
-            dial.style.boxSizing = 'border-box';
-            dial.style.paddingBottom = Math.ceil(padding) + 'px';
+            // The widget floats over the page. Never change the timer's layout.
+            const messageBottom = bottom + (stacked ? buttonSize + gap : (buttonSize - message.offsetHeight) / 2);
+            button.style.bottom = bottom + 'px';
+            message.style.bottom = messageBottom + 'px';
+
+            // Omit the temporary greeting if it would obscure the dial or footer.
+            const x = width - parseFloat(message.style.right);
+            const y = height - messageBottom;
+            const cx = ring.left + ring.width / 2;
+            const cy = ring.top + ring.height / 2;
+            const dx = Math.max(x - message.offsetWidth - cx, cx - x, 0);
+            const dy = Math.max(y - message.offsetHeight - cy, cy - y, 0);
+            const coversDial = Math.hypot(dx, dy) < ring.width / 2 + gap;
+            const coversFooter = x - message.offsetWidth < footerBounds.right && y > footerBounds.top - 4;
+            message.style.clipPath = coversDial || coversFooter ? 'inset(100%)' : '';
         };
         if ('ResizeObserver' in window) {
             const observer = new ResizeObserver(update);
             observer.observe(footer);
             observer.observe(button);
-            observer.observe(dial, { box: 'border-box' });
+            observer.observe(circle);
         }
         window.addEventListener('resize', update);
         window.visualViewport?.addEventListener('resize', update);
