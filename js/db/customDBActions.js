@@ -111,7 +111,7 @@ function printTable() {
             row.style.background = tempColor;
             row.style.color = defaultColor;
             const selectCell = row.insertCell();
-            selectCell.className = 'tdDel ui-data-table__cell--non-numeric';
+            selectCell.className = 'tdDel ui-data-table__cell--non-numeric timer-check-cell';
             selectCell.hidden = !multipleEnabled;
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';

@@ -1,0 +1,171 @@
+// node scripts/Test-WebControls.cjs <headless-chromium.exe> [412,915] [--source]
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const http = require('node:http');
+const { spawn } = require('node:child_process');
+const browser = process.argv[2], size = process.argv[3] || '412,915', readable = process.argv.includes('--source');
+const screenshot = process.argv.find(arg => arg.startsWith('--screenshot='))?.slice('--screenshot='.length);
+const root = path.resolve(__dirname, '..');
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-web-controls-'));
+assert.ok(browser && fs.existsSync(browser), 'Pass a Chromium headless executable.');
+const setup = `
+    window.addEventListener('error', event => { if (event.message) document.documentElement.dataset.failure ??= event.message; });
+    window.alert = () => {}; window.confirm = () => true; window.open = () => null;
+    HTMLMediaElement.prototype.play = () => Promise.resolve();
+    navigator.serviceWorker.register = () => Promise.resolve();
+    localStorage.setItem('currentLang', 'en');
+`;
+const test = `(async () => {
+    const check = (condition, name) => { if (!condition) throw Error(name); };
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const frame = () => new Promise(requestAnimationFrame);
+    const css = (element, pseudo) => getComputedStyle(element, pseudo);
+    for (let attempt = 0; attempt < 50 && (typeof lngObject === 'undefined' || !lngObject || typeof db === 'undefined' || !db); attempt++) await wait(100);
+    check(lngObject && db, 'local translations and timer storage load');
+    await frame();
+    if (dialogWelcome.open) dialogWelcome.querySelector('.close').click();
+    check(document.querySelector('#superContainer').checkVisibility(), 'main timer visible');
+    check(!document.querySelector('#extrasDialog, #preAgenda, #personalPresets, #switch-meeting-panel'), 'web editions retain their smaller feature set');
+    const main = document.querySelector('#cmbSpeechType'), shell = main.parentElement;
+    const language = document.querySelector('#ddLang');
+    check(css(main).appearance === 'none' && css(language).appearance === 'none', 'main and language selects use the same component');
+    check(css(shell, '::after').content === css(language.parentElement, '::after').content, 'select arrows are shared');
+    check(Math.abs(main.getBoundingClientRect().width - shell.getBoundingClientRect().width) <= 1, 'hidden custom action leaves full width');
+    const originalArrow = parseFloat(css(shell, '::after').insetInlineEnd);
+    main.value = '99'; main.dispatchEvent(new Event('change', { bubbles: true })); await frame();
+    check(dialogCustomTimes.open && !btnEditCustom.hidden, 'custom choice opens the existing editor');
+    check(parseFloat(css(shell, '::after').insetInlineEnd) >= originalArrow + 44, 'visible edit action reserves arrow space');
+    const action = btnEditCustom.getBoundingClientRect(), mainBounds = main.getBoundingClientRect();
+    check(action.left >= mainBounds.right && action.right <= shell.getBoundingClientRect().right + 1, 'custom edit button has its own column');
+    txtCustom.value = 'Control test'; txtCustom.focus();
+    check(css(txtCustom.nextElementSibling).top === '3px', 'custom name floats its label');
+    for (const direction of ['ltr', 'rtl']) {
+        document.documentElement.dir = direction;
+        const clock = document.querySelector('#lblMin').getBoundingClientRect(), field = txtMin.getBoundingClientRect();
+        check(clock.left >= field.left - 1 && clock.right <= field.right + 1 && Math.abs(clock.top + clock.height / 2 - field.top - field.height / 2) < 1,
+            'duration accessory fits and is centered in ' + direction);
+    }
+    document.documentElement.dir = 'ltr';
+    txtMin.click();
+    check(dialogSetTime.open, 'readonly duration uses the existing editor');
+    for (const id of ['txtH', 'txtM', 'txtS']) {
+        const number = document.getElementById(id);
+        check(number.classList.contains('ui-textfield__input--numeric') && css(number).borderBottomStyle === 'solid' && css(number).paddingTop === '0px',
+            'numeric duration fields reuse the underline without floating-label padding');
+    }
+    document.getElementById('txtH').value = '0'; document.getElementById('txtM').value = '1'; document.getElementById('txtS').value = '0';
+    document.getElementById('btnSetTime').click();
+    check(!dialogSetTime.open && txtMin.value === '00:01:00', 'setting a duration writes the selected input');
+    txtAvg.value = '00:02:00'; txtMax.value = '00:03:00'; btnSave.click();
+    check(!dialogCustomTimes.open && minimum === 60 && average === 120 && maximum === 180, 'saving custom timing retains validation and timer behavior');
+
+    addNewTime('Checkbox test', 'Speech', '00:01:00', '00:02:00', '00:03:00', '00:02:30', 'green', false);
+    await wait(100); printTable();
+    for (let attempt = 0; attempt < 30 && !speakers.rows.length; attempt++) await wait(50);
+    check(speakers.rows.length > 0, 'saved results render');
+    dialogTimeTable.showModal(); btnMultiple.click(); await frame();
+    for (const direction of ['ltr', 'rtl']) {
+        document.documentElement.dir = direction;
+        for (const cell of document.querySelectorAll('#tblResults .timer-check-cell')) {
+            const box = cell.getBoundingClientRect(), checkbox = cell.querySelector('input').getBoundingClientRect();
+            check(css(cell).paddingInlineStart === '4px' && checkbox.left >= box.left && checkbox.right <= box.right && checkbox.top >= box.top && checkbox.bottom <= box.bottom,
+                'selection checkboxes are not clipped in ' + direction);
+        }
+    }
+    document.documentElement.dir = 'ltr';
+    tickAll.checked = false; tickAll.dispatchEvent(new Event('change'));
+    check(getSelectedIDs().length === 0, 'uncheck all retains selection behavior');
+    tickAll.checked = true; tickAll.dispatchEvent(new Event('change'));
+    check(getSelectedIDs().length > 0, 'check all retains export selection IDs');
+    check(!document.getElementById('resultsPagination'), 'results stay scrollable without adding pagination');
+    dialogTimeTable.close();
+
+    const buttons = [btnRestart, btnPause, btnStop], disabled = buttons.map(button => button.disabled), theme = selectedColor;
+    buttons.forEach(button => button.disabled = true);
+    for (const nextTheme of [1, 0, 1, 0]) {
+        selectedColor = nextTheme; invertColors(); timeDialogInvert(selectedColor);
+        for (const ink of ['', 'light', 'dark']) {
+            if (ink) document.getElementById('controls').dataset.timerInk = ink;
+            else delete document.getElementById('controls').dataset.timerInk;
+            check(buttons.every(button => css(button).color === 'rgb(0, 0, 0)' && css(button).opacity === '0.35'), 'disabled timer icons match through theme switches: ' + JSON.stringify({nextTheme,ink,buttons:buttons.map(b=>({id:b.id,color:css(b).color,opacity:css(b).opacity,token:css(b).getPropertyValue('--action-disabled-opacity')}))}));
+        }
+    }
+    delete document.getElementById('controls').dataset.timerInk;
+    selectedColor = theme; invertColors(); buttons.forEach((button, index) => button.disabled = disabled[index]);
+
+    btnAbout.click(); await frame();
+    const about = document.getElementById('aboutDialog'), header = about.querySelector('.dialog-header');
+    const actions = document.getElementById('divCloseAbout'), actionButton = document.getElementById('btnSponsor2Us');
+    const compact = matchMedia('(max-width: 600px), (max-height: 480px)').matches;
+    if (compact) {
+        const head = header.getBoundingClientRect(), controls = actions.getBoundingClientRect(), button = actionButton.getBoundingClientRect();
+        check(css(about).display === 'grid' && css(actions).position === 'static', 'fullscreen header actions use shared layout without an absolute override');
+        check(Math.abs(head.top - controls.top) < 1 && button.left >= head.right - 1 && button.right <= innerWidth && button.top >= head.top && button.bottom <= controls.bottom,
+            'fullscreen action buttons fit the top-right row');
+        check(Math.abs(head.right - controls.left) < 1 && Math.abs(head.bottom - controls.bottom) < 1 &&
+            css(header).borderBottomStyle === 'solid' && css(actions).borderBottomStyle === 'solid' &&
+            css(header).borderBottomWidth === css(actions).borderBottomWidth && css(header).borderBottomColor === css(actions).borderBottomColor,
+            'fullscreen header divider continues across the close and action cells');
+    } else check(css(about).display === 'flex' && actions.getBoundingClientRect().top >= header.getBoundingClientRect().bottom,
+        'compact dialog keeps actions in the footer');
+    document.getElementById('translators-tab').click();
+    check(document.getElementById('translators-tab').getAttribute('aria-selected') === 'true', 'translations tab remains functional');
+    const credit = document.querySelector('#bodyTranslators .ui-list__item');
+    check(css(credit).paddingTop === '8px', 'translations spacing is preserved');
+    document.getElementById('help-tab').click();
+    check(document.querySelector('#bodyHelp table').classList.contains('ui-data-table--compact'), 'Help uses the shared compact table');
+    check(Math.abs(language.getBoundingClientRect().width - language.parentElement.getBoundingClientRect().width) < 1, 'language select fills its field');
+    about.close();
+    const name = txtSpeaker.value; pauseTimer();
+    check(isStarted, 'existing timer starts with custom intervals');
+    window.dispatchEvent(new Event('resize')); await wait(550);
+    check(isStarted && txtSpeaker.value === name, 'resize preserves the active speech');
+    pauseTimer(); check(isPaused, 'existing timer pauses');
+    btnRestart.click(); check(!isStarted, 'existing timer resets');
+    btnAbout.click(); document.getElementById('translators-tab').click();
+    await wait(350); await frame();
+    check(css(about).opacity === '1', 'dialog opening animation completes');
+    document.documentElement.dataset.controls = 'passed';
+})().catch(error => document.documentElement.dataset.failure = error.stack).finally(() => fetch('/test-complete'));`;
+
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg' };
+const gates = new Set();
+const server = http.createServer((request, response) => {
+    const relative = new URL(request.url, 'http://localhost').pathname.slice(1);
+    if (relative === 'test-gate') { gates.add(response); response.on('close', () => gates.delete(response)); return; }
+    if (relative === 'test-complete') { response.writeHead(204).end(); for (const gate of gates) gate.writeHead(204).end(); gates.clear(); return; }
+    let file = path.resolve(root, relative);
+    if (!file.startsWith(root + path.sep)) return response.writeHead(403).end();
+    if (readable && /\.min\.(css|js)$/.test(file)) { const source = file.replace(/\.min\.(css|js)$/, '.$1'); if (fs.existsSync(source)) file = source; }
+    if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return response.writeHead(404).end();
+    const extension = path.extname(file);
+    let content = fs.readFileSync(file);
+    if (extension === '.html') {
+        content = content.toString().replace(/<script\b[^>]*src=["']https?:[^>]*>[\s\S]*?<\/script>/gi, '');
+        content = content.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'none';"><script>${setup}</script>`);
+        content = content.replace('</body>', '<img src="/test-gate" hidden alt=""><script>' + test + '</script></body>');
+    }
+    response.writeHead(200, { 'Content-Type': (mime[extension] || 'application/octet-stream') + (['.html', '.css', '.js', '.json'].includes(extension) ? '; charset=utf-8' : '') }).end(content);
+});
+server.listen(0, '127.0.0.1', () => {
+    const child = spawn(browser, ['--headless=new', '--disable-gpu', '--disable-background-networking', '--no-first-run',
+        '--force-device-scale-factor=1', '--window-size=' + size, '--user-data-dir=' + profile, '--dump-dom',
+        ...(screenshot ? ['--screenshot=' + path.resolve(screenshot)] : []),
+        `http://127.0.0.1:${server.address().port}/index.html`], { windowsHide: true });
+    let stdout = '', stderr = '';
+    child.stdout.on('data', data => stdout += data); child.stderr.on('data', data => stderr += data);
+    const timeout = setTimeout(() => child.kill(), 25000);
+    child.on('error', error => console.error(error.message));
+    child.on('close', code => {
+        clearTimeout(timeout); server.close(); server.closeAllConnections();
+        try {
+            assert.equal(code, 0, stderr.slice(-1000));
+            const opening = stdout.slice(0, 2000);
+            assert.match(opening, /data-controls="passed"/, stdout.match(/data-failure="[^"]+/)?.[0] || 'Browser test did not complete');
+            assert.doesNotMatch(opening, /data-failure=/);
+            console.log('PASS ' + path.basename(root) + ' ' + size + ' ' + (readable ? 'source' : 'minified') + ': fields, duration editing, checkbox bounds, theme states, fullscreen header actions, translations, and timer behavior.');
+        } catch (error) { console.error(error.message); process.exitCode = 1; }
+    });
+});

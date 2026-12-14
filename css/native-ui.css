@@ -1,3 +1,4 @@
+:root { --control-font: Roboto, Helvetica, Arial, sans-serif; --timer-accent: #008577; --action-disabled-opacity: .35; }
 /* Material-style primitives used by the web timer. */
 html, body { color: #212121; font: 400 14px/20px Roboto, Arial, sans-serif; }
 a { color: #ff4081; font-weight: 500; }
@@ -16,60 +17,167 @@ p { margin: 0 0 16px; }
 }
 .ui-button--icon { min-width: 0; padding: 0; }
 button.ui-button:active { background-color: #8883; }
-button.ui-button:disabled { opacity: .35; cursor: default; }
+button.ui-button:disabled { opacity: var(--action-disabled-opacity); cursor: default; }
 @media (hover: hover) and (pointer: fine) {
     button.ui-button:hover:enabled { background-color: #8882; }
 }
+/* A single field shell for text, selects, and duration inputs. Contexts set size tokens. */
 .ui-textfield {
     position: relative;
     display: block;
     box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin: 0;
+    padding: 0;
+    font-size: var(--field-font-size, 16px);
+    --field-label-size: var(--field-font-size, 16px);
+    --field-label-raised-size: calc(var(--field-font-size, 16px) * .75);
 }
 .ui-textfield__input {
     display: block;
     box-sizing: border-box;
     width: 100%;
-    min-height: 48px;
+    min-width: 0;
+    height: var(--field-height, 48px);
+    min-height: 44px;
     margin: 0;
-    padding: 8px 0 0;
+    padding: 0;
     border: 0;
-    border-bottom: 1px solid #7778;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
     border-radius: 0;
     color: inherit;
-    background: linear-gradient(var(--timer-accent, #008577), var(--timer-accent, #008577)) center bottom / 0 2px no-repeat;
-    font: inherit;
+    background: linear-gradient(var(--timer-accent), var(--timer-accent)) center bottom / 0 2px no-repeat;
+    font: 400 var(--field-font-size, 16px)/1.4 var(--control-font);
+    text-align: start;
     transition: background-size .18s ease;
 }
 .ui-textfield__input:focus { outline: none; background-size: 100% 2px; }
+.ui-textfield__input:disabled { opacity: .56; }
 .ui-textfield__label {
     position: absolute;
-    inset: 0 0 auto;
-    color: #555;
-    font-size: .75em;
+    inset: calc((var(--field-height, 48px) - 1.2em) / 2) 0 auto;
+    display: block;
+    color: color-mix(in srgb, currentColor 76%, transparent);
+    font-size: var(--field-label-size);
     line-height: 1.2;
     pointer-events: none;
+    overflow: hidden;
+    text-align: start;
+    white-space: nowrap;
 }
-.ui-textfield--floating-label input { padding-top: 20px; }
-.ui-textfield--floating-label input:not([readonly]) + label {
-    top: 16px;
-    font-size: 1em;
+input.ui-textfield__input[readonly]:not(:placeholder-shown) + .ui-textfield__label,
+select.ui-textfield__input + .ui-textfield__label { visibility: hidden; }
+.ui-textfield > input.ui-textfield__input:not([readonly]) + .ui-textfield__label {
     transition: top .18s ease, font-size .18s ease, color .18s ease;
 }
-.ui-textfield--floating-label input:not([readonly]):is(:focus, :not(:placeholder-shown)) + label {
-    top: 0;
-    font-size: .75em;
+.ui-textfield > input.ui-textfield__input:not([readonly]):is(:focus, :not(:placeholder-shown)) { padding-top: .85em; }
+.ui-textfield > input.ui-textfield__input:not([readonly]):is(:focus, :not(:placeholder-shown)) + .ui-textfield__label {
+    top: 3px;
+    font-size: var(--field-label-raised-size);
 }
-.ui-textfield__input:focus + label { color: var(--timer-accent, #008577); }
+.ui-textfield > input.ui-textfield__input:not([readonly]):focus + .ui-textfield__label { color: var(--timer-accent); }
+/* Selects share the same arrow, underline, focus and disabled states. */
+select.ui-textfield__input { appearance: none; padding-inline-end: 1.85em; }
+.ui-textfield:has(> select)::after {
+    position: absolute;
+    top: calc(var(--field-height, 48px) / 2);
+    inset-inline-end: calc(var(--field-action-width, 0px) + var(--field-action-gap, 0px) + .35em);
+    border: .32em solid transparent;
+    border-top: .36em solid currentColor;
+    border-bottom: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+    content: '';
+}
+.ui-textfield:has(> select:disabled)::after { opacity: .56; }
+select.ui-textfield__input:invalid + .ui-textfield__label { visibility: visible; }
+.ui-textfield--with-action {
+    --field-action-width: 44px;
+    --field-action-gap: 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--field-action-gap, 0px);
+}
+.ui-textfield--with-action > .ui-textfield__label {
+    inset-inline-end: calc(var(--field-action-width) + var(--field-action-gap) + 1.85em);
+}
+.ui-textfield__input--numeric { appearance: textfield; text-align: center; font-variant-numeric: tabular-nums; }
+.ui-textfield__input--numeric::-webkit-inner-spin-button,
+.ui-textfield__input--numeric::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.ui-textfield--duration { --field-accessory-clearance: calc(var(--field-height, 48px) + 4px); width: min(100%, calc(8ch + var(--field-accessory-clearance))); }
+.ui-textfield--duration > .ui-textfield__input { padding-inline-end: var(--field-accessory-clearance); text-align: end; }
+.ui-textfield__accessory {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    top: 50%;
+    inset-inline: auto 0;
+    bottom: auto;
+    width: var(--field-height, 48px);
+    height: var(--field-height, 48px);
+    margin: 0;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font: inherit;
+}
+.ui-textfield__accessory img { display: block; width: 1.75em; height: 1.75em; margin: 0; }
+
+.ui-textfield--with-action:has(> button[hidden]) { --field-action-width: 0px; --field-action-gap: 0px; }
+select.ui-textfield__input { cursor: pointer; }
+select.ui-textfield__input:invalid { color: #555; }
+select.ui-textfield__input option { color: #212121; background: #fff; }
 .ui-layout__content { display: block; }
+/* Tables share their surface, typography, cell spacing and selection columns. */
 .ui-data-table {
-    border: 1px solid #7774;
-    border-collapse: collapse;
-    line-height: 1.4;
+    position: relative;
+    width: 100%;
+    table-layout: var(--table-layout, fixed);
+    border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--dialog-surface, #fff);
+    color: inherit;
+    font: 400 var(--table-font-size, var(--dialog-body, max(16px, 1rem)))/1.4 var(--control-font);
 }
-.ui-data-table :is(th, td) { box-sizing: border-box; height: 48px; padding: 8px 16px; }
-.ui-data-table th { background: var(--dialog-surface, #fff); text-align: start; }
-.ui-data-table__cell--non-numeric { text-align: start; }
+.ui-data-table :is(th, td) {
+    position: relative;
+    box-sizing: border-box;
+    height: var(--table-cell-height, 48px);
+    padding: var(--table-cell-padding-block, 12px) var(--table-cell-padding-inline, 18px);
+    vertical-align: middle;
+    text-align: end;
+    white-space: var(--table-white-space, nowrap);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.ui-data-table th {
+    padding-block: 0;
+    background: var(--dialog-bar, #fff);
+    font: inherit;
+}
+.ui-data-table td { border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+.ui-data-table :is(th, td):first-child { padding-inline-start: var(--table-edge-padding, 24px); }
+.ui-data-table :is(th, td):last-child { padding-inline-end: var(--table-edge-padding, 24px); }
+.ui-data-table .ui-data-table__cell--non-numeric { text-align: start; }
+.ui-data-table :is(th, td).timer-check-cell {
+    width: 40px;
+    min-width: 40px;
+    padding-inline: 4px;
+    text-align: center;
+}
+.ui-data-table .timer-check-cell > input.ui-checkbox { display: block; width: 20px; height: 20px; margin-inline: auto; }
+.ui-data-table--auto { --table-layout: auto; }
+.ui-data-table--compact {
+    --table-cell-height: auto;
+    --table-cell-padding-block: 8px;
+    --table-cell-padding-inline: 10px;
+    --table-edge-padding: 10px;
+    --table-white-space: normal;
+}
+.ui-data-table--compact :is(th, td) { padding-block: var(--table-cell-padding-block); overflow-wrap: anywhere; }
 .ui-shadow--2dp { box-shadow: 0 2px 4px #0003; }
 .ui-checkbox {
     width: 20px;

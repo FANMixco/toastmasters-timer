@@ -1,6 +1,8 @@
-/* Compact dialogs and full-screen phone pages share the same title tokens. */
+/* Compact dialogs and fullscreen pages share the same title tokens. */
 dialog.ui-dialog {
     --dialog-body: clamp(16px, .85vw, 28px);
+    --field-height: var(--dialog-close-size);
+    --field-font-size: var(--dialog-body);
     --dialog-close-size: max(48px, calc(var(--dialog-body) * 3));
     --dialog-close-glyph: calc(var(--dialog-body) * 1.5);
     --dialog-padding: calc(var(--dialog-body) * 1.5);
@@ -57,8 +59,6 @@ dialog > :is(.ui-dialog__content, .ui-layout__content) {
 }
 dialog .ui-dialog__content p { font: inherit; }
 dialog .ui-dialog__content p:last-child { margin-bottom: 0; }
-dialog .ui-textfield { width: 100%; }
-dialog .ui-textfield__input { box-sizing: border-box; font-size: var(--dialog-body); }
 dialog > .ui-dialog__actions {
     display: flex;
     flex: none;
@@ -165,35 +165,7 @@ button:focus-visible, #cmbSpeechType:focus-visible {
 }
 
 #divSpeakers { min-height: 0; overflow: auto; }
-#tblResults {
-    font-family: var(--control-font, Roboto, Helvetica, Arial, sans-serif);
-    font-size: var(--dialog-body, max(16px, 1rem));
-    line-height: 1.4;
-    background: var(--dialog-surface, #fff);
-    border-color: color-mix(in srgb, currentColor 20%, transparent);
-    border-collapse: separate;
-    border-spacing: 0;
-    box-shadow: none;
-}
-#tblResults :is(th, td) { vertical-align: middle; }
-#tblResults th {
-    padding: 0 18px;
-    font-weight: 400;
-    font-size: inherit;
-    line-height: inherit;
-    background: var(--dialog-bar, #fff);
-}
-#tblResults td {
-    padding: 12px 18px;
-    border: 0;
-    border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-}
-#tblResults :is(th, td):first-of-type { padding-left: 24px; }
-#tblResults :is(th, td):last-of-type { padding-right: 24px; }
-#tblResults :is(th.minSizeCol, td.tdDel) { width: 40px; padding-inline: 4px; text-align: center; }
-#tblResults td.tdDel { height: auto; }
-
-/* Shared Android dialog sizing and actions. */
+/* Shared dialog sizing and actions. */
 :is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) {
     --dialog-body: max(16px, 1rem);
     --dialog-body-size: var(--dialog-body);
@@ -271,26 +243,8 @@ button:focus-visible, #cmbSpeechType:focus-visible {
 .dark-timer #customMin { --mark: #9f52a1; }
 .dark-timer #customAvg { --mark: #1f41ff; }
 .dark-timer #customMax { --mark: #1ac6ca; }
+#customTimes .customSections > .ui-textfield { justify-self: end; }
 #customTimes .hCustom { margin: 0; padding: 0; font: 500 var(--dialog-body)/1.25 Roboto, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
-#customTimes .customSections .ui-textfield {
-    box-sizing: border-box;
-    width: 100%;
-    justify-self: end;
-    padding: 0;
-}
-#customTimes .customSections input { min-height: 48px; padding-inline-end: 40px; border-bottom: 0; font-variant-numeric: tabular-nums; cursor: pointer; }
-#customTimes .customSections .ui-textfield__label:not(.clockIcon) { display: none; }
-#customTimes .clockIcon {
-    display: grid;
-    place-items: center;
-    position: absolute;
-    inset: 0 0 0 auto !important;
-    width: 44px;
-    height: 100%;
-    margin: 0;
-}
-#customTimes .clockIcon img { display: block; margin: 0; }
-
 #setTimeDialog { --dialog-width: calc(var(--dialog-body-size) * 20); }
 #setTimeDialog > .ui-dialog__title,
 #customTimes .dialog-header .ui-dialog__title {
@@ -307,26 +261,6 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     gap: 8px;
 }
 .duration-fields label { display: grid; gap: 4px; text-align: center; }
-.duration-fields input {
-    appearance: textfield;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    min-height: var(--dialog-target-size);
-    color: #212121;
-    background: white;
-    border: 1px solid #777;
-    font: inherit;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-.duration-fields input:disabled { opacity: .5; }
-.duration-fields input::-webkit-inner-spin-button,
-.duration-fields input::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
 #aboutDialog {
     --dialog-width: calc(var(--dialog-body-size) * 36);
     --dialog-gutter: 32px;
@@ -401,7 +335,6 @@ button:focus-visible, #cmbSpeechType:focus-visible {
 #bodyAbout h6 { margin: 8px 0; font-size: var(--dialog-body-size); }
 #bodyAbout > br, #bodyAbout p:empty, #bodyHelp > br { display: none; }
 #bodyHelp table { margin-bottom: 12px; }
-#bodyHelp th, #bodyHelp td { height: auto; padding: 8px 10px; white-space: normal; overflow-wrap: anywhere; }
 #aboutDialog .ui-tabs__tab:focus-visible,
 #aboutDialog .ui-tabs__panel:focus-visible { outline-offset: -3px; }
 #aboutDialog .ui-tabs__panel {

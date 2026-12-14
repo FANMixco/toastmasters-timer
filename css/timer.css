@@ -112,21 +112,6 @@ a[disabled] {
 	display: block;
 }
 
-.ui-data-table {
-	table-layout: fixed;
-	width: 100%;
-}
-
-td,
-th,
-.ui-data-table__cell--non-numeric {
-	width: 100%;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	-o-text-overflow: ellipsis;
-}
-
 .row {
 	width: 80%;
 	margin: auto;
@@ -267,6 +252,7 @@ body {
     padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
 }
 .timer-setup {
+    --field-font-size: var(--field-font);
     grid-area: setup;
     width: min(100%, 720px);
     min-width: 0;
@@ -278,28 +264,6 @@ body {
     padding: 0;
     text-align: start;
 }
-#divSpeaker { display: block; }
-#divSpeechType { display: flex; align-items: center; gap: 4px; }
-#cmbSpeechType, #txtSpeaker {
-    box-sizing: border-box;
-    height: var(--field-height);
-    padding: 12px 0 0;
-    font: inherit;
-    font-size: var(--field-font);
-    border-bottom: 1px solid #7778;
-}
-#cmbSpeechType {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding-inline-end: .75em;
-    background: transparent;
-    color: inherit;
-    border: 0;
-    border-bottom: 1px solid #7778;
-    cursor: pointer;
-}
-#cmbSpeechType:invalid { color: #555; }
-#cmbSpeechType option { color: #212121; background: #fff; }
 #btnEditCustom:not([hidden]) {
     display: grid;
     flex: 0 0 44px;
@@ -312,7 +276,7 @@ body {
     background: transparent;
     cursor: pointer;
 }
-#btnEditCustom:disabled { opacity: .35; }
+#btnEditCustom:disabled { opacity: var(--action-disabled-opacity); }
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -321,23 +285,6 @@ body {
     clip-path: inset(50%);
     white-space: nowrap;
 }
-#divSpeaker .ui-textfield__label {
-    top: 0;
-    display: flex;
-    align-items: start;
-    visibility: visible;
-    padding-top: calc((var(--field-height) - 1.2em + 12px) / 2);
-    font-size: var(--field-font);
-    line-height: 1.2;
-    color: #555;
-    transition: color .18s, font-size .18s, padding .18s;
-}
-#divSpeaker .ui-textfield__input:is(:focus, :not(:placeholder-shown)) + .ui-textfield__label {
-    color: var(--timer-accent, #008577);
-    padding-top: 0;
-    font-size: calc(var(--field-font) * .72);
-}
-#txtSpeaker:is(:focus, :not(:placeholder-shown)) { padding-top: 20px; }
 #options {
     display: flex;
     flex-wrap: wrap;
@@ -429,6 +376,8 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 }
 #ctrlOpts .column { width: 100%; min-width: 0; display: grid; justify-items: center; }
 #ctrlOpts button {
+    /* CSS and SVG timer glyphs share opaque ink before theme inversion. */
+    color: #000;
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
@@ -438,7 +387,7 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
     margin: 0;
     padding: 0;
 }
-#controls #ctrlOpts button:disabled { opacity: .35; }
+#controls #ctrlOpts button:disabled { opacity: var(--action-disabled-opacity); }
 #ctrlOpts img { display: block; width: var(--glyph-size); height: var(--glyph-size); margin: 0; }
 #ctrlOpts #imgStop { width: calc(var(--glyph-size) * 1.12); height: calc(var(--glyph-size) * 1.12); }
 /* Balance the open Restart arrow against Stop with the same scale in both Restart states. */
