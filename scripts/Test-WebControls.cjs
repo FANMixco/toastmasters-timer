@@ -6,6 +6,8 @@ const os = require('node:os');
 const http = require('node:http');
 const { spawn } = require('node:child_process');
 const browser = process.argv[2], size = process.argv[3] || '412,915', readable = process.argv.includes('--source');
+const touch = process.argv.includes('--touch');
+const dark = process.argv.includes('--dark');
 const screenshot = process.argv.find(arg => arg.startsWith('--screenshot='))?.slice('--screenshot='.length);
 const root = path.resolve(__dirname, '..');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-web-controls-'));
@@ -24,8 +26,28 @@ const test = `(async () => {
     const css = (element, pseudo) => getComputedStyle(element, pseudo);
     for (let attempt = 0; attempt < 50 && (typeof lngObject === 'undefined' || !lngObject || typeof db === 'undefined' || !db); attempt++) await wait(100);
     check(lngObject && db, 'local translations and timer storage load');
+    if (${dark}) { selectedColor = 1; invertColors(); timeDialogInvert(1); }
     await frame();
-    if (dialogWelcome.open) dialogWelcome.querySelector('.close').click();
+    if (!dialogWelcome.open) dialogWelcome.showModal();
+    const welcomePage = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)').matches;
+    check(dialogWelcome.classList.contains('dialog-page-active') === welcomePage, 'Welcome uses only the short touch-landscape page policy');
+    const welcomeHeader = dialogWelcome.querySelector('.dialog-header');
+    const welcomeActions = dialogWelcome.querySelector('.ui-dialog__actions');
+    const welcomeBounds = dialogWelcome.getBoundingClientRect();
+    if (welcomePage) {
+        check(Math.abs(welcomeBounds.width - innerWidth) < 1 && Math.abs(welcomeBounds.height - innerHeight) < 1, 'Welcome fills the available viewport: '+[welcomeBounds.width,welcomeBounds.height,innerWidth,innerHeight,css(dialogWelcome).width,css(dialogWelcome).height,css(dialogWelcome).maxWidth,css(dialogWelcome).padding,css(dialogWelcome).borderWidth,css(dialogWelcome).boxSizing,css(document.body).margin,css(document.documentElement).zoom]);
+        check(Math.abs(welcomeHeader.getBoundingClientRect().top - welcomeActions.getBoundingClientRect().top) < 1, 'Welcome actions share the top title row');
+        check(!welcomeHeader.querySelector('.dialog-close-icon'), 'Welcome explicitly omits the X');
+        check(btnYesChallenge.checkVisibility() && btnNoChallenge.checkVisibility(), 'Welcome keeps explicit Yes and No in the top row');
+        check(css(welcomeHeader).backgroundColor === css(welcomeActions).backgroundColor, 'Welcome top bar has one background');
+        check(css(welcomeHeader).backgroundColor === (selectedColor === 1 ? 'rgb(219, 219, 219)' : 'rgb(255, 255, 255)'), 'Welcome uses the Android app-bar surface before theme inversion');
+        check(welcomeHeader.getBoundingClientRect().height === 64, 'Welcome uses the Android full-screen app-bar height');
+        btnNoChallenge.click();
+        check(!dialogWelcome.open, 'Welcome No invokes the existing dismissal');
+    } else {
+        check(welcomeBounds.width < innerWidth && css(welcomeActions).display === 'flex', 'compact Welcome retains footer actions');
+        dialogWelcome.querySelector('.close').click();
+    }
     check(document.querySelector('#superContainer').checkVisibility(), 'main timer visible');
     check(!document.querySelector('#extrasDialog, #preAgenda, #personalPresets, #switch-meeting-panel'), 'web editions retain their smaller feature set');
     const main = document.querySelector('#cmbSpeechType'), shell = main.parentElement;
@@ -97,10 +119,13 @@ const test = `(async () => {
 
     btnAbout.click(); await frame();
     const about = document.getElementById('aboutDialog'), header = about.querySelector('.dialog-header');
+    if (innerWidth <= 600 || innerHeight <= 480) { const rect = about.getBoundingClientRect(); check(Math.abs(rect.width - innerWidth) < 1 && Math.abs(rect.height - innerHeight) < 1, 'About fills compact screens: '+[rect.width,rect.height,innerWidth,innerHeight,css(about).width,css(about).height]); }
     const actions = document.getElementById('divCloseAbout'), actionButton = document.getElementById('btnSponsor2Us');
     const compact = matchMedia('(max-width: 600px), (max-height: 480px)').matches;
     if (compact) {
         const head = header.getBoundingClientRect(), controls = actions.getBoundingClientRect(), button = actionButton.getBoundingClientRect();
+        check(css(header).backgroundColor === css(actions).backgroundColor && css(header).backgroundColor === (selectedColor === 1 ? 'rgb(219, 219, 219)' : 'rgb(255, 255, 255)'), 'About uses one Android app-bar surface');
+        check(head.height === 64, 'About uses the Android full-screen app-bar height');
         check(css(about).display === 'grid' && css(actions).position === 'static', 'fullscreen header actions use shared layout without an absolute override');
         check(Math.abs(head.top - controls.top) < 1 && button.left >= head.right - 1 && button.right <= innerWidth && button.top >= head.top && button.bottom <= controls.bottom,
             'fullscreen action buttons fit the top-right row');
@@ -151,7 +176,9 @@ const server = http.createServer((request, response) => {
 });
 server.listen(0, '127.0.0.1', () => {
     const child = spawn(browser, ['--headless=new', '--disable-gpu', '--disable-background-networking', '--no-first-run',
-        '--force-device-scale-factor=1', '--window-size=' + size, '--user-data-dir=' + profile, '--dump-dom',
+        '--force-device-scale-factor=1', '--window-size=' + size,
+        ...(touch ? ['--blink-settings=primaryPointerType=2,availablePointerTypes=2'] : []),
+        ...(dark ? ['--force-dark-mode'] : []), '--user-data-dir=' + profile, '--dump-dom',
         ...(screenshot ? ['--screenshot=' + path.resolve(screenshot)] : []),
         `http://127.0.0.1:${server.address().port}/index.html`], { windowsHide: true });
     let stdout = '', stderr = '';

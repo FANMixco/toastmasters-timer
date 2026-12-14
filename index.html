@@ -91,8 +91,8 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/timer.min.css?v=shared-controls-20261214" />
     <link rel="stylesheet" href="css/native-ui.min.css?v=shared-controls-20261214" />
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-dialogs.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/responsive.min.css?v=shared-controls-20261214" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=dialog-headers-20261214" />
+    <link rel="stylesheet" href="css/responsive.min.css?v=dialog-headers-20261214" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js?v=parity-1"></script>
@@ -268,15 +268,17 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnCloseMeeting" type="button" class="ui-button close" data-tag="close"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog centeredDialog" id="welcomeDialog" aria-labelledby="welcomeTtl">
-        <h4 class="ui-dialog__title" id="welcomeTtl" data-tag="stickMsgTitle"></h4>
+    <dialog class="ui-dialog centeredDialog ui-dialog--header-actions" data-dialog-size="touch-landscape" data-dialog-close="none" id="welcomeDialog" aria-labelledby="welcomeTtl">
+        <header class="dialog-header">
+            <h4 class="ui-dialog__title" id="welcomeTtl" data-tag="stickMsgTitle"></h4>
+        </header>
         <div class="ui-dialog__content" tabindex="-1" autofocus>
             <p data-tag="stickMsg"></p>
         </div>
         <div class="ui-dialog__actions">
-            <button id="btnYesChallenge" type="button" class="ui-button ui-button--primary"
+            <button id="btnYesChallenge" data-dialog-header-action type="button" class="ui-button ui-button--primary"
                     data-tag="confirm"></button>
-            <button id="btnNoChallenge" type="button" class="ui-button close" data-tag="cancel"></button>
+            <button id="btnNoChallenge" data-dialog-header-action type="button" class="ui-button close" data-tag="cancel"></button>
         </div>
     </dialog>
     <dialog class="ui-dialog" id="confirmDialog" aria-labelledby="confirmDialog-title">
@@ -289,9 +291,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnYesConfirm" type="button" class="ui-button ui-button--primary" data-tag="confirm"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog ui-dialog--header-actions" id="aboutDialog" aria-labelledby="about-tab">
+    <dialog class="ui-dialog ui-dialog--header-actions" data-dialog-size="page" id="aboutDialog" aria-labelledby="about-tab">
         <header class="dialog-header" tabindex="-1" autofocus>
             <button class="dialog-close-icon" type="button" aria-label="Close"></button>
+            <h2 class="ui-dialog__title" data-dialog-page-title data-tag="about"></h2>
         </header>
         <main class="ui-layout__content">
             <div class="ui-tabs">
@@ -564,7 +567,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="js/db/dbHandler.min.js?v=timer-cleanup-1"></script>
     <script src="js/db/customDBActions.min.js?v=shared-controls-20261214"></script>
     <script src="js/lib/fadeTo.min.js" defer></script>
-    <script src="js/timer.min.js?v=dialogs-2"></script>
+    <script src="js/timer.min.js?v=dialog-headers-20261214"></script>
     <script src="browserSpecific/js/extras.min.js?v=widget-5"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"

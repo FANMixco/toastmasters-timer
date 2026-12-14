@@ -9,7 +9,8 @@ dialog.ui-dialog {
     --dialog-width: calc(var(--dialog-body) * 24);
     --dialog-shadow: 0, 0, 0;
     --dialog-surface: #fff;
-    --dialog-bar: #fff;
+    --dialog-app-bar-surface: #fff;
+    --dialog-bar: var(--dialog-app-bar-surface);
     box-sizing: border-box;
     position: fixed;
     inset: 0;
@@ -33,8 +34,10 @@ dialog.ui-dialog {
     text-align: start;
 }
 .dark-timer dialog {
+    --timer-accent: #7f343b;
     --dialog-surface: #c0c0c0;
-    --dialog-bar: #dbdbdb;
+    --dialog-app-bar-surface: #dbdbdb;
+    --dialog-bar: var(--dialog-app-bar-surface);
     --dialog-shadow: 255, 255, 255;
     color: #101010;
 }
@@ -44,7 +47,7 @@ dialog::backdrop, dialog.ui-dialog + .backdrop { background: #0008; }
 dialog .ui-dialog__title {
     margin: 0;
     padding: calc(var(--dialog-body) * 1.25) var(--dialog-padding) calc(var(--dialog-body) * .5);
-    font: 700 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif;
+    font: 600 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif;
     text-align: start;
     overflow-wrap: anywhere;
 }
@@ -173,9 +176,13 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     --dialog-action-size: calc(var(--dialog-body) * .875);
     --control-font: Roboto, Helvetica, Arial, sans-serif;
     inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+
+    font-family: var(--control-font);
+}
+/* Compact gutters must never constrain the shared full-screen shell. */
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog):not(.dialog-page-active) {
     max-width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
     max-height: calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    font-family: var(--control-font);
 }
 #welcomeDialog { --dialog-width: calc(var(--dialog-body) * 17.5); }
 :is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog)::backdrop { background: rgba(0, 0, 0, .5); }
@@ -183,6 +190,7 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     padding: var(--dialog-body) var(--dialog-padding) 0;
     font: 600 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif;
 }
+#welcomeDialog:not(.dialog-page-active) > .dialog-header > .ui-dialog__title { padding: var(--dialog-body) var(--dialog-padding) 0; font: 600 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif; }
 #welcomeDialog > .ui-dialog__content { text-align: center; padding-top: calc(var(--dialog-body) * 1.25); }
 :is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) > .ui-dialog__content:focus { outline: none; }
 #welcomeDialog .ui-dialog__content p { margin-bottom: 16px; }
@@ -208,16 +216,6 @@ button:focus-visible, #cmbSpeechType:focus-visible {
 }
 @media (min-width: 1600px) and (min-height: 850px) {
     :is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) { --dialog-body: clamp(max(16px, 1rem), .83vw, max(32px, 2rem)); }
-}
-@media (orientation: landscape) and (pointer: coarse) and (max-height: 480px) {
-    #welcomeDialog {
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        max-height: none;
-        border-radius: 0;
-        box-shadow: none;
-    }
 }
 
 #customTimes { --dialog-width: calc(var(--dialog-body) * 26.25); }
@@ -261,8 +259,8 @@ button:focus-visible, #cmbSpeechType:focus-visible {
     gap: 8px;
 }
 .duration-fields label { display: grid; gap: 4px; text-align: center; }
-#aboutDialog {
-    --dialog-width: calc(var(--dialog-body-size) * 36);
+#aboutDialog { --dialog-width: calc(var(--dialog-body-size) * 36); }
+#aboutDialog:not(.dialog-page-active) {
     --dialog-gutter: 32px;
     max-width: calc(100% - var(--dialog-gutter));
     max-height: min(84dvh, calc(100dvh - var(--dialog-gutter)));

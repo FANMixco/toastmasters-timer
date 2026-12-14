@@ -63,7 +63,7 @@
 }
 
 @media (max-width: 600px), (max-height: 480px) {
-    dialog:is(#timeTable, #aboutDialog) {
+    dialog#timeTable {
         width: 100%;
         height: 100%;
         max-width: none;
@@ -71,7 +71,7 @@
         border-radius: 0;
         box-shadow: none;
     }
-    :is(#timeTable, #aboutDialog) > .dialog-header {
+    #timeTable > .dialog-header {
         display: flex;
         align-items: center;
         min-height: 56px;
@@ -79,11 +79,10 @@
         border-bottom: 1px solid #7774;
         background: var(--dialog-bar);
     }
-    :is(#timeTable, #aboutDialog) .dialog-header .ui-dialog__title { padding: 0 12px; }
-    :is(#timeTable, #aboutDialog) .dialog-close-icon { display: grid; place-items: center; }
-    :is(#timeTable, #aboutDialog) > .ui-dialog__actions .close { display: none; }
+    #timeTable .dialog-header .ui-dialog__title { padding: 0 12px; }
+    #timeTable .dialog-close-icon { display: grid; place-items: center; }
+    #timeTable > .ui-dialog__actions .close:not([data-dialog-header-action]) { display: none; }
     #timeTable > .ui-dialog__actions { display: none; }
-    #aboutDialog > .ui-dialog__actions { justify-content: end; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
     dialog#customTimes {
@@ -111,7 +110,7 @@
         padding: 0;
         border: 0;
     }
-    #customTimes > .ui-dialog__actions .close { display: none; }
+    #customTimes > .ui-dialog__actions .close:not([data-dialog-header-action]) { display: none; }
     #bodyCustomTimes { width: min(100%, 640px); box-sizing: border-box; align-self: center; }
 }
 @media (horizontal-viewport-segments: 2) {
@@ -154,23 +153,57 @@
     #circleCntrls { margin-block: 8px; }
 }
 
-/* Fullscreen dialog actions occupy a shared header row, without overlay positioning. */
-@media (max-width: 600px), (max-height: 480px) {
-    dialog.ui-dialog--header-actions[open] {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        grid-template-rows: auto minmax(0, 1fr);
-    }
-    .ui-dialog--header-actions > .dialog-header { grid-area: 1 / 1; }
-    .ui-dialog--header-actions > .ui-layout__content { grid-area: 2 / 1 / 3 / -1; }
-    .ui-dialog--header-actions > .ui-dialog__actions {
-        grid-area: 1 / 2;
-        position: static;
-        min-height: max(56px, var(--dialog-close-size));
-        align-items: center;
-        justify-content: end;
-        padding: 0 12px;
-        border: 0;
-        border-block-end: 1px solid #7774;
-    }
+/* The shared controller activates the same header/action shell for either size policy. */
+dialog.ui-dialog--header-actions.dialog-page-active {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
 }
+dialog.ui-dialog--header-actions.dialog-page-active[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+.ui-dialog--header-actions.dialog-page-active > .dialog-header {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    box-sizing: border-box;
+    min-height: calc(var(--dialog-body-size) * 4);
+    padding-inline: calc(var(--dialog-body-size) * .5) 0;
+    gap: calc(var(--dialog-body-size) * .5);
+    border-bottom: 1px solid #7774;
+    background: var(--dialog-bar);
+}
+.ui-dialog--header-actions.dialog-page-active .dialog-close-icon { display: grid; place-items: center; }
+.ui-dialog--header-actions.dialog-page-active .dialog-header .ui-dialog__title {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.ui-dialog--header-actions.dialog-page-active > :is(.ui-layout__content, .ui-dialog__content) { grid-area: 2 / 1 / 3 / -1; }
+.ui-dialog--header-actions.dialog-page-active > .ui-dialog__actions {
+    grid-area: 1 / 2;
+    position: static;
+    box-sizing: border-box;
+    min-height: calc(var(--dialog-body-size) * 4);
+    align-items: center;
+    justify-content: end;
+    padding: 0 var(--dialog-body-size);
+    border: 0;
+    border-block-end: 1px solid #7774;
+    background: var(--dialog-bar);
+}
+.ui-dialog--header-actions.dialog-page-active > .ui-dialog__actions .close:not([data-dialog-header-action]) { display: none; }
+.ui-dialog--header-actions.dialog-page-active .dialog-header .ui-dialog__title {
+    flex: 1 1 auto;
+    font: 600 calc(var(--dialog-body-size) * 1.25)/1.6 system-ui, sans-serif;
+}
+.ui-dialog--header-actions.dialog-page-active > .ui-dialog__actions .ui-button {
+    font: 500 calc(var(--dialog-body-size) * .875)/1.4 system-ui, sans-serif;
+}
+.ui-dialog--header-actions:not(.dialog-page-active) [data-dialog-page-title] { display: none; }

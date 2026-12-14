@@ -903,6 +903,21 @@ initializeDB(currentDB, latestDB);
 lastColor = bgColors[selectedColor];
 invertColors();
 
+// Shared page sizing; existing close and action elements retain their handlers.
+const compactDialogPage = window.matchMedia('(max-width: 600px), (max-height: 480px)');
+const touchLandscapeDialogPage = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)');
+const responsiveDialogs = document.querySelectorAll('.ui-dialog--header-actions[data-dialog-size]');
+function syncDialogPageLayouts() {
+    responsiveDialogs.forEach(dialog => {
+        const fullScreen = dialog.dataset.dialogSize === 'touch-landscape'
+            ? touchLandscapeDialogPage.matches : compactDialogPage.matches;
+        dialog.classList.toggle('dialog-page-active', fullScreen);
+    });
+}
+compactDialogPage.addEventListener('change', syncDialogPageLayouts);
+touchLandscapeDialogPage.addEventListener('change', syncDialogPageLayouts);
+syncDialogPageLayouts();
+
 document.querySelectorAll('.dialog-close-icon').forEach(button => {
     const dialog = button.closest('dialog');
     const close = dialog.querySelector('button.close');
