@@ -272,10 +272,17 @@ body {
     height: 44px;
     padding: 0;
     border: 0;
-    border-radius: 4px;
+    border-radius: 50%;
     background: transparent;
+    color: inherit;
     cursor: pointer;
 }
+#btnEditCustom img { display: block; width: 68%; height: 68%; object-fit: contain; filter: brightness(0); }
+@media (hover: hover) and (pointer: fine) {
+    #btnEditCustom:hover:enabled { background: color-mix(in srgb, currentColor 8%, transparent); }
+}
+#btnEditCustom:active:enabled { background: color-mix(in srgb, currentColor 8%, transparent); }
+#btnEditCustom:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 #btnEditCustom:disabled { opacity: var(--action-disabled-opacity); }
 .visually-hidden {
     position: absolute;
