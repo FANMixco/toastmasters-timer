@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Uložit šablonu agendy",
     "agendaActions": "Akce agendy",
     "delete": "Smazat",
-    "supportTimer": "Kupte nám kafičku!"
+    "supportTimer": "Kupte nám kafičku!",
+    "displayCustomSpeechNames": "Zobrazovat vlastní názvy projevů",
+    "displayCustomSpeechNamesDescription": "Nahradit výchozí typ projevu vlastním názvem ve výběru projevů."
 }

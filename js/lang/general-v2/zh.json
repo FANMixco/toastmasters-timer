@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "保存议程模板",
     "agendaActions": "议程操作",
     "delete": "删除",
-    "supportTimer": "给我们买杯咖啡！"
+    "supportTimer": "给我们买杯咖啡！",
+    "displayCustomSpeechNames": "显示自定义演讲名称",
+    "displayCustomSpeechNamesDescription": "在演讲选择器中用自定义名称替换默认演讲类型。"
 }

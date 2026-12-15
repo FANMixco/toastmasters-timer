@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Salvează șablonul de agendă",
     "agendaActions": "Acțiuni pentru agendă",
     "delete": "Șterge",
-    "supportTimer": "Cumpără-ne o cafea!"
+    "supportTimer": "Cumpără-ne o cafea!",
+    "displayCustomSpeechNames": "Afișează numele personalizate ale discursurilor",
+    "displayCustomSpeechNamesDescription": "Înlocuiește tipul implicit de discurs cu numele personalizat în selectorul de discursuri."
 }

@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Save agenda template",
     "agendaActions": "Agenda actions",
     "delete": "Delete",
-    "supportTimer": "Buy us a coffee!"
+    "supportTimer": "Buy us a coffee!",
+    "displayCustomSpeechNames": "Display custom speech names",
+    "displayCustomSpeechNamesDescription": "Replace the default speech type with the custom name in the speech selector."
 }

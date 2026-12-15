@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "안건 템플릿 저장",
     "agendaActions": "안건 작업",
     "delete": "삭제",
-    "supportTimer": "커피 한 잔 사주세요!"
+    "supportTimer": "커피 한 잔 사주세요!",
+    "displayCustomSpeechNames": "사용자 지정 연설 이름 표시",
+    "displayCustomSpeechNamesDescription": "연설 선택기에서 기본 연설 유형을 사용자 지정 이름으로 바꿉니다."
 }

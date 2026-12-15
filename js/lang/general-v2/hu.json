@@ -158,5 +158,7 @@
     "agendaActions": "Napirendműveletek",
     "delete": "Törlés",
     "supportTimer": "Vegyél nekünk egy kávét!",
-    "clapping": "Taps"
+    "clapping": "Taps",
+    "displayCustomSpeechNames": "Egyéni beszédnevek megjelenítése",
+    "displayCustomSpeechNamesDescription": "A beszédválasztóban az alapértelmezett beszédtípus helyett az egyéni név jelenjen meg."
 }

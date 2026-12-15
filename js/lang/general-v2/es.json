@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Guardar plantilla de agenda",
     "agendaActions": "Acciones de la agenda",
     "delete": "Eliminar",
-    "supportTimer": "¡Compranos un café!"
+    "supportTimer": "¡Compranos un café!",
+    "displayCustomSpeechNames": "Mostrar nombres de discursos personalizados",
+    "displayCustomSpeechNamesDescription": "Sustituye el tipo de discurso predeterminado por el nombre personalizado en el selector de discursos."
 }

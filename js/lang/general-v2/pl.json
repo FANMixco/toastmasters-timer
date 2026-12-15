@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Zapisz szablon agendy",
     "agendaActions": "Działania dotyczące agendy",
     "delete": "Usuń",
-    "supportTimer": "Kup nam kawę!"
+    "supportTimer": "Kup nam kawę!",
+    "displayCustomSpeechNames": "Wyświetlaj własne nazwy przemówień",
+    "displayCustomSpeechNamesDescription": "Zastąp domyślny typ przemówienia własną nazwą na liście wyboru przemówień."
 }

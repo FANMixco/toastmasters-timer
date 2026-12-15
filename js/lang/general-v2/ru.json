@@ -158,5 +158,7 @@
     "agendaActions": "Действия с повесткой",
     "delete": "Удалить",
     "supportTimer": "Купи нам кофе!",
-    "extrasTitle": "Дополнительно"
+    "extrasTitle": "Дополнительно",
+    "displayCustomSpeechNames": "Показывать пользовательские названия речей",
+    "displayCustomSpeechNamesDescription": "Заменять стандартный тип речи пользовательским названием в списке выбора речей."
 }

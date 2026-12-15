@@ -158,5 +158,7 @@
     "agendaActions": "Akcie agendy",
     "delete": "Odstrániť",
     "supportTimer": "Kúpte nám kávu!",
-    "actions": "Akcie"
+    "actions": "Akcie",
+    "displayCustomSpeechNames": "Zobrazovať vlastné názvy prejavov",
+    "displayCustomSpeechNamesDescription": "Nahradiť predvolený typ prejavu vlastným názvom vo výbere prejavov."
 }

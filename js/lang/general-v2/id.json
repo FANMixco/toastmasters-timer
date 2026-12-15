@@ -158,5 +158,7 @@
     "agendaActions": "Tindakan agenda",
     "delete": "Hapus",
     "supportTimer": "Belikan kami kopi!",
-    "ninja-mode": "Mode ninja"
+    "ninja-mode": "Mode ninja",
+    "displayCustomSpeechNames": "Tampilkan nama pidato khusus",
+    "displayCustomSpeechNamesDescription": "Ganti jenis pidato bawaan dengan nama khusus di pemilih pidato."
 }

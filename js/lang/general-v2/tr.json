@@ -158,5 +158,7 @@
     "agendaActions": "Gündem işlemleri",
     "delete": "Sil",
     "supportTimer": "Bize bir kahve ısmarla!",
-    "any-topic": "Herhangi bir konu"
+    "any-topic": "Herhangi bir konu",
+    "displayCustomSpeechNames": "Özel konuşma adlarını göster",
+    "displayCustomSpeechNamesDescription": "Konuşma seçicisinde varsayılan konuşma türünü özel adla değiştirir."
 }
