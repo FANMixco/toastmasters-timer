@@ -15,7 +15,13 @@ The original and Lite editions share the four readable stylesheets in `css/` and
 
 Fields fill their container. Layouts supply `--field-height` and `--field-font-size`; the main timer maps its existing responsive `--field-font` to the shared font variable. Dialogs derive both sizes from their own tokens. Keep widths and positioning in layouts rather than adding control-specific borders, arrows, or focus styles.
 
-`.ui-dialog--header-actions` uses the shared `data-dialog-size="page"` or `data-dialog-size="touch-landscape"` policy to place actions in the full-screen top bar and return them to the compact footer. `data-dialog-close="none"` omits the X for Welcome, preserving explicit Yes/No actions. Full-screen surfaces use Android’s 64 px app bar (at the default text size), matching light/dark colors, and no compact outer gutter. This belongs to shared responsive CSS; browser-specific Extras styles do not position dialog buttons.
+The canonical dialog runtime is `js/components/native-ui.js`, exposing `UIControls.mountDialog` and `UIControls.mountTabs`. It is identical to Android's `Assets/native-ui.js` and contains no timer IDs, translations or native bridge calls. `js/app/dialogs.js` registers the existing timer dialogs and cleanup; `js/app/duration-editor.js` owns time formatting, clapping state and editor behavior.
+
+`css/native-dialogs.css` is the shared generated shell. `css/static-dialogs.css` provides the static-markup renderer used here, selected with `.ui-dialog--static`. `css/timer-dialogs.css` contains screen-specific content, widths and theme integration. The static renderer preserves the existing appearance; it does not import Android features. Both renderers use the same runtime sizing policies, optional X and existing action elements.
+
+`.ui-dialog--header-actions` and `data-dialog-size="page"` put actions in the full-screen top bar on compact screens. `touch-landscape` limits full screen to landscape touch screens at most 480 CSS pixels high. Welcome keeps explicit Yes/No with no X. About's title appears only in full screen. Tabs are scoped per group and support independent keyboard/RTL navigation.
+
+From the Android checkout, `node Assets/sync-ui-controls.cjs --check` verifies framework copies; `--write` explicitly synchronizes only framework files. Application bindings and feature styles are excluded.
 
 Tables share `--table-font-size`, `--table-cell-height`, `--table-cell-padding-block`, `--table-cell-padding-inline`, `--table-edge-padding`, and `--table-white-space`. Selection-cell padding takes precedence over first/last-column padding. Results remain scrollable in their existing modal; no inline meeting panel, pagination, settings, or agenda features are added.
 

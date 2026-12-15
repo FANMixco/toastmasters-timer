@@ -91,8 +91,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="css/timer.min.css?v=shared-controls-20261214" />
     <link rel="stylesheet" href="css/native-ui.min.css?v=shared-controls-20261214" />
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-dialogs.min.css?v=dialog-headers-20261214" />
-    <link rel="stylesheet" href="css/responsive.min.css?v=dialog-headers-20261214" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/static-dialogs.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/responsive.min.css?v=framework-split-20261215" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js?v=parity-1"></script>
@@ -225,7 +227,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 Toastmasters</a><span id='spanCopyright3' data-tag="copyright3"></span>.
         </footer>
     </div>
-    <dialog class="ui-dialog" id="timeTable" aria-labelledby="titleMeeting">
+    <dialog class="ui-dialog ui-dialog--static" id="timeTable" aria-labelledby="titleMeeting">
         <header class="dialog-header" tabindex="-1" autofocus>
             <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" id="titleMeeting"></h2>
@@ -268,7 +270,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnCloseMeeting" type="button" class="ui-button close" data-tag="close"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog centeredDialog ui-dialog--header-actions" data-dialog-size="touch-landscape" data-dialog-close="none" id="welcomeDialog" aria-labelledby="welcomeTtl">
+    <dialog class="ui-dialog ui-dialog--static centeredDialog ui-dialog--header-actions" data-dialog-size="touch-landscape" data-dialog-close="none" id="welcomeDialog" aria-labelledby="welcomeTtl">
         <header class="dialog-header">
             <h4 class="ui-dialog__title" id="welcomeTtl" data-tag="stickMsgTitle"></h4>
         </header>
@@ -281,7 +283,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnNoChallenge" data-dialog-header-action type="button" class="ui-button close" data-tag="cancel"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="confirmDialog" aria-labelledby="confirmDialog-title">
+    <dialog class="ui-dialog ui-dialog--static" id="confirmDialog" aria-labelledby="confirmDialog-title">
         <h2 class="ui-dialog__title" id="confirmDialog-title" data-tag="confirmTitle" tabindex="-1" autofocus></h2>
         <div class="ui-dialog__content">
             <p data-tag="deleteConfirmation"></p>
@@ -291,7 +293,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnYesConfirm" type="button" class="ui-button ui-button--primary" data-tag="confirm"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog ui-dialog--header-actions" data-dialog-size="page" id="aboutDialog" aria-labelledby="about-tab">
+    <dialog class="ui-dialog ui-dialog--static ui-dialog--header-actions" data-dialog-size="page" id="aboutDialog" aria-labelledby="about-tab">
         <header class="dialog-header" tabindex="-1" autofocus>
             <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" data-dialog-page-title data-tag="about"></h2>
@@ -452,7 +454,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 data-tag="sponsorUs"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="changesDialog" aria-labelledby="changesDialog-title">
+    <dialog class="ui-dialog ui-dialog--static" id="changesDialog" aria-labelledby="changesDialog-title">
         <h2 class="ui-dialog__title" id="changesDialog-title" data-tag="changesTitle" tabindex="-1" autofocus></h2>
         <div class="ui-dialog__content">
             <p data-tag="changesBody"></p>
@@ -462,7 +464,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnYesChanges" type="button" class="ui-button ui-button--primary" data-tag="confirm"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="setTimeDialog" aria-labelledby="setTimeTitle">
+    <dialog class="ui-dialog ui-dialog--static" id="setTimeDialog" aria-labelledby="setTimeTitle">
         <h4 class="ui-dialog__title" id="setTimeTitle" data-tag="setTime"></h4>
         <div class="ui-dialog__content duration-fields" tabindex="-1" autofocus>
             <label for="txtH">H
@@ -481,7 +483,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnClearTime" type="button" class="ui-button" data-tag="clear"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog fullscreen-dialog-iframe fullscreen-dialog" id="easterEggDialog">
+    <dialog class="ui-dialog ui-dialog--static fullscreen-dialog-iframe fullscreen-dialog" id="easterEggDialog">
         <div class="fakeContainer">
             <input class="fakeTxt" type="text" readonly />
         </div>
@@ -496,7 +498,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 data-tag="close"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog" id="customTimes" data-dialog-kind="preset" data-dialog-size="page" aria-labelledby="custom-title">
+    <dialog class="ui-dialog ui-dialog--static" id="customTimes" data-dialog-kind="preset" data-dialog-size="page" aria-labelledby="custom-title">
         <header class="dialog-header" tabindex="-1" autofocus>
             <button class="dialog-close-icon" type="button" aria-label="Close"></button>
             <h2 class="ui-dialog__title" id="custom-title" data-tag="opt12"></h2>
@@ -561,13 +563,15 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
     <script src="browserSpecific/js/actions.min.js?v=timer-cleanup-1"></script>
-    <script src="js/components/setTimeDialog.min.js?v=dialogs-2"></script>
+    <script src="js/components/native-ui.min.js?v=framework-split-20261215"></script>
+    <script src="js/app/dialogs.min.js?v=framework-split-20261215"></script>
+    <script src="js/app/duration-editor.min.js?v=framework-split-20261215"></script>
     <script src="js/lib/darkModeHandler.min.js"></script>
     <script src="js/lib/moment.min.js"></script>
     <script src="js/db/dbHandler.min.js?v=timer-cleanup-1"></script>
     <script src="js/db/customDBActions.min.js?v=shared-controls-20261214"></script>
     <script src="js/lib/fadeTo.min.js" defer></script>
-    <script src="js/timer.min.js?v=dialog-headers-20261214"></script>
+    <script src="js/timer.min.js?v=framework-split-20261215"></script>
     <script src="browserSpecific/js/extras.min.js?v=widget-5"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"

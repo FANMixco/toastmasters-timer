@@ -1,0 +1,240 @@
+/* Web timer dialog content and theme configuration. */
+.dark-timer dialog {
+    --timer-accent: #7f343b;
+    --dialog-surface: #c0c0c0;
+    --dialog-app-bar-surface: #dbdbdb;
+    --dialog-bar: var(--dialog-app-bar-surface);
+    --dialog-shadow: 255, 255, 255;
+    color: #101010;
+}
+#cmbSpeechType:focus-visible {
+    outline: 2px solid var(--timer-accent, #008577);
+    outline-offset: -2px;
+}
+
+@media (hover: none) {.btnAction:hover,
+.btnPopUp:hover,
+#pause:hover { opacity: 1; }
+}
+#timeTable { --dialog-width: calc(var(--dialog-body) * 50); }
+#timeTable > .ui-dialog__content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.agenda-actions {
+    --agenda-icon-size: 34px;
+    --agenda-button-width: clamp(44px, 12vw, 50px);
+    --agenda-button-height: 48px;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(4px, 2vw, 12px);
+    margin-block-end: clamp(12px, 2.8vh, 22px);
+}
+.agenda-actions .btnPopUp {
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--agenda-button-width, 48px);
+    height: var(--agenda-button-height, 48px);
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+}
+.agenda-actions .timetable-icons,
+.agenda-actions #imgMultiple {
+    display: block;
+    width: var(--agenda-icon-size);
+    height: var(--agenda-icon-size);
+    margin: 0;
+    object-fit: contain;
+}
+#divSpeakers { min-height: 0; overflow: auto; }
+/* Shared dialog sizing and actions. */
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) {
+    --dialog-body: max(16px, 1rem);
+    --dialog-body-size: var(--dialog-body);
+    --dialog-target-size: max(44px, calc(var(--dialog-body) * 2.75));
+    --dialog-action-size: calc(var(--dialog-body) * .875);
+    --control-font: Roboto, Helvetica, Arial, sans-serif;
+    inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+
+    font-family: var(--control-font);
+}
+/* Compact gutters must never constrain the shared full-screen shell. */
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog):not(.dialog-page-active) {
+    max-width: calc(100% - 16px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    max-height: calc(100% - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
+#welcomeDialog { --dialog-width: calc(var(--dialog-body) * 17.5); }
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog)::backdrop { background: rgba(0, 0, 0, .5); }
+:is(#welcomeDialog, #setTimeDialog) > .ui-dialog__title {
+    padding: var(--dialog-body) var(--dialog-padding) 0;
+    font: 600 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif;
+}
+#welcomeDialog:not(.dialog-page-active) > .dialog-header > .ui-dialog__title { padding: var(--dialog-body) var(--dialog-padding) 0; font: 600 calc(var(--dialog-body) * 1.25)/1.6 system-ui, sans-serif; }
+#welcomeDialog > .ui-dialog__content { text-align: center; padding-top: calc(var(--dialog-body) * 1.25); }
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) > .ui-dialog__content:focus { outline: none; }
+#welcomeDialog .ui-dialog__content p { margin-bottom: 16px; }
+#welcomeDialog h5 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .02em;
+    margin: 24px 0 16px;
+}
+:is(#welcomeDialog, #setTimeDialog) > .ui-dialog__actions {
+    flex-flow: row-reverse wrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: calc(var(--dialog-body) * .5);
+    border-color: rgba(0, 0, 0, .12);
+}
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) .ui-dialog__actions .ui-button {
+    min-width: 64px;
+    min-height: var(--dialog-target-size);
+    padding: 0 var(--dialog-body);
+    border-radius: 2px;
+}
+
+@media (min-width: 1600px) and (min-height: 850px) {:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) { --dialog-body: clamp(max(16px, 1rem), .83vw, max(32px, 2rem)); }
+}
+#customTimes { --dialog-width: calc(var(--dialog-body) * 26.25); }
+#divCustom { margin-bottom: 6px; }
+#customTimes .customSections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(calc(var(--dialog-body) * 8.375), 43%);
+    align-items: center;
+    min-height: 49px;
+    margin: 0;
+    text-align: start;
+}
+#customTimes .customSections > :first-child {
+    background: transparent;
+    border-inline-start: 4px solid var(--mark);
+    padding: 4px 8px;
+    margin-block: 6px;
+}
+#customMin { --mark: #60ad5e; }
+#customAvg { --mark: #e0be00; }
+#customMax { --mark: #e53935; }
+/* The dark dialog filter inverts these values back to the timing colors. */
+.dark-timer #customMin { --mark: #9f52a1; }
+.dark-timer #customAvg { --mark: #1f41ff; }
+.dark-timer #customMax { --mark: #1ac6ca; }
+#customTimes .customSections > .ui-textfield { justify-self: end; }
+#customTimes .hCustom { margin: 0; padding: 0; font: 500 var(--dialog-body)/1.25 Roboto, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+#setTimeDialog { --dialog-width: calc(var(--dialog-body-size) * 20); }
+#setTimeDialog > .ui-dialog__title,
+#customTimes .dialog-header .ui-dialog__title {
+    min-height: 0;
+    padding: calc(var(--dialog-body-size) * 1.25) var(--dialog-padding) 0;
+    padding-block-end: calc(var(--dialog-body-size) * .5);
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+}
+#setTimeDialog > .duration-fields {
+    padding-block-start: calc(var(--dialog-body-size) * .75);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+#aboutDialog { --dialog-width: calc(var(--dialog-body-size) * 36); }
+#aboutDialog:not(.dialog-page-active) {
+    --dialog-gutter: 32px;
+    max-width: calc(100% - var(--dialog-gutter));
+    max-height: min(84dvh, calc(100dvh - var(--dialog-gutter)));
+}
+#aboutDialog > .ui-layout__content,
+#aboutDialog .ui-tabs {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+#aboutDialog .ui-tabs__tab-bar { flex: none; align-items: stretch; height: auto; }
+#aboutDialog .ui-tabs__tab {
+    display: block;
+    overflow: hidden;
+    flex: 1 1 0;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--dialog-close-size);
+    height: auto;
+    padding: 0 6px;
+    min-width: 0;
+    line-height: var(--dialog-close-size);
+    font-size: var(--dialog-action-size);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#aboutDialog .ui-tabs__tab:nth-child(2) { flex-grow: 1.45; }
+#aboutDialog .ui-tab-icon { display: none; }
+
+@media (max-width: 480px) {#aboutDialog .ui-tabs__tab,
+#aboutDialog .ui-tabs__tab:nth-child(2) {
+        display: grid;
+        place-items: center;
+        flex: 1 1 0;
+    }
+#aboutDialog .ui-tab-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+#aboutDialog .ui-tab-icon,
+#aboutDialog #help-tab::before {
+        width: 23px;
+        height: 23px;
+    }
+#aboutDialog .ui-tab-icon { display: block; opacity: .68; }
+#aboutDialog [aria-selected="true"] .ui-tab-icon { opacity: 1; }
+#aboutDialog #help-tab::before {
+        box-sizing: border-box;
+        display: grid;
+        place-items: center;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        font: 600 16px/1 var(--control-font);
+        content: '?';
+    }
+}
+#bodyAbout,
+#bodyHelp { max-width: 74ch; margin-inline: auto; padding: var(--dialog-body-size) var(--dialog-padding); }
+#bodyAbout p,
+#bodyHelp p { margin: 0 0 10px; line-height: 1.45; }
+#bodyAbout img { vertical-align: middle; }
+#bodyAbout .favIcon { width: 48px; }
+#bodyAbout .superNova { width: 68px; }
+#bodyAbout h6 { margin: 8px 0; font-size: var(--dialog-body-size); }
+#bodyAbout > br,
+#bodyAbout p:empty,
+#bodyHelp > br { display: none; }
+#bodyHelp table { margin-bottom: 12px; }
+#aboutDialog .ui-tabs__tab:focus-visible,
+#aboutDialog .ui-tabs__panel:focus-visible { outline-offset: -3px; }
+#aboutDialog .ui-tabs__panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+#aboutDialog .ui-tabs__panel > .ui-dialog__content { color: inherit; text-align: center; }
+#bodyTranslators { padding: var(--dialog-body) var(--dialog-padding); }
+#bodyHelp table { table-layout: fixed; }
+#bodyHelp :is(td, th) { width: auto; }
+#bodyHelp th:first-child { width: 34%; }
+#bodyHelp select { max-width: 100%; }
+#customTimes > .ui-dialog__content { overflow-x: hidden; }
+
+.ui-dialog--static { --control-accent: var(--timer-accent); }
+button:focus-visible { outline: 2px solid var(--timer-accent, #008577); outline-offset: -2px; }

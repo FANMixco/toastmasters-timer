@@ -903,65 +903,7 @@ initializeDB(currentDB, latestDB);
 lastColor = bgColors[selectedColor];
 invertColors();
 
-// Shared page sizing; existing close and action elements retain their handlers.
-const compactDialogPage = window.matchMedia('(max-width: 600px), (max-height: 480px)');
-const touchLandscapeDialogPage = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)');
-const responsiveDialogs = document.querySelectorAll('.ui-dialog--header-actions[data-dialog-size]');
-function syncDialogPageLayouts() {
-    responsiveDialogs.forEach(dialog => {
-        const fullScreen = dialog.dataset.dialogSize === 'touch-landscape'
-            ? touchLandscapeDialogPage.matches : compactDialogPage.matches;
-        dialog.classList.toggle('dialog-page-active', fullScreen);
-    });
-}
-compactDialogPage.addEventListener('change', syncDialogPageLayouts);
-touchLandscapeDialogPage.addEventListener('change', syncDialogPageLayouts);
-syncDialogPageLayouts();
-
-document.querySelectorAll('.dialog-close-icon').forEach(button => {
-    const dialog = button.closest('dialog');
-    const close = dialog.querySelector('button.close');
-    button.setAttribute('aria-labelledby', close.id);
-    button.addEventListener('click', () => close.click());
-    if (dialog === dialogCustomTimes) {
-        dialog.addEventListener('cancel', event => {
-            event.preventDefault();
-            closeCustomDialog();
-        });
-    }
-});
-
-const aboutTabs = Array.from(dialogAbout.querySelectorAll('[role="tab"]'));
-
-function activateAboutTab(index) {
-    aboutTabs.forEach((tab, tabIndex) => {
-        const active = tabIndex === index;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-    });
-    aboutTabs[index].focus();
-}
-
-aboutTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateAboutTab(index));
-    tab.addEventListener('keydown', event => {
-        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-        let next;
-        if (step) {
-            const direction = getComputedStyle(tab).direction === 'rtl' ? -1 : 1;
-            next = (index + step * direction + aboutTabs.length) % aboutTabs.length;
-        } else if (event.key === 'Home') {
-            next = 0;
-        } else if (event.key === 'End') {
-            next = aboutTabs.length - 1;
-        } else {
-            return;
-        }
-        event.preventDefault();
-        activateAboutTab(next);
-    });
-});
+initializeTimerDialogs();
 
 checkMode();
 
