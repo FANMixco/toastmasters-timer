@@ -34,3 +34,7 @@ Edit readable files, then regenerate the corresponding minified files before shi
 ## Browser checks
 
 Run `node scripts/Test-WebControls.cjs <headless-chromium.exe> 412,915` from this project. Add `--source` to exercise readable CSS and JavaScript instead of the shipped minified assets. Repeat with `960,540`, `800,400`, and `1920,1080` to check desktop and fullscreen layouts. The runner uses a fresh browser profile, local translations, and an isolated IndexedDB database; external scripts and service workers are blocked in the test fixture. It covers select/action sizing, duration editing, checkbox bounds, theme changes, fullscreen header buttons, tabs, and timer behavior.
+
+## Interactive examples
+
+Open [examples/controls/index.html](examples/controls/index.html) directly in a browser. It loads the readable framework files and demonstrates fields, buttons, checkboxes, tables, tabs, responsive dialogs, optional X, header actions and the static dialog renderer. Expand Markup for copyable examples. The gallery has its own layout and sample handlers; it loads no timer application code and writes no data.

@@ -1,0 +1,38 @@
+/* Gallery layout only. Control appearances come from the framework stylesheets. */
+:root { --dialog-width: 100vw; --dialog-height: 100dvh; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #f3f5f4; }
+.examples-intro, main, .examples-footer { width: min(100% - 40px, 1040px); margin-inline: auto; }
+.examples-intro { padding-block: 56px 32px; }
+.eyebrow { color: #52635e; font: 600 11px/1.5 system-ui, sans-serif; letter-spacing: .14em; }
+h1 { margin: 12px 0 20px; font: 650 clamp(32px, 6vw, 56px)/1.1 system-ui, sans-serif; letter-spacing: -.04em; }
+h2 { margin: 0 0 16px; font: 600 24px/1.3 system-ui, sans-serif; }
+.examples-intro > p:not(.eyebrow) { max-width: 58ch; font-size: 17px; line-height: 1.6; color: #52635e; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 12px; }
+nav a { color: #006d62; text-underline-offset: 4px; }
+main { display: grid; gap: 24px; }
+.example-card { min-width: 0; padding: 28px; border: 1px solid #dfe5e2; border-radius: 12px; background: #fff; scroll-margin-top: 20px; }
+.example-card > p:not(.eyebrow) { max-width: 70ch; line-height: 1.6; color: #52635e; }
+.example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px; align-items: center; }
+.example-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.example-row > .ui-button { min-height: 44px; padding-inline: 16px; }
+.example-check { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; }
+.example-icon { width: 44px; height: 44px; }
+.example-icon img { width: 68%; height: 68%; filter: brightness(0); }
+.example-icon[hidden] { display: none; }
+.example-table-scroll { overflow: auto; margin-bottom: 20px; }
+.example-panel { padding-block: 24px 8px; }
+.example-panel p { margin: 0; }
+details { margin-top: 24px; border-top: 1px solid #dfe5e2; padding-top: 16px; }
+summary { cursor: pointer; color: #006d62; }
+pre { max-height: 320px; overflow: auto; padding: 16px; background: #f3f5f4; border-radius: 6px; font-size: 12px; line-height: 1.6; }
+.examples-footer { padding-block: 28px 40px; color: #52635e; }
+.duration-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 24px; }
+.duration-fields label { min-width: 0; text-align: center; }
+/* Caller-supplied size tokens, as in the basic timer's dialog adapter. */
+.ui-dialog--static { --dialog-body-size: var(--dialog-body); }
+@media (max-width: 600px) {
+    .examples-intro { padding-top: 32px; }
+    .example-card { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
