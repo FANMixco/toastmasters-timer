@@ -161,10 +161,13 @@
     padding: 0;
     border: 0;
     border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
     background: transparent;
     color: inherit;
     cursor: pointer;
 }
+
+.dialog-page-close:focus:not(:focus-visible) { outline: none; }
 
 .ui-dialog:not(.ui-dialog--static) .dialog-page-close::before,
 .ui-dialog:not(.ui-dialog--static) .dialog-page-close::after  {
