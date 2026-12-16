@@ -86,3 +86,17 @@ selectAll.addEventListener('change', () => {
     updateSelection();
 });
 rows.forEach(row => row.addEventListener('change', updateSelection));
+
+// Opt-in framework flag; no device policy is required by the component.
+const numberExample = document.getElementById('example-number');
+const numberControl = UIControls.mountNumberInput(numberExample);
+document.getElementById('example-steppers').addEventListener('change', event => {
+    numberControl.setSteppers(event.target.checked);
+});
+['input', 'change'].forEach(type => numberExample.addEventListener(type, () => {
+    document.getElementById('example-number-events').textContent = type + ': ' + numberExample.value;
+}));
+
+document.getElementById('example-clear-duration').addEventListener('click', () => {
+    ['hours', 'minutes', 'seconds'].forEach(name => { durationForm.elements.namedItem(name).value = 0; });
+});

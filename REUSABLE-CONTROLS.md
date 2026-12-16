@@ -38,3 +38,20 @@ Run `node scripts/Test-WebControls.cjs <headless-chromium.exe> 412,915` from thi
 ## Interactive examples
 
 Open [examples/controls/index.html](examples/controls/index.html) directly in a browser. It loads the readable framework files and demonstrates fields, buttons, checkboxes, tables, tabs, responsive dialogs, optional X, header actions and the static dialog renderer. Expand Markup for copyable examples. The gallery has its own layout and sample handlers; it loads no timer application code and writes no data.
+
+## Optional numeric steppers
+
+```js
+const control = UIControls.mountNumberInput(input); // Off by default; original input stays editable.
+control.setSteppers(true); // Or mountNumberInput(input, { steppers: true }).
+control.refresh(); // After assigning input.value programmatically.
+// control.dispose(); // Restore the original input and remove listeners.
+```
+
+The component uses native `stepUp`/`stepDown` semantics for `min`, `max` and `step`, including fractional steps. Buttons have 44 px touch targets, accessible names and keyboard focus styling. Holding a button steps immediately, then repeats after 450 ms every 90 ms. Releasing/cancelling the pointer, losing focus, hiding the page or reaching a bound stops repetition; keyboard and assistive clicks still step once. Supply `incrementLabel` and `decrementLabel` options for localized action labels. Buttons disable at the native bounds, for disabled/readonly inputs and for `step="any"` (which defines no stepping interval). Direct editing and native validation remain available. A button value change emits bubbling `input` and `change` events; a blocked step emits neither. Attribute changes and input/change events refresh button states automatically. Floating labels must retain their normal `for`/input ID association.
+
+Device policy belongs to the caller. The timer's `js/app/duration-editor.js` enables steppers for its duration fields using `matchMedia('(any-pointer: coarse)')`, including media-query changes. Other fields and desktop duration inputs keep their existing appearance. The framework contains no pointer detection or timer-specific logic. The interactive examples include an explicit enable/disable checkbox and a fractional-step field.
+
+## Split dialog actions
+
+Use `.ui-dialog__actions--split` on the action bar and `.ui-dialog__action--start` on an optional neutral action such as Clear. Put the elements in reading order: Clear, Cancel, Set. The neutral action takes the start edge and leaves Cancel/Set grouped at the end; logical margins also support RTL. This variant works with both generated and static dialog renderers. Only the marked action bars change.

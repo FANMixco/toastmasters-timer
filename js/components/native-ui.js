@@ -197,10 +197,125 @@
     tabGroups.set(group, controller);
     return controller;
   }
+  const numberFields = new WeakMap();
+  function mountNumberInput(input, options = {}) {
+    if (numberFields.has(input)) return numberFields.get(input);
+    if (input.type !== 'number') throw new TypeError('Numeric steppers require a number input.');
+    let wrapper, increment, decrement;
+    let stepperCleanups = [];
+    const name = input.getAttribute('aria-label') || Array.from(input.labels || [], label => label.textContent.trim()).join(' ') || 'value';
+    function nextValue(direction) {
+      if (input.matches(':disabled') || input.readOnly || input.step === 'any') return input.value;
+      const probe = input.cloneNode();
+      probe.value = input.value;
+      try {
+        if (direction > 0) probe.stepUp(); else probe.stepDown();
+        return probe.value;
+      } catch { return input.value; }
+    }
+    function refresh() {
+      if (!wrapper) return;
+      increment.disabled = nextValue(1) === input.value;
+      decrement.disabled = nextValue(-1) === input.value;
+    }
+    function step(direction) {
+      const value = nextValue(direction);
+      if (value === input.value) return false;
+      // Let the native number input apply its step grid and bounds.
+      if (direction > 0) input.stepUp(); else input.stepDown();
+      input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      refresh();
+      return true;
+    }
+    function bindStepper(button, direction) {
+      let timer, pointerId;
+      function stop() {
+        clearTimeout(timer);
+        timer = null;
+        const captured = pointerId;
+        pointerId = undefined;
+        if (captured !== undefined && button.hasPointerCapture(captured)) button.releasePointerCapture(captured);
+      }
+      function repeat() {
+        if (pointerId === undefined || button.disabled || !button.isConnected || !button.getClientRects().length || !step(direction)) {
+          stop();
+          return;
+        }
+        timer = setTimeout(repeat, 90);
+      }
+      button.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || button.disabled) return;
+        stop();
+        pointerId = event.pointerId;
+        button.setPointerCapture(pointerId);
+        if (step(direction) && !button.disabled) timer = setTimeout(repeat, 450);
+        else stop();
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(type => button.addEventListener(type, stop));
+      // Pointer presses step on pointerdown; keyboard/assistive clicks still step once.
+      button.addEventListener('click', event => { if (event.detail === 0) step(direction); });
+      button.addEventListener('contextmenu', event => event.preventDefault());
+      const hide = () => { if (document.hidden) stop(); };
+      global.addEventListener('blur', stop);
+      document.addEventListener('visibilitychange', hide);
+      return () => {
+        stop();
+        global.removeEventListener('blur', stop);
+        document.removeEventListener('visibilitychange', hide);
+      };
+    }
+    function setSteppers(enabled) {
+      if (enabled && !wrapper) {
+        wrapper = document.createElement('span');
+        wrapper.className = 'ui-numberfield ui-numberfield--steppers';
+        increment = document.createElement('button');
+        decrement = document.createElement('button');
+        [increment, decrement].forEach(button => {
+          button.type = 'button';
+          button.className = 'ui-button ui-button--icon ui-numberfield__step';
+          if (input.id) button.setAttribute('aria-controls', input.id);
+        });
+        increment.classList.add('ui-numberfield__increment');
+        decrement.classList.add('ui-numberfield__decrement');
+        increment.setAttribute('aria-label', options.incrementLabel || 'Increase ' + name);
+        decrement.setAttribute('aria-label', options.decrementLabel || 'Decrease ' + name);
+        stepperCleanups = [bindStepper(increment, 1), bindStepper(decrement, -1)];
+        input.before(wrapper);
+        wrapper.append(increment, input, decrement);
+        refresh();
+      } else if (!enabled && wrapper) {
+        stepperCleanups.forEach(cleanup => cleanup());
+        stepperCleanups = [];
+        wrapper.before(input);
+        wrapper.remove();
+        wrapper = null;
+      }
+    }
+    const observer = new MutationObserver(refresh);
+    observer.observe(input, { attributes: true, attributeFilter: ['min', 'max', 'step', 'disabled', 'readonly', 'value'] });
+    input.addEventListener('input', refresh);
+    input.addEventListener('change', refresh);
+    const controller = {
+      setSteppers,
+      refresh,
+      dispose() {
+        setSteppers(false);
+        observer.disconnect();
+        input.removeEventListener('input', refresh);
+        input.removeEventListener('change', refresh);
+        numberFields.delete(input);
+      }
+    };
+    numberFields.set(input, controller);
+    setSteppers(Boolean(options.steppers));
+    return controller;
+  }
   global.UIControls = Object.freeze({
     createCloseButton,
     dismissible,
     mountDialog,
-    mountTabs
+    mountTabs,
+    mountNumberInput
   });
 })(window);

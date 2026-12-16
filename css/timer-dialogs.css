@@ -86,8 +86,8 @@
     letter-spacing: .02em;
     margin: 24px 0 16px;
 }
+#welcomeDialog > .ui-dialog__actions { flex-flow: row-reverse wrap; }
 :is(#welcomeDialog, #setTimeDialog) > .ui-dialog__actions {
-    flex-flow: row-reverse wrap;
     justify-content: flex-start;
     gap: 8px;
     padding: calc(var(--dialog-body) * .5);

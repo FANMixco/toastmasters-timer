@@ -89,11 +89,11 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         })();
     </script>
     <link rel="stylesheet" href="css/timer.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-ui.min.css?v=shared-controls-20261214" />
+    <link rel="stylesheet" href="css/native-ui.min.css?v=numeric-steppers-hold-20261216" />
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-dialogs.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=split-actions-20261216" />
     <link rel="stylesheet" href="css/static-dialogs.min.css?v=framework-split-20261215" />
-    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=split-actions-20261216" />
     <link rel="stylesheet" href="css/responsive.min.css?v=framework-split-20261215" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
@@ -477,10 +477,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 <input class="ui-textfield__input ui-textfield__input--numeric" id="txtS" type="number" min="0" max="59" step="1" value="0" inputmode="numeric">
             </label>
         </div>
-        <div class="ui-dialog__actions">
-            <button id="btnSetTime" type="button" class="ui-button ui-button--primary" data-tag="set"></button>
+        <div class="ui-dialog__actions ui-dialog__actions--split">
+            <button id="btnClearTime" type="button" class="ui-button ui-dialog__action--start" data-tag="clear"></button>
             <button type="button" class="ui-button close" data-tag="cancelBtn"></button>
-            <button id="btnClearTime" type="button" class="ui-button" data-tag="clear"></button>
+            <button id="btnSetTime" type="button" class="ui-button ui-button--primary" data-tag="set"></button>
         </div>
     </dialog>
     <dialog class="ui-dialog ui-dialog--static fullscreen-dialog-iframe fullscreen-dialog" id="easterEggDialog">
@@ -563,9 +563,9 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
     <script src="browserSpecific/js/actions.min.js?v=timer-cleanup-1"></script>
-    <script src="js/components/native-ui.min.js?v=framework-split-20261215"></script>
+    <script src="js/components/native-ui.min.js?v=numeric-steppers-hold-20261216"></script>
     <script src="js/app/dialogs.min.js?v=framework-split-20261215"></script>
-    <script src="js/app/duration-editor.min.js?v=framework-split-20261215"></script>
+    <script src="js/app/duration-editor.min.js?v=numeric-steppers-20261216"></script>
     <script src="js/lib/darkModeHandler.min.js"></script>
     <script src="js/lib/moment.min.js"></script>
     <script src="js/db/dbHandler.min.js?v=timer-cleanup-1"></script>

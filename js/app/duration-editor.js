@@ -5,6 +5,12 @@ let hasCustomChange = false;
     const fields = ['txtH', 'txtM', 'txtS'].map(id => document.getElementById(id));
     const setButton = document.getElementById('btnSetTime');
     const title = document.getElementById('setTimeTitle');
+    // Application policy: only duration fields opt into touch steppers.
+    const touchPointers = matchMedia('(any-pointer: coarse)');
+    const steppers = fields.map(field => UIControls.mountNumberInput(field));
+    const syncSteppers = () => steppers.forEach(control => control.setSteppers(touchPointers.matches));
+    touchPointers.addEventListener('change', syncSteppers);
+    syncSteppers();
     let destination;
     let limit;
 
@@ -13,6 +19,7 @@ let hasCustomChange = false;
             const number = Number(values[index]);
             field.value = Number.isInteger(number) && number >= 0 && number <= Number(field.max) ? number : 0;
         });
+        steppers.forEach(control => control.refresh());
     }
 
     window.setNewTime = function (inputText, currentText, maxSeconds, hoursDisabled) {

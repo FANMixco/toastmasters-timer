@@ -24,6 +24,7 @@
         <section id="fields" class="example-card">
             <p class="eyebrow">01 / INPUT</p><h2>Fields</h2>
             <p>Shared shells for text, selects, numbers and a duration with an adjacent action.</p>
+            <p><label class="example-check"><input class="ui-checkbox" id="example-steppers" type="checkbox"> Enable numeric steppers</label></p>
             <div class="example-grid" data-sample>
                 <div class="ui-textfield">
                     <input class="ui-textfield__input" id="example-name" type="text" placeholder=" ">
@@ -42,7 +43,7 @@
                     </button>
                 </div>
                 <div class="ui-textfield">
-                    <input class="ui-textfield__input ui-textfield__input--numeric" id="example-number" type="number" min="0" step="1" value="3" aria-label="Number of items">
+                    <input class="ui-textfield__input ui-textfield__input--numeric" id="example-number" type="number" min="0" max="10" step="0.25" value="3" aria-label="Number of items">
                 </div>
                 <div class="ui-textfield ui-textfield--duration">
                     <input class="ui-textfield__input" id="example-duration" type="text" value="00:05:00" readonly aria-label="Duration">
@@ -51,6 +52,7 @@
                     </button>
                 </div>
             </div>
+            <p id="example-number-events" role="status">Number: 0 to 10, step 0.25. Type directly or enable the buttons.</p>
             <details><summary>Markup</summary><pre><code></code></pre></details>
         </section>
         <section id="buttons" class="example-card">
@@ -148,7 +150,7 @@
                 <label>Seconds<input class="ui-textfield__input ui-textfield__input--numeric" name="seconds" type="number" min="0" max="59" step="1" required></label>
             </div>
         </form>
-        <div class="ui-dialog__actions"><button class="ui-button" type="submit" form="example-duration-form">Set</button><button class="ui-button" type="button" data-close>Cancel</button></div>
+        <div class="ui-dialog__actions ui-dialog__actions--split"><button class="ui-button ui-dialog__action--start" type="button" id="example-clear-duration">Clear</button><button class="ui-button" type="button" data-close>Cancel</button><button class="ui-button" type="submit" form="example-duration-form">Set</button></div>
     </dialog>
     <div class="ui-snackbar" id="example-message" role="status" aria-live="polite"></div>
     <footer class="examples-footer">Framework examples only · No saved settings or timer data</footer>
