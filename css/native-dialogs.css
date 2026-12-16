@@ -216,6 +216,6 @@
     flex-direction: row;
     justify-content: flex-end;
 }
-.ui-dialog > .ui-dialog__actions--split > .ui-dialog__action--start {
+.ui-dialog > .ui-dialog__actions.ui-dialog__actions--split > .ui-dialog__action--start {
     margin-inline-end: auto;
 }

@@ -243,18 +243,21 @@ select.ui-textfield__input option { color: #212121; background: #fff; }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    color: var(--timer-accent, #008577);
+    color: var(--control-accent, var(--timer-accent, #008577));
     -webkit-tap-highlight-color: transparent;
 }
 .ui-numberfield__step::before,
 .ui-numberfield__increment::after {
     content: '';
     position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     width: 16px;
     height: 2px;
     background: currentColor;
 }
-.ui-numberfield__increment::after { transform: rotate(90deg); }
+.ui-numberfield__increment::after { transform: translate(-50%, -50%) rotate(90deg); }
 .ui-numberfield__step:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .ui-numberfield__step:focus:not(:focus-visible) { outline: none; }
 /* Keep floating numeric labels clear of the upper stepper. */
@@ -262,4 +265,4 @@ select.ui-textfield__input option { color: #212121; background: #fff; }
     top: 48px;
     font-size: var(--field-label-raised-size);
 }
-.ui-numberfield--steppers > input.ui-textfield__input:not([readonly]) { padding-top: .85em; }
+.ui-textfield:has(> .ui-textfield__label) > .ui-numberfield--steppers > input.ui-textfield__input:not([readonly]) { padding-top: .85em; }
