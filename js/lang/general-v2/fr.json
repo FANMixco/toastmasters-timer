@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Enregistrer le modèle d’agenda",
     "agendaActions": "Actions de l’ordre du jour",
     "delete": "Supprimer",
-    "supportTimer": "Offrez-nous un café !"
+    "supportTimer": "Offrez-nous un café !",
+    "range": "Plage"
 }

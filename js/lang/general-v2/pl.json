@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Zapisz szablon agendy",
     "agendaActions": "Działania dotyczące agendy",
     "delete": "Usuń",
-    "supportTimer": "Kup nam kawę!"
+    "supportTimer": "Kup nam kawę!",
+    "range": "Zakres"
 }

@@ -157,5 +157,7 @@
     "saveAgendaTemplate": "Tagesordnungsvorlage speichern",
     "agendaActions": "Tagesordnungsaktionen",
     "delete": "Löschen",
-    "supportTimer": "Kaufen Sie fϋr uns einen Kaffee!"
+    "supportTimer": "Kaufen Sie fϋr uns einen Kaffee!",
+    "editSpeaker": "Redner bearbeiten",
+    "range": "Bereich"
 }

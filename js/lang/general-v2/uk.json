@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Зберегти шаблон порядку денного",
     "agendaActions": "Дії з порядком денним",
     "delete": "Видалити",
-    "supportTimer": "Купіть нам кави!"
+    "supportTimer": "Купіть нам кави!",
+    "range": "Інтервал"
 }

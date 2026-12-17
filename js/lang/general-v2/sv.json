@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Spara dagordningsmall",
     "agendaActions": "Dagordningsåtgärder",
     "delete": "Ta bort",
-    "supportTimer": "Köp en kaffe till oss!"
+    "supportTimer": "Köp en kaffe till oss!",
+    "range": "Intervall"
 }

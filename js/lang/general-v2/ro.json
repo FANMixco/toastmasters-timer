@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Salvează șablonul de agendă",
     "agendaActions": "Acțiuni pentru agendă",
     "delete": "Șterge",
-    "supportTimer": "Cumpără-ne o cafea!"
+    "supportTimer": "Cumpără-ne o cafea!",
+    "range": "Interval"
 }

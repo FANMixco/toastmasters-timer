@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "議事進行表テンプレートを保存",
     "agendaActions": "議事進行表の操作",
     "delete": "削除",
-    "supportTimer": "コーヒーをおごるよ！"
+    "supportTimer": "コーヒーをおごるよ！",
+    "range": "範囲"
 }

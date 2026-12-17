@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Guardar plantilla de agenda",
     "agendaActions": "Acciones de la agenda",
     "delete": "Eliminar",
-    "supportTimer": "¡Compranos un café!"
+    "supportTimer": "¡Compranos un café!",
+    "range": "Rango"
 }

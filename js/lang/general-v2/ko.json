@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "안건 템플릿 저장",
     "agendaActions": "안건 작업",
     "delete": "삭제",
-    "supportTimer": "커피 한 잔 사주세요!"
+    "supportTimer": "커피 한 잔 사주세요!",
+    "range": "범위"
 }

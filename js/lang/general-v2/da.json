@@ -157,5 +157,6 @@
     "saveAgendaTemplate": "Gem dagsordensskabelon",
     "agendaActions": "Dagsordenshandlinger",
     "delete": "Slet",
-    "supportTimer": "Køb en kop kaffe til os!"
+    "supportTimer": "Køb en kop kaffe til os!",
+    "range": "Interval"
 }
