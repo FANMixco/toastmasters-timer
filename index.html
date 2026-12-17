@@ -234,6 +234,9 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
         </header>
         <div class="ui-dialog__content">
             <div class="agenda-actions">
+                <button aria-label='compress speech type' id="btnCompress" type="button" class="btnPopUp"><img
+                        src="img/icons-svg/compress.svg" loading="lazy" id="imgCompress" class="timetable-icons"
+                        height="26" width="24" alt="compress" /></button>
                 <button aria-label='choose multiple' id="btnMultiple" type="button" class="btnPopUp"><img
                         src="img/icons-svg/checkbox-outline.svg" loading="lazy" id="imgMultiple" class="timetable-icons"
                         height="26" width="24" alt="multiple" /></button>
@@ -246,6 +249,9 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 <button aria-label='download agenda' id="btnDownload" type="button" class="btnPopUp"><img
                         src="img/icons-svg/download.svg" loading="lazy" class="timetable-icons" height="26" width="24"
                         alt="download" /></button>
+                <button aria-label='edit speaker' id="btnEdit" type="button" class="btnPopUp hiddenObject"><img
+                        src="img/icons-svg/edit.svg" loading="lazy" class="timetable-icons" height="26" width="24"
+                        alt="edit" /></button>
                 <button aria-label='delete' id="btnDelete" type="button" class="btnPopUp"><img
                         src="img/icons-svg/trash-can.svg" loading="lazy" class="timetable-icons" height="26" width="24"
                         alt="timetable" /></button>
@@ -281,6 +287,19 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnYesChallenge" data-dialog-header-action type="button" class="ui-button ui-button--primary"
                     data-tag="confirm"></button>
             <button id="btnNoChallenge" data-dialog-header-action type="button" class="ui-button close" data-tag="cancel"></button>
+        </div>
+    </dialog>
+    <dialog class="ui-dialog ui-dialog--static" id="editSpeakerDialog" aria-labelledby="editSpeakerDialog-title">
+        <h2 class="ui-dialog__title" id="editSpeakerDialog-title" data-tag="editSpeaker" tabindex="-1" autofocus></h2>
+        <div class="ui-dialog__content">
+            <div class="ui-textfield">
+                <input class="ui-textfield__input" type="text" id="txtEditSpeaker" placeholder=" ">
+                <label class="ui-textfield__label" for="txtEditSpeaker" data-tag="pMember"></label>
+            </div>
+        </div>
+        <div class="ui-dialog__actions">
+            <button type="button" class="ui-button close" data-tag="cancel"></button>
+            <button id="btnSaveEditSpeaker" type="button" class="ui-button ui-button--primary" data-tag="save"></button>
         </div>
     </dialog>
     <dialog class="ui-dialog ui-dialog--static" id="confirmDialog" aria-labelledby="confirmDialog-title">

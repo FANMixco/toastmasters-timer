@@ -10,7 +10,9 @@ const displayOutput = document.querySelector('.display-remain-time'),
     btnVibrate = document.getElementById('btnVibrate'),
     btnClap = document.getElementById('btnClap'),
     btnDelete = document.getElementById('btnDelete'),
+    btnEdit = document.getElementById('btnEdit'),
     btnInvert = document.getElementById('btnInvert'),
+    btnCompress = document.getElementById('btnCompress'),
     btnMultiple = document.getElementById('btnMultiple'),
     btnYesChallenge = document.getElementById('btnYesChallenge'),
     btnYesConfirm = document.getElementById('btnYesConfirm'),
@@ -26,6 +28,7 @@ const displayOutput = document.querySelector('.display-remain-time'),
     dialogTimeTable = document.getElementById('timeTable'),
     dialogWelcome = document.getElementById('welcomeDialog'),
     dialogConfirm = document.getElementById('confirmDialog'),
+    dialogEditSpeaker = document.getElementById('editSpeakerDialog'),
     dialogChanges = document.getElementById('changesDialog'),
     dialogCustomTimes = document.getElementById('customTimes'),
     dialogEasterEgg = document.getElementById('easterEggDialog'),
@@ -84,6 +87,7 @@ let isPaused = false,
     isFirstRun = true,
     clappingStarted = false,
     multipleEnabled = false,
+    isCompressMode = false,
     isNinjaMode = false,
     isTextPreviewMode = false,
     isColorBlindnessEnabled = false;
@@ -482,6 +486,17 @@ function getNinjaMode() {
         setLocalStorage("isNinjaMode", false);
 }
 
+function getCompressMode() {
+    if (getLocalStorageValue("isCompressMode"))
+        isCompressMode = getLocalStorageValue("isCompressMode") === 'true';
+    else
+        setLocalStorage("isCompressMode", false);
+}
+
+function setCompressMode() {
+    setLocalStorage("isCompressMode", isCompressMode);
+}
+
 function getColorBlindnessMode() {
     if (getLocalStorageValue("isColorBlindnessEnabled"))
         isColorBlindnessEnabled = getLocalStorageValue("isColorBlindnessEnabled") === 'true';
@@ -762,6 +777,33 @@ btnSave.addEventListener('click', saveChanges);
 
 btnTimeTable.addEventListener('click', countTimetable);
 
+btnEdit.addEventListener('click', () => {
+    const id = getSelectedIDs()[0];
+    const row = document.getElementById('tr' + id);
+    document.getElementById('txtEditSpeaker').value = row.cells[multipleEnabled ? 1 : 0].textContent;
+    dialogEditSpeaker.showModal();
+});
+
+document.getElementById('btnSaveEditSpeaker').addEventListener('click', () => {
+    const id = getSelectedIDs()[0];
+    const newName = document.getElementById('txtEditSpeaker').value.trim();
+    const row = document.getElementById('tr' + id);
+    row.cells[multipleEnabled ? 1 : 0].textContent = newName;
+    const store = db.transaction(['timeTable'], 'readwrite').objectStore('timeTable');
+    const req = store.get(id);
+    req.onsuccess = () => {
+        const record = req.result;
+        record.member = newName;
+        store.put(record);
+        saveData();
+        dialogEditSpeaker.close();
+    };
+});
+
+dialogEditSpeaker.querySelector('.close').addEventListener('click', () => {
+    dialogEditSpeaker.close();
+});
+
 btnDelete.addEventListener('click', deleteTimetable);
 
 btnYesChallenge.addEventListener('click', () => {
@@ -818,18 +860,43 @@ txtAvg.addEventListener('click', () => {
     setNewTime('txtAvg', txtAvg.value);
 });
 
+btnCompress.addEventListener('click', () => {
+    isCompressMode = !isCompressMode;
+    document.getElementById('imgCompress').src = isCompressMode
+        ? 'img/icons-svg/expand.svg'
+        : 'img/icons-svg/compress.svg';
+    setCompressMode();
+    printTable();
+});
+
+function syncResultSelection() {
+    const total = speakers.querySelectorAll('.result-checkbox').length;
+    const selected = getSelectedIDs().length;
+
+    tickAll.hidden = total <= 1;
+    tickAll.checked = total > 1 && selected === total;
+    tickAll.indeterminate = selected > 0 && selected < total;
+
+    btnEdit.classList.toggle(
+        'hiddenObject',
+        !multipleEnabled || selected !== 1
+    );
+}
 
 btnMultiple.addEventListener('click', () => {
-    tickAll.checked = true;
+    multipleEnabled = !multipleEnabled;
+
     setResultChecks(true);
-    if (!multipleEnabled) {
+
+    if (multipleEnabled) {
         imgMultiple.src = "img/icons-svg/checkbox-blank-outline.svg";
         showCheckBoxes();
     } else {
         imgMultiple.src = "img/icons-svg/checkbox-outline.svg";
         hideCheckBoxes();
     }
-    multipleEnabled = !multipleEnabled;
+
+    syncResultSelection();
 });
 
 dialogTimeTable.querySelector('.close').addEventListener('click', () => {
@@ -885,6 +952,8 @@ getClapping();
 getContestMode();
 getSelectedColor();
 getNinjaMode();
+getCompressMode();
+document.getElementById('imgCompress').src = isCompressMode ? 'img/icons-svg/expand.svg' : 'img/icons-svg/compress.svg';
 getColorBlindnessMode();
 switchBgnColors();
 getTextPreviewMode();
@@ -903,14 +972,34 @@ initializeDB(currentDB, latestDB);
 lastColor = bgColors[selectedColor];
 invertColors();
 
+// Shared page sizing; existing close and action elements retain their handlers.
+const compactDialogPage = window.matchMedia('(max-width: 600px), (max-height: 480px)');
+const touchLandscapeDialogPage = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)');
+const responsiveDialogs = document.querySelectorAll('.ui-dialog--header-actions[data-dialog-size]');
+function syncDialogPageLayouts() {
+    responsiveDialogs.forEach(dialog => {
+        const fullScreen = dialog.dataset.dialogSize === 'touch-landscape'
+            ? touchLandscapeDialogPage.matches : compactDialogPage.matches;
+        dialog.classList.toggle('dialog-page-active', fullScreen);
+    });
+}
+compactDialogPage.addEventListener('change', syncDialogPageLayouts);
+touchLandscapeDialogPage.addEventListener('change', syncDialogPageLayouts);
+syncDialogPageLayouts();
+
 initializeTimerDialogs();
 
 checkMode();
 
-tickAll.addEventListener('change', () => setResultChecks(tickAll.checked));
+tickAll.addEventListener('change', () => {
+    setResultChecks(tickAll.checked);
+    syncResultSelection();
+});
 
 speakers.addEventListener('change', event => {
-    if (event.target.matches('.result-checkbox')) tickAll.checked = !speakers.querySelector('.result-checkbox:not(:checked)');
+    if (event.target.matches('.result-checkbox')) {
+        syncResultSelection();
+    }
 });
 
 function hideKeyboard(element) {

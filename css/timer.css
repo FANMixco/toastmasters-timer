@@ -118,7 +118,7 @@ a[disabled] {
 }
 
 .hiddenObject {
-	display: none;
+	display: none !important;
 }
 
 .minSizeCol {
