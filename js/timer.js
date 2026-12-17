@@ -603,6 +603,8 @@ function invertColors() {
         setBgd(dialogChanges, bgColors[2]);
         setBgd(dialogCustomTimes, bgColors[2]);
         setBgd(dialogTimeTable, bgColors[2]);
+        setInvFilter(dialogEditSpeaker, invert100);
+        setBgd(dialogEditSpeaker, bgColors[2]);
     }
     else {
         currentInv = invert0;
@@ -621,6 +623,8 @@ function invertColors() {
         setBgd(dialogChanges, bgColors[0]);
         setBgd(dialogCustomTimes, bgColors[0]);
         setBgd(dialogTimeTable, bgColors[0]);
+        setInvFilter(dialogEditSpeaker, invert0);
+        setBgd(dialogEditSpeaker, bgColors[0]);
     }
 
     [].forEach.call(document.getElementsByClassName("noInvert"), (el) => {
@@ -971,21 +975,6 @@ initializeDB(currentDB, latestDB);
 
 lastColor = bgColors[selectedColor];
 invertColors();
-
-// Shared page sizing; existing close and action elements retain their handlers.
-const compactDialogPage = window.matchMedia('(max-width: 600px), (max-height: 480px)');
-const touchLandscapeDialogPage = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)');
-const responsiveDialogs = document.querySelectorAll('.ui-dialog--header-actions[data-dialog-size]');
-function syncDialogPageLayouts() {
-    responsiveDialogs.forEach(dialog => {
-        const fullScreen = dialog.dataset.dialogSize === 'touch-landscape'
-            ? touchLandscapeDialogPage.matches : compactDialogPage.matches;
-        dialog.classList.toggle('dialog-page-active', fullScreen);
-    });
-}
-compactDialogPage.addEventListener('change', syncDialogPageLayouts);
-touchLandscapeDialogPage.addEventListener('change', syncDialogPageLayouts);
-syncDialogPageLayouts();
 
 initializeTimerDialogs();
 
