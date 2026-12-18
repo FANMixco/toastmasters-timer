@@ -137,13 +137,24 @@ function setNewSpeaker(value) {
   };
 }
 
+let pendingDeleteIds = [];
+
 function deleteTimetable() {
-  if (!getSelectedIDs().length) return;
+  const all = Array.from(speakers.querySelectorAll(".result-checkbox"), box => Number(box.value));
+  if (!all.length || !db) return;
+  const selected = getSelectedIDs();
+  const ids = selected.length ? selected : all;
+  pendingDeleteIds = ids;
+  const deletingAll = ids.length === all.length;
+  const question = deletingAll ? lngObject.deleteAllItems :
+    ids.length === 1 ? lngObject.deleteOne : lngObject.deleteConfirmation;
+  document.getElementById("confirmBody").textContent =
+    deletingAll ? question + " " + lngObject.deleteWarning : question;
   dialogConfirm.showModal();
 }
 
 function deleteByIDs() {
-  const ids = getSelectedIDs();
+  const ids = pendingDeleteIds;
   const transaction = db.transaction(["timeTable"], "readwrite");
   const store = transaction.objectStore("timeTable");
   for (const id of ids) store.delete(id);

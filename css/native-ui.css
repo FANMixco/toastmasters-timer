@@ -187,6 +187,7 @@ select.ui-textfield__input option { color: var(--ui-text); background: var(--dia
     accent-color: var(--timer-accent, #008577);
     cursor: pointer;
 }
+.ui-tab-icon { filter: var(--ui-icon); }
 .ui-tabs__tab-bar {
     display: flex;
     justify-content: center;
@@ -205,6 +206,7 @@ select.ui-textfield__input option { color: var(--ui-text); background: var(--dia
     overflow-wrap: anywhere;
     cursor: pointer;
 }
+.ui-tabs__tab[aria-selected="false"] { color: var(--ui-muted); }
 .ui-tabs__tab[aria-selected="true"] { border-bottom-color: var(--timer-accent, #008577); }
 .ui-list { padding: 0; list-style: none; }
 .ui-list__item { padding: 8px; }
