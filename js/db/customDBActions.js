@@ -60,10 +60,14 @@ function syncResultCheckboxes() {
 
 function updateResultDisplay() {
   const header = document.getElementById("resultRoleHeader");
-  header.dataset.tag = isCompressMode ? "range" : "speechType";
+  header.dataset.tag = isCompressMode ? "range" : "chooseSpeech";
   header.textContent = lngObject[header.dataset.tag];
-  for (const row of speakers.rows) {
+  document.getElementById("tblResults").classList.toggle("show-range", isCompressMode);
+  const rows = Array.from(speakers.rows);
+  const showHours = rows.some(row => getSeconds(row.dataset.time) >= 3600);
+  for (const row of rows) {
     row.cells[2].textContent = isCompressMode ? row.dataset.range : row.dataset.role;
+    row.cells[3].textContent = showHours ? row.dataset.time : formatRangeTime(row.dataset.time);
   }
 }
 
@@ -101,6 +105,7 @@ function printTable() {
     for (const result of request.result) {
       const row = speakers.insertRow();
       row.id = "tr" + result.id;
+      row.dataset.time = result.time;
       row.dataset.role = result.role;
       row.dataset.range = formatRangeTime(result.min) + " - " + formatRangeTime(result.max);
       const elapsed = getSeconds(result.time);
@@ -126,7 +131,7 @@ function printTable() {
       checkbox.checked = true;
       checkbox.setAttribute("aria-label", result.member || lngObject.pMember);
       selectCell.append(checkbox);
-      for (const text of [result.member, result.role, result.time]) {
+      for (const text of [result.member, "", ""]) {
         const cell = row.insertCell();
         cell.className = "ui-data-table__cell--non-numeric";
         cell.textContent = text;
@@ -187,6 +192,7 @@ function deleteByIDs() {
   const count = store.count();
   transaction.oncomplete = () => {
     for (const id of ids) document.getElementById("tr" + id)?.remove();
+    updateResultDisplay();
     syncResultSelection();
     if (count.result === 0) {
       showSnackbar(lngObject.noSpeakers);

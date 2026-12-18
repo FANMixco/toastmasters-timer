@@ -229,3 +229,22 @@ button:focus-visible { outline: 2px solid var(--timer-accent, #008577); outline-
 
 #tickAll[hidden], #btnEdit.hiddenObject { display: none; }
 #tblResults input.ui-checkbox { accent-color: var(--control-accent); }
+
+/* Give timing values their intrinsic width and ellipsize only the text columns. */
+#tblResults {
+    --table-layout: auto;
+    --table-cell-padding-inline: clamp(5px, 2vw, 14px);
+    --table-edge-padding: var(--table-cell-padding-inline);
+}
+#tblResults :is(th, td):last-child,
+#tblResults.show-range :is(th, td):nth-child(3) {
+    width: 1%;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+#tblResults :is(th, td):nth-child(2),
+#tblResults:not(.show-range) :is(th, td):nth-child(3) {
+    width: 50%;
+    max-width: 0;
+}
+#tblResults.show-range :is(th, td):nth-child(2) { width: 100%; }

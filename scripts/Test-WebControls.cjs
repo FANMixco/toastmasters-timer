@@ -88,7 +88,13 @@ const test = `(async () => {
     await wait(100); printTable();
     for (let attempt = 0; attempt < 30 && !speakers.rows.length; attempt++) await wait(50);
     check(speakers.rows.length >= 2, 'saved results render for select all');
-    dialogTimeTable.showModal(); btnMultiple.click(); await frame();
+    dialogTimeTable.showModal();
+    check(speakers.rows[0].cells[3].textContent === '02:30', 'short results omit the hours');
+    btnCompress.click(); await frame();
+    const range = speakers.rows[0].cells[2], duration = speakers.rows[0].cells[3];
+    check(range.textContent === '01:00 - 03:00' && range.scrollWidth <= range.clientWidth &&
+        duration.scrollWidth <= duration.clientWidth, 'compact range and time fit without truncation');
+    btnCompress.click(); btnMultiple.click(); await frame();
     for (const direction of ['ltr', 'rtl']) {
         document.documentElement.dir = direction;
         for (const cell of document.querySelectorAll('#tblResults .timer-check-cell')) {
