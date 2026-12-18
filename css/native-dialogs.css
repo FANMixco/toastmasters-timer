@@ -20,12 +20,9 @@
     --dialog-target-size: max(44px, calc(var(--dialog-body-size) * 2.75));
     --dialog-close-size: max(48px, calc(var(--dialog-body-size) * 3));
     --dialog-close-glyph: calc(var(--dialog-body-size) * 1.5);
-    --control-accent: #008577;
+    --control-accent: var(--timer-accent);
     --field-font-size: var(--dialog-body-size);
     --field-height: var(--dialog-close-size);
-    --dialog-surface: #fff;
-    --dialog-app-bar-surface: #fff;
-    --dialog-text: #212121;
     --dialog-shadow-ink: 0, 0, 0;
     --dialog-top: var(--fold-dialog-top, env(safe-area-inset-top, 0px));
     --dialog-right: var(--fold-dialog-right, env(safe-area-inset-right, 0px));
@@ -106,7 +103,7 @@
 
 .ui-dialog:not(.ui-dialog--static) > .ui-dialog__actions  {
     padding: calc(var(--dialog-body-size) * .5);
-    border-top: 1px solid rgba(0,0,0,.12);
+    border-top: 1px solid var(--ui-divider);
 }
 
 .ui-dialog:not(.ui-dialog--static) :is(.ui-dialog__actions, .dialog-page-header) .ui-button  {
@@ -129,7 +126,7 @@
     min-height: calc(var(--dialog-body-size) * 3.5);
     padding: calc(var(--dialog-body-size) * .25) var(--dialog-padding);
     text-align: start;
-    border-bottom: 1px solid rgba(0,0,0,.12);
+    border-bottom: 1px solid var(--ui-divider);
 }
 
 .dialog-page-active > .dialog-page-header  {

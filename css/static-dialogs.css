@@ -9,8 +9,6 @@ dialog.ui-dialog:where(.ui-dialog--static) {
     --dialog-padding: calc(var(--dialog-body) * 1.5);
     --dialog-width: calc(var(--dialog-body) * 24);
     --dialog-shadow: 0, 0, 0;
-    --dialog-surface: #fff;
-    --dialog-app-bar-surface: #fff;
     --dialog-bar: var(--dialog-app-bar-surface);
     box-sizing: border-box;
     position: fixed;
@@ -30,7 +28,7 @@ dialog.ui-dialog:where(.ui-dialog--static) {
                 0 24px 38px 3px rgba(var(--dialog-shadow), .14),
                 0 9px 46px 8px rgba(var(--dialog-shadow), .12);
     background: var(--dialog-surface) !important;
-    color: #212121;
+    color: var(--dialog-text);
     font: 400 var(--dialog-body)/1.5 system-ui, sans-serif;
     text-align: start;
 }

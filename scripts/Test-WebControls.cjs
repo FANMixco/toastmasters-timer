@@ -26,7 +26,7 @@ const test = `(async () => {
     const css = (element, pseudo) => getComputedStyle(element, pseudo);
     for (let attempt = 0; attempt < 50 && (typeof lngObject === 'undefined' || !lngObject || typeof db === 'undefined' || !db); attempt++) await wait(100);
     check(lngObject && db, 'local translations and timer storage load');
-    if (${dark}) { selectedColor = 1; invertColors(); timeDialogInvert(1); }
+    if (${dark}) { selectedColor = 1; applyTheme(); }
     await frame();
     if (!dialogWelcome.open) dialogWelcome.showModal();
     const welcomePage = matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)').matches;
@@ -40,7 +40,7 @@ const test = `(async () => {
         check(!welcomeHeader.querySelector('.dialog-close-icon'), 'Welcome explicitly omits the X');
         check(btnYesChallenge.checkVisibility() && btnNoChallenge.checkVisibility(), 'Welcome keeps explicit Yes and No in the top row');
         check(css(welcomeHeader).backgroundColor === css(welcomeActions).backgroundColor, 'Welcome top bar has one background');
-        check(css(welcomeHeader).backgroundColor === (selectedColor === 1 ? 'rgb(219, 219, 219)' : 'rgb(255, 255, 255)'), 'Welcome uses the Android app-bar surface before theme inversion');
+        check(css(welcomeHeader).backgroundColor === (selectedColor === 1 ? 'rgb(36, 36, 36)' : 'rgb(255, 255, 255)'), 'Welcome uses the Android app-bar surface');
         check(welcomeHeader.getBoundingClientRect().height === 64, 'Welcome uses the Android full-screen app-bar height');
         btnNoChallenge.click();
         check(!dialogWelcome.open, 'Welcome No invokes the existing dismissal');
@@ -84,9 +84,10 @@ const test = `(async () => {
     check(!dialogCustomTimes.open && minimum === 60 && average === 120 && maximum === 180, 'saving custom timing retains validation and timer behavior');
 
     addNewTime('Checkbox test', 'Speech', '00:01:00', '00:02:00', '00:03:00', '00:02:30', 'green', false);
+    addNewTime('Second speaker', 'Speech', '00:01:00', '00:02:00', '00:03:00', '00:02:30', 'green', false);
     await wait(100); printTable();
     for (let attempt = 0; attempt < 30 && !speakers.rows.length; attempt++) await wait(50);
-    check(speakers.rows.length > 0, 'saved results render');
+    check(speakers.rows.length >= 2, 'saved results render for select all');
     dialogTimeTable.showModal(); btnMultiple.click(); await frame();
     for (const direction of ['ltr', 'rtl']) {
         document.documentElement.dir = direction;
@@ -107,15 +108,17 @@ const test = `(async () => {
     const buttons = [btnRestart, btnPause, btnStop], disabled = buttons.map(button => button.disabled), theme = selectedColor;
     buttons.forEach(button => button.disabled = true);
     for (const nextTheme of [1, 0, 1, 0]) {
-        selectedColor = nextTheme; invertColors(); timeDialogInvert(selectedColor);
+        selectedColor = nextTheme; applyTheme();
         for (const ink of ['', 'light', 'dark']) {
             if (ink) document.getElementById('controls').dataset.timerInk = ink;
             else delete document.getElementById('controls').dataset.timerInk;
-            check(buttons.every(button => css(button).color === 'rgb(0, 0, 0)' && css(button).opacity === '0.35'), 'disabled timer icons match through theme switches: ' + JSON.stringify({nextTheme,ink,buttons:buttons.map(b=>({id:b.id,color:css(b).color,opacity:css(b).opacity,token:css(b).getPropertyValue('--action-disabled-opacity')}))}));
+            const expectedInk = ink === 'light' || (!ink && nextTheme === 1) ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)';
+            check(css(document.body).filter === 'none' && css(dialogWelcome).filter === 'none', 'themes do not filter surfaces');
+            check(buttons.every(button => css(button).color === expectedInk && css(button).opacity === '0.35'), 'disabled timer icons match through theme switches: ' + JSON.stringify({nextTheme,ink,buttons:buttons.map(b=>({id:b.id,color:css(b).color,opacity:css(b).opacity,token:css(b).getPropertyValue('--action-disabled-opacity')}))}));
         }
     }
     delete document.getElementById('controls').dataset.timerInk;
-    selectedColor = theme; invertColors(); buttons.forEach((button, index) => button.disabled = disabled[index]);
+    selectedColor = theme; applyTheme(); buttons.forEach((button, index) => button.disabled = disabled[index]);
 
     btnAbout.click(); await frame();
     const about = document.getElementById('aboutDialog'), header = about.querySelector('.dialog-header');
@@ -126,7 +129,7 @@ const test = `(async () => {
     const compact = matchMedia('(max-width: 600px), (max-height: 480px)').matches;
     if (compact) {
         const head = header.getBoundingClientRect(), controls = actions.getBoundingClientRect(), button = actionButton.getBoundingClientRect();
-        check(css(header).backgroundColor === css(actions).backgroundColor && css(header).backgroundColor === (selectedColor === 1 ? 'rgb(219, 219, 219)' : 'rgb(255, 255, 255)'), 'About uses one Android app-bar surface');
+        check(css(header).backgroundColor === css(actions).backgroundColor && css(header).backgroundColor === (selectedColor === 1 ? 'rgb(36, 36, 36)' : 'rgb(255, 255, 255)'), 'About uses one Android app-bar surface');
         check(head.height === 64, 'About uses the Android full-screen app-bar height');
         check(css(about).display === 'grid' && css(actions).position === 'static', 'fullscreen header actions use shared layout without an absolute override');
         check(Math.abs(head.top - controls.top) < 1 && button.left >= head.right - 1 && button.right <= innerWidth && button.top >= head.top && button.bottom <= controls.bottom,

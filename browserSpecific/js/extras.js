@@ -24,7 +24,6 @@ var browserResult = new UAParser().getResult();
             }
         } catch { }
 
-        timeDialogInvert(selectedColor);
     }, 1000);
 })();
 

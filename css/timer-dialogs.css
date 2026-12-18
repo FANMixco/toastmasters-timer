@@ -1,12 +1,4 @@
 /* Web timer dialog content and theme configuration. */
-.dark-timer dialog {
-    --timer-accent: #7f343b;
-    --dialog-surface: #c0c0c0;
-    --dialog-app-bar-surface: #dbdbdb;
-    --dialog-bar: var(--dialog-app-bar-surface);
-    --dialog-shadow: 255, 255, 255;
-    color: #101010;
-}
 #cmbSpeechType:focus-visible {
     outline: 2px solid var(--timer-accent, #008577);
     outline-offset: -2px;
@@ -91,7 +83,7 @@
     justify-content: flex-start;
     gap: 8px;
     padding: calc(var(--dialog-body) * .5);
-    border-color: rgba(0, 0, 0, .12);
+    border-color: var(--ui-divider);
 }
 :is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) .ui-dialog__actions .ui-button {
     min-width: 64px;
@@ -121,10 +113,6 @@
 #customMin { --mark: #60ad5e; }
 #customAvg { --mark: #e0be00; }
 #customMax { --mark: #e53935; }
-/* The dark dialog filter inverts these values back to the timing colors. */
-.dark-timer #customMin { --mark: #9f52a1; }
-.dark-timer #customAvg { --mark: #1f41ff; }
-.dark-timer #customMax { --mark: #1ac6ca; }
 #customTimes .customSections > .ui-textfield { justify-self: end; }
 #customTimes .hCustom { margin: 0; padding: 0; font: 500 var(--dialog-body)/1.25 Roboto, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
 #setTimeDialog { --dialog-width: calc(var(--dialog-body-size) * 20); }
@@ -238,3 +226,6 @@
 
 .ui-dialog--static { --control-accent: var(--timer-accent); }
 button:focus-visible { outline: 2px solid var(--timer-accent, #008577); outline-offset: -2px; }
+
+#tickAll[hidden], #btnEdit.hiddenObject { display: none; }
+#tblResults input.ui-checkbox { accent-color: var(--control-accent); }

@@ -33,7 +33,7 @@ a[disabled] {
 	font-family: 'Roboto', Arial, Helvetica, sans-serif;
 	font-weight: 100;
 	font-size: 65px;
-	color: black;
+	color: var(--ui-ink);
 }
 
 #pause,
@@ -52,7 +52,7 @@ a[disabled] {
 	.btnAction {
 		font-size: xx-large;
 		text-align: center;
-		color: black;
+		color: var(--ui-ink);
 		padding: 0px;
 	}
 }
@@ -61,14 +61,14 @@ a[disabled] {
 	.btnAction {
 		font-size: xx-large;
 		text-align: center;
-		color: black;
+		color: var(--ui-ink);
 	}
 }
 
 .btnPopUp {
 	font-size: x-large;
 	text-align: center;
-	color: black;
+	color: var(--ui-ink);
 }
 
 .centeredText {
@@ -155,7 +155,7 @@ a[disabled] {
 
 .e-c-progress {
 	fill: none;
-	stroke: black;
+	stroke: var(--ui-ink);
 	stroke-width: 4px;
 	transition: stroke-dashoffset 0.7s;
 }
@@ -168,8 +168,8 @@ a[disabled] {
 }
 
 .e-c-pointer {
-	fill: #FFF;
-	stroke: black;
+	fill: var(--ui-background);
+	stroke: var(--ui-ink);
 	stroke-width: 2px;
 }
 
@@ -194,7 +194,6 @@ a[disabled] {
 	height: 1.25em;
 	margin-inline: .1em;
 	vertical-align: middle;
-	filter: brightness(0);
 }
 
 .custom-icons {
@@ -277,7 +276,7 @@ body {
     color: inherit;
     cursor: pointer;
 }
-#btnEditCustom img { display: block; width: 68%; height: 68%; object-fit: contain; filter: brightness(0); }
+#btnEditCustom img { display: block; width: 68%; height: 68%; object-fit: contain; filter: var(--ui-icon); }
 @media (hover: hover) and (pointer: fine) {
     #btnEditCustom:hover:enabled { background: color-mix(in srgb, currentColor 8%, transparent); }
 }
@@ -360,12 +359,13 @@ body {
     margin: 0;
     white-space: nowrap;
 }
-/* Compensate for the dark theme's body inversion on timing backgrounds. */
 body:has(#controls[data-timer-ink]) { transition: none; }
 #controls[data-timer-ink] #remainTime { font-weight: 300; }
-#controls[data-timer-ink] #ctrlOpts button { color: #000; opacity: 1; }
-html:not(.dark-timer) #controls[data-timer-ink="light"],
-.dark-timer #controls[data-timer-ink="dark"] { filter: invert(100%); }
+#controls { color: var(--ui-ink); }
+#controls[data-timer-ink="light"] { --ui-ink: #fff; --ui-icon: var(--ui-icon-light); }
+#controls[data-timer-ink="dark"] { --ui-ink: #000; --ui-icon: var(--ui-icon-dark); }
+#controls[data-timer-ink] #ctrlOpts button { opacity: 1; }
+#ctrlOpts img { filter: var(--ui-icon); }
 #ctrlOpts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -383,8 +383,7 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 }
 #ctrlOpts .column { width: 100%; min-width: 0; display: grid; justify-items: center; }
 #ctrlOpts button {
-    /* CSS and SVG timer glyphs share opaque ink before theme inversion. */
-    color: #000;
+    color: var(--ui-ink);
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
@@ -421,4 +420,5 @@ html:not(.dark-timer) #controls[data-timer-ink="light"],
 #controls.contestMode #ctrlOpts .pause::after { transform: scale(1.38); }
 #ctrlOpts .play::before, #ctrlOpts .pause::after { content: ""; }
 
-.dark-timer { --timer-accent: #7f343b; }
+
+.btnAction img, .ui-button--icon img, img.about-icons, img.timetable-icons { filter: var(--ui-icon); }

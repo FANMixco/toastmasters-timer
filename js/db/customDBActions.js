@@ -1,4 +1,5 @@
 function formatRangeTime(hms) {
+  if (!hms) return "";
   return hms.startsWith("00:") ? hms.slice(3) : hms;
 }
 
@@ -40,7 +41,8 @@ function countTimetable() {
       multipleEnabled = false;
       document.getElementById("btnEdit").classList.add("hiddenObject");
       tickAll.checked = true;
-      hideCheckBoxes();
+      tickAll.indeterminate = false;
+      syncResultCheckboxes();
       printTable();
       titleMeeting.textContent =
         lngObject.meetingAt + " " + moment().format(dateFormat);
@@ -49,147 +51,107 @@ function countTimetable() {
   };
 }
 
-function hideCheckBoxes() {
-  Array.from(document.getElementsByClassName("tdDel")).forEach(
-    function (element) {
-      element.classList.add("hiddenObject");
-    },
-  );
-  document.getElementById("thDel").classList.add("hiddenObject");
+function syncResultCheckboxes() {
+  document.getElementById("thDel").classList.toggle("hiddenObject", !multipleEnabled);
+  speakers.querySelectorAll(".tdDel").forEach((cell) => {
+    cell.classList.toggle("hiddenObject", !multipleEnabled);
+  });
 }
 
-function showCheckBoxes() {
-  Array.from(document.getElementsByClassName("tdDel")).forEach(
-    function (element) {
-      element.classList.remove("hiddenObject");
-    },
-  );
-  document.getElementById("thDel").classList.remove("hiddenObject");
+function updateResultDisplay() {
+  const header = document.getElementById("resultRoleHeader");
+  header.dataset.tag = isCompressMode ? "range" : "speechType";
+  header.textContent = lngObject[header.dataset.tag];
+  for (const row of speakers.rows) {
+    row.cells[2].textContent = isCompressMode ? row.dataset.range : row.dataset.role;
+  }
 }
 
 function printTable() {
-  speakers.replaceChildren();
-  results = [];
-
-  const speechTypeHeader = document.querySelector(
-    "#tblResults thead th[data-tag='chooseSpeech'],#tblResults thead th[data-compress-header]",
-  );
-  if (speechTypeHeader) {
-    if (isCompressMode) {
-      speechTypeHeader.removeAttribute("data-tag");
-      speechTypeHeader.setAttribute("data-compress-header", "");
-      speechTypeHeader.textContent = lngObject.range;
-    } else {
-      speechTypeHeader.removeAttribute("data-compress-header");
-      speechTypeHeader.setAttribute("data-tag", "chooseSpeech");
-      speechTypeHeader.textContent = lngObject.chooseSpeech;
-    }
-  }
-
-  let transaction = db
-    .transaction(["timeTable"], "readwrite")
-    .objectStore("timeTable")
-    .openCursor();
-
-  transaction.onsuccess = function (evt) {
-    let cursor = evt.target.result;
-    if (cursor) {
-      let defaultColor = "white";
-      if (
-        cursor.value.lastColor === "yellow" ||
-        cursor.value.lastColor === "black" ||
-        cursor.value.lastColor === "white"
-      )
-        defaultColor = "black";
-
-      let tempColor = cursor.value.lastColor;
-      if (tempColor === "black") tempColor = "white";
-
-      switch (tempColor) {
-        case "green":
-          tempColor = greenBgnCss;
-          break;
-        case "yellow":
-          tempColor = defYellowBgn;
-          break;
-        case "red":
-          tempColor = redBgnCss;
-          break;
-      }
-
-      let fT = getSeconds(cursor.value.time);
-      let mT = getSeconds(cursor.value.min);
-
-      if (mT - 30 <= fT && fT < mT) {
-        tempColor = "#CCFFCC";
-        defaultColor = "black";
-      }
-
-      if (cursor.value.disqualified) {
-        tempColor = "black";
-        defaultColor = "white";
-      }
-
-      results.push({
-        member: cursor.value.member,
-        role: cursor.value.role,
-        min: cursor.value.min,
-        opt: cursor.value.opt,
-        max: cursor.value.max,
-        time: cursor.value.time,
-        lastColor: cursor.value.lastColor,
-        disqualified: cursor.value.disqualified,
-      });
-
-      const result = cursor.value;
+  if (!db) return;
+  const request = db.transaction(["timeTable"], "readonly").objectStore("timeTable").getAll();
+  request.onsuccess = () => {
+    const colors = { green: greenBgnCss, yellow: yellowBgnCss, red: redBgnCss };
+    speakers.replaceChildren();
+    for (const result of request.result) {
       const row = speakers.insertRow();
       row.id = "tr" + result.id;
-      row.style.background = tempColor;
-      row.style.color = defaultColor;
+      row.dataset.role = result.role;
+      row.dataset.range = formatRangeTime(result.min) + " - " + formatRangeTime(result.max);
+      const elapsed = getSeconds(result.time);
+      const minimum = getSeconds(result.min);
+      row.style.background = colors[result.lastColor] || "white";
+      row.style.color = ["green", "red"].includes(result.lastColor) ? "white" : "black";
+      if (minimum - 30 <= elapsed && elapsed < minimum) {
+        row.style.background = "#CCFFCC";
+        row.style.color = "black";
+      }
+      if (result.disqualified) {
+        row.style.background = "black";
+        row.style.color = "white";
+      }
       const selectCell = row.insertCell();
-      selectCell.className =
-        "tdDel ui-data-table__cell--non-numeric timer-check-cell";
-      if (!multipleEnabled) selectCell.classList.add("hiddenObject");
+      selectCell.className = "tdDel ui-data-table__cell--non-numeric timer-check-cell";
+      selectCell.classList.toggle("hiddenObject", !multipleEnabled);
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
       checkbox.className = "ui-checkbox result-checkbox";
       checkbox.value = result.id;
-      checkbox.checked = tickAll.checked;
+      checkbox.checked = true;
       checkbox.setAttribute("aria-label", result.member || lngObject.pMember);
       selectCell.append(checkbox);
-      const roleDisplay = isCompressMode
-        ? formatRangeTime(result.min) + " - " + formatRangeTime(result.max)
-        : result.role;
-      for (const text of [
-        result.member,
-        isCompressMode ? roleDisplay : result.role,
-        result.time,
-      ]) {
+      for (const text of [result.member, result.role, result.time]) {
         const cell = row.insertCell();
         cell.className = "ui-data-table__cell--non-numeric";
         cell.textContent = text;
       }
-      cursor.continue();
-    } else {
-      syncResultSelection();
     }
+    updateResultDisplay();
+    syncResultSelection();
+  };
+}
+
+let editingSpeakerId;
+function setNewSpeaker(value) {
+  const member = value.trim();
+  const id = editingSpeakerId;
+  if (!member || id == null) return;
+  editingSpeakerId = null;
+  const transaction = db.transaction(["timeTable"], "readwrite");
+  const store = transaction.objectStore("timeTable");
+  const request = store.get(id);
+  request.onsuccess = () => {
+    if (!request.result) return;
+    request.result.member = member;
+    store.put(request.result);
+  };
+  transaction.oncomplete = () => {
+    if (!request.result) return;
+    const row = document.getElementById("tr" + id);
+    if (row) {
+      row.cells[1].textContent = member;
+      row.querySelector(".result-checkbox").setAttribute("aria-label", member);
+    }
+    saveData();
+    dialogEditSpeaker.close();
   };
 }
 
 function deleteTimetable() {
+  if (!getSelectedIDs().length) return;
   dialogConfirm.showModal();
 }
 
 function deleteByIDs() {
-  let ids = getSelectedIDs();
-  let transaction = db.transaction(["timeTable"], "readwrite");
-  for (const id of ids) {
-    transaction.objectStore("timeTable").delete(id);
-    document.getElementById("tr" + id).remove();
-  }
-  let objectStoreRequest = transaction.objectStore("timeTable").count();
-  objectStoreRequest.onsuccess = function () {
-    if (objectStoreRequest.result === 0) {
+  const ids = getSelectedIDs();
+  const transaction = db.transaction(["timeTable"], "readwrite");
+  const store = transaction.objectStore("timeTable");
+  for (const id of ids) store.delete(id);
+  const count = store.count();
+  transaction.oncomplete = () => {
+    for (const id of ids) document.getElementById("tr" + id)?.remove();
+    syncResultSelection();
+    if (count.result === 0) {
       showSnackbar(lngObject.noSpeakers);
       dialogTimeTable.close();
     }

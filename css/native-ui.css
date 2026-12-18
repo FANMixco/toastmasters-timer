@@ -1,7 +1,7 @@
-:root { --control-font: Roboto, Helvetica, Arial, sans-serif; --timer-accent: #008577; --action-disabled-opacity: .35; }
+:root { --control-font: Roboto, Helvetica, Arial, sans-serif; --action-disabled-opacity: .35; }
 /* Material-style primitives used by the web timer. */
-html, body { color: #212121; font: 400 14px/20px Roboto, Arial, sans-serif; }
-a { color: #ff4081; font-weight: 500; }
+html, body { color: var(--ui-text); font: 400 14px/20px Roboto, Arial, sans-serif; }
+a { color: var(--control-highlight); font-weight: 500; }
 h4 { font: 400 24px/32px Roboto, Arial, sans-serif; margin: 24px 0 16px; }
 p { margin: 0 0 16px; }
 .ui-button {
@@ -127,8 +127,8 @@ select.ui-textfield__input:invalid + .ui-textfield__label { visibility: visible;
 
 .ui-textfield--with-action:has(> button[hidden]) { --field-action-width: 0px; --field-action-gap: 0px; }
 select.ui-textfield__input { cursor: pointer; }
-select.ui-textfield__input:invalid { color: #555; }
-select.ui-textfield__input option { color: #212121; background: #fff; }
+select.ui-textfield__input:invalid { color: var(--ui-muted); }
+select.ui-textfield__input option { color: var(--ui-text); background: var(--dialog-surface); }
 .ui-layout__content { display: block; }
 /* Tables share their surface, typography, cell spacing and selection columns. */
 .ui-data-table {
@@ -266,3 +266,37 @@ select.ui-textfield__input option { color: #212121; background: #fff; }
     font-size: var(--field-label-raised-size);
 }
 .ui-textfield:has(> .ui-textfield__label) > .ui-numberfield--steppers > input.ui-textfield__input:not([readonly]) { padding-top: .85em; }
+
+/* Shared theme values for controls and both dialog renderers. */
+:root {
+    color-scheme: light;
+    --ui-background: white;
+    --ui-text: #212121;
+    --ui-muted: #555;
+    --ui-ink: #000;
+    /* Only monochrome image assets need recoloring. */
+    --ui-icon-dark: brightness(0);
+    --ui-icon-light: brightness(0) invert(1);
+    --ui-icon: var(--ui-icon-dark);
+    --ui-divider: rgba(0, 0, 0, .12);
+    --dialog-surface: #fff;
+    --dialog-app-bar-surface: #fff;
+    --dialog-text: var(--ui-text);
+    --timer-accent: #008577;
+    --control-highlight: #ff4081;
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-background: #121212;
+    --ui-text: #efefef;
+    --ui-muted: #bbb;
+    --ui-ink: #fff;
+    --ui-icon: var(--ui-icon-light);
+    --ui-divider: rgba(255, 255, 255, .16);
+    --dialog-surface: #3f3f3f;
+    --dialog-app-bar-surface: #242424;
+    --timer-accent: #80cbc4;
+    --control-accent: var(--timer-accent);
+    --control-highlight: #80cbc4;
+}
+body { background-color: var(--ui-background); }

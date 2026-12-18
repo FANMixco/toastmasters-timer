@@ -88,13 +88,13 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             else window.addEventListener('resize', syncTouchOrientation);
         })();
     </script>
-    <link rel="stylesheet" href="css/timer.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-ui.min.css?v=stepper-spacing-20261216" />
-    <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=shared-controls-20261214" />
-    <link rel="stylesheet" href="css/native-dialogs.min.css?v=split-actions-20261216" />
-    <link rel="stylesheet" href="css/static-dialogs.min.css?v=framework-split-20261215" />
-    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=split-actions-20261216" />
-    <link rel="stylesheet" href="css/responsive.min.css?v=framework-split-20261215" />
+    <link rel="stylesheet" href="css/timer.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/native-ui.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/native-dialogs.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/static-dialogs.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/responsive.min.css?v=theme-20261218" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js?v=parity-1"></script>
@@ -204,15 +204,15 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                     <div id="remainTime" class="display-remain-time">00:00:00</div>
                     <div id="ctrlOpts" class="row">
                         <div class="column">
-                            <button aria-label='reset' class="btnAction" id="btnRestart" disabled><img
+                            <button aria-label='reset' class="btnAction" id="btnRestart" aria-keyshortcuts="Shift+R" disabled><img
                                     src="img/icons-svg/restart-off.svg" alt="restart" id="imgRestart" height="32"
                                     width="32" /></button>
                         </div>
                         <div class="column">
-                            <button aria-label='play or pause' class="play" id="pause"></button>
+                            <button aria-label='play or pause' class="play" id="pause" aria-keyshortcuts="Shift+P"></button>
                         </div>
                         <div class="column">
-                            <button aria-label='stop and save' class="btnAction" id="btnStop" disabled><img
+                            <button aria-label='stop and save' class="btnAction" id="btnStop" aria-keyshortcuts="Shift+S" disabled><img
                                     src="img/icons-svg/stop.svg" alt="stop" id="imgStop" height="32"
                                     width="32" /></button>
                         </div>
@@ -264,7 +264,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                                 <input type="checkbox" id="tickAll" class="ui-checkbox" aria-label="Select all results" checked />
                             </th>
                             <th class="ui-data-table__cell--non-numeric" data-tag="pMember"></th>
-                            <th class="ui-data-table__cell--non-numeric" data-tag="chooseSpeech"></th>
+                            <th id="resultRoleHeader" class="ui-data-table__cell--non-numeric" data-tag="speechType"></th>
                             <th class="ui-data-table__cell--non-numeric" data-tag="time"></th>
                         </tr>
                     </thead>
@@ -328,7 +328,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                 <div class="ui-tabs__panel" id="tab1-panel" role="tabpanel" aria-labelledby="about-tab">
                     <div id="bodyAbout" class="ui-dialog__content">
                         <p data-tag="about1"></p>
-                        <p><img loading="lazy" src="img/favicon.png" alt="logo" class='favIcon noInvert'></p>
+                        <p><img loading="lazy" src="img/favicon.png" alt="logo" class='favIcon'></p>
                         <p><span data-tag="about2"></span>&nbsp;<a
                                 href="mailto:fanmixco@gmail.com?Subject=TMTimer%20PWA&body=%0A%0AFeel%20free%20to%20buy%20me%20a%20coffee%20to%20support%20the%20project:%20https://www.buymeacoffee.com/fanmixco%0A%0D%0A%0DIf%20you%20want%20to%20support%20the%20translations,%20feel%20free%20to%20provide%20your%20improvements%20to:%20https://poeditor.com/join/project/hJX2GTJNPv%0A%0D%0A%0DYou%20can%20also%20support%20my%20work%20by%20getting%20a%20copy%20of%20my%20books%20that%20is%20helping%20amazing%20people%20like%20YOU%20discover%20that%20El%20Salvador%20is%20incredible:%20https://a.co/d/57MY2eB"
                                 target="_blank">Federico Navarrete</a></p>
@@ -340,20 +340,20 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                             <a rel="noreferrer" href="https://supernovaic.com" target="_blank">Supernova IC</a>
                         </p>
                         <p><a rel="noreferrer" href="https://supernovaic.com" target="_blank"><img
-                                    src="img/supernova.png" alt="Supernova IC logo" class='superNova noInvert'
+                                    src="img/supernova.png" alt="Supernova IC logo" class='superNova'
                                     loading="lazy"></a></p>
                         <p data-tag="about3" id="about3"></p>
                         <p>
                             <a href="https://bit.ly/3bcm6uL" rel="noreferrer" target="_blank" class="storeLinks">
-                                <img loading="lazy" src="img/playStore.png" class="storeIcon noInvert"
+                                <img loading="lazy" src="img/playStore.png" class="storeIcon"
                                     alt="play store" />
                             </a>
                             <a href="https://bit.ly/3exIjFw" rel="noreferrer" target="_blank" class="storeLinks">
-                                <img loading="lazy" src="img/microsoft.png" class="storeIcon noInvert"
+                                <img loading="lazy" src="img/microsoft.png" class="storeIcon"
                                     alt="microsoft store" />
                             </a>
                             <a href="https://amzn.to/2LV5fOW" rel="noreferrer" target="_blank" class="storeLinks">
-                                <img loading="lazy" src="img/amazon.png" class="storeIcon noInvert"
+                                <img loading="lazy" src="img/amazon.png" class="storeIcon"
                                     alt="amazon app store" />
                             </a>
                         </p>
@@ -424,41 +424,41 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="centeredText">ctrl + p<br /><img src="img/icons-svg/play-gray.svg"
+                                    <td class="centeredText">Shift + P<br /><img src="img/icons-svg/play-gray.svg"
                                             loading="lazy" alt="play" class="about-icons" height="13" width="20" /><img
                                             src="img/icons-svg/pause-gray.svg" alt="pause" class="about-icons"
                                             height="13" width="20" /></td>
                                     <td class="centeredText" data-tag="feature1"></td>
                                 </tr>
                                 <tr>
-                                    <td class="centeredText">ctrl + s<br /><img src="img/icons-svg/stop-gray.svg"
+                                    <td class="centeredText">Shift + S<br /><img src="img/icons-svg/stop-gray.svg"
                                             loading="lazy" alt="stop" class="about-icons" height="13" width="20" /></td>
                                     <td class="centeredText" data-tag="feature2"></td>
                                 </tr>
                                 <tr>
-                                    <td class="centeredText">ctrl + r<br /><img
+                                    <td class="centeredText">Shift + R<br /><img
                                             src="img/icons-svg/restart-gray.svg" loading="lazy" alt="restart"
                                             class="about-icons" height="13" width="20" /></td>
                                     <td class="centeredText" data-tag="feature3"></td>
                                 </tr>
                                 <tr>
-                                    <td class="noInvert" style="background-color: #CCFFCC"></td>
+                                    <td style="background-color: #CCFFCC"></td>
                                     <td class="centeredText" data-tag="feature4"></td>
                                 </tr>
                                 <tr>
-                                    <td id="bgnGreen" class="noInvert"></td>
+                                    <td id="bgnGreen"></td>
                                     <td class="centeredText" data-tag="feature5"></td>
                                 </tr>
                                 <tr>
-                                    <td id="bgnYellow" class="noInvert"></td>
+                                    <td id="bgnYellow"></td>
                                     <td class="centeredText" data-tag="feature6"></td>
                                 </tr>
                                 <tr>
-                                    <td id="bgnRed" class="noInvert"></td>
+                                    <td id="bgnRed"></td>
                                     <td class="centeredText" data-tag="feature7"></td>
                                 </tr>
                                 <tr>
-                                    <td class="noInvert" style="background-color: black"></td>
+                                    <td style="background-color: black"></td>
                                     <td class="centeredText" data-tag="feature8"></td>
                                 </tr>
                             </tbody>
@@ -582,16 +582,16 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
     <script src="browserSpecific/js/actions.min.js?v=timer-cleanup-1"></script>
-    <script src="js/components/native-ui.min.js?v=numeric-steppers-hold-20261216"></script>
+    <script src="js/components/native-ui.min.js?v=theme-20261218"></script>
     <script src="js/app/dialogs.min.js?v=framework-split-20261215"></script>
-    <script src="js/app/duration-editor.min.js?v=numeric-steppers-20261216"></script>
-    <script src="js/lib/darkModeHandler.min.js"></script>
+    <script src="js/app/duration-editor.min.js?v=theme-20261218"></script>
+    <script src="js/lib/darkModeHandler.min.js?v=theme-20261218"></script>
     <script src="js/lib/moment.min.js"></script>
-    <script src="js/db/dbHandler.min.js?v=timer-cleanup-1"></script>
-    <script src="js/db/customDBActions.min.js?v=shared-controls-20261214"></script>
+    <script src="js/db/dbHandler.min.js?v=results-20261218"></script>
+    <script src="js/db/customDBActions.min.js?v=results-20261218"></script>
     <script src="js/lib/fadeTo.min.js" defer></script>
-    <script src="js/timer.min.js?v=framework-split-20261215"></script>
-    <script src="browserSpecific/js/extras.min.js?v=widget-5"></script>
+    <script src="js/timer.min.js?v=shortcuts-20261218"></script>
+    <script src="browserSpecific/js/extras.min.js?v=theme-20261218"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"
         defer></script>

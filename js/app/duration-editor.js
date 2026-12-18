@@ -34,12 +34,6 @@ let hasCustomChange = false;
         dialogSetTime.showModal();
     };
 
-    window.timeDialogInvert = function (option) {
-        const inverted = option === 1;
-        setInvFilter(dialogSetTime, inverted ? invert100 : invert0);
-        setBgd(dialogSetTime, bgColors[inverted ? 2 : 0]);
-    };
-
     setButton.addEventListener('click', function () {
         if (!fields.every(field => field.reportValidity())) return;
         const values = fields.map(field => Number(field.value));
