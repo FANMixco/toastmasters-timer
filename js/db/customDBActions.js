@@ -67,6 +67,31 @@ function updateResultDisplay() {
   }
 }
 
+function getContrastColor(hex) {
+  hex = hex.replace("#", "");
+
+  // Support #rgb, #rgba, #rrggbb, #rrggbbaa (alpha ignored)
+  if (hex.length === 3 || hex.length === 4) {
+    hex = [...hex].map(c => c + c).join("");
+  }
+  if (!/^[0-9a-f]{6}([0-9a-f]{2})?$/i.test(hex)) return "#000";
+
+  // sRGB -> linear
+  const [r, g, b] = [0, 2, 4].map(i => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+
+  // Linear sRGB -> OKLab lightness (Björn Ottosson)
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+
+  const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+
+  return L > 0.64 ? "#000" : "#fff";
+}
+
 function printTable() {
   if (!db) return;
   const request = db.transaction(["timeTable"], "readonly").objectStore("timeTable").getAll();
@@ -80,16 +105,17 @@ function printTable() {
       row.dataset.range = formatRangeTime(result.min) + " - " + formatRangeTime(result.max);
       const elapsed = getSeconds(result.time);
       const minimum = getSeconds(result.min);
-      row.style.background = colors[result.lastColor] || "white";
-      row.style.color = ["green", "red"].includes(result.lastColor) ? "white" : "black";
+      let background = colors[result.lastColor] || "#FFFFFF";
       if (minimum - 30 <= elapsed && elapsed < minimum) {
-        row.style.background = "#CCFFCC";
-        row.style.color = "black";
+        background = "#CCFFCC";
       }
+
       if (result.disqualified) {
-        row.style.background = "black";
-        row.style.color = "white";
+        background = "#000000";
       }
+
+      row.style.background = background;
+      row.style.color = getContrastColor(background);
       const selectCell = row.insertCell();
       selectCell.className = "tdDel ui-data-table__cell--non-numeric timer-check-cell";
       selectCell.classList.toggle("hiddenObject", !multipleEnabled);
