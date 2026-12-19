@@ -3,11 +3,15 @@ let hasCustomChange = false;
 
 (function () {
     const fields = ['txtH', 'txtM', 'txtS'].map(id => document.getElementById(id));
+    const [hours, minutes] = fields;
+    const defaultMinuteMax = Number(minutes.max);
     const setButton = document.getElementById('btnSetTime');
     const title = document.getElementById('setTimeTitle');
     // Application policy: only duration fields opt into touch steppers.
     const touchPointers = matchMedia('(any-pointer: coarse)');
-    const steppers = fields.map(field => UIControls.mountNumberInput(field));
+    const steppers = fields.map((field, index) => UIControls.mountNumberInput(field, {
+        higherUnits: fields.slice(0, index).reverse()
+    }));
     const syncSteppers = () => steppers.forEach(control => control.setSteppers(touchPointers.matches));
     touchPointers.addEventListener('change', syncSteppers);
     syncSteppers();
@@ -27,7 +31,10 @@ let hasCustomChange = false;
         destination = inputText ? document.getElementById(inputText) : null;
         limit = maxSeconds;
         const clapping = !inputText;
-        fields[0].disabled = Boolean(hoursDisabled);
+        hours.disabled = Boolean(hoursDisabled);
+        minutes.max = hoursDisabled && maxSeconds
+            ? Math.min(defaultMinuteMax, Math.floor(maxSeconds / 60))
+            : defaultMinuteMax;
         title.textContent = clapping ? lngObject?.clapping ?? "Clapping" : lngObject?.setTime ?? "Set time";
         setButton.textContent = clapping ? lngObject?.save ?? "Save" : lngObject?.set ?? "Set";
         writeFields(String(currentText || '').split(':'));

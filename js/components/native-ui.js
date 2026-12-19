@@ -204,27 +204,39 @@
     let wrapper, increment, decrement;
     let stepperCleanups = [];
     const name = input.getAttribute('aria-label') || Array.from(input.labels || [], label => label.textContent.trim()).join(' ') || 'value';
-    function nextValue(direction) {
-      if (input.matches(':disabled') || input.readOnly || input.step === 'any') return input.value;
-      const probe = input.cloneNode();
-      probe.value = input.value;
+    // Higher units are supplied from nearest to farthest (e.g. minutes, then hours).
+    const units = [input, ...(options.higherUnits || [])];
+    function planStep(direction, index = 0) {
+      const field = units[index];
+      if (!field || field.matches(':disabled') || field.readOnly || field.step === 'any') return null;
+      const probe = field.cloneNode();
+      probe.value = field.value;
       try {
         if (direction > 0) probe.stepUp(); else probe.stepDown();
-        return probe.value;
-      } catch { return input.value; }
+      } catch { return null; }
+      if (probe.value !== field.value) return [{ field, value: probe.value }];
+
+      const boundary = direction > 0 ? field.max : field.min;
+      const rollover = direction > 0 ? field.min : field.max;
+      if (!boundary || !rollover || field.valueAsNumber !== Number(boundary)) return null;
+      probe.value = rollover;
+      if (!probe.value || !probe.validity.valid) return null;
+      const higherSteps = planStep(direction, index + 1);
+      return higherSteps && [{ field, value: probe.value }, ...higherSteps];
     }
     function refresh() {
       if (!wrapper) return;
-      increment.disabled = nextValue(1) === input.value;
-      decrement.disabled = nextValue(-1) === input.value;
+      increment.disabled = !planStep(1);
+      decrement.disabled = !planStep(-1);
     }
     function step(direction) {
-      const value = nextValue(direction);
-      if (value === input.value) return false;
-      // Let the native number input apply its step grid and bounds.
-      if (direction > 0) input.stepUp(); else input.stepDown();
-      input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-      input.dispatchEvent(new Event('change', { bubbles: true }));
+      const changes = planStep(direction);
+      if (!changes) return false;
+      for (const { field, value } of changes) field.value = value;
+      for (const { field } of changes) {
+        field.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+        field.dispatchEvent(new Event('change', { bubbles: true }));
+      }
       refresh();
       return true;
     }
@@ -293,17 +305,21 @@
       }
     }
     const observer = new MutationObserver(refresh);
-    observer.observe(input, { attributes: true, attributeFilter: ['min', 'max', 'step', 'disabled', 'readonly', 'value'] });
-    input.addEventListener('input', refresh);
-    input.addEventListener('change', refresh);
+    for (const field of units) {
+      observer.observe(field, { attributes: true, attributeFilter: ['min', 'max', 'step', 'disabled', 'readonly', 'value'] });
+      field.addEventListener('input', refresh);
+      field.addEventListener('change', refresh);
+    }
     const controller = {
       setSteppers,
       refresh,
       dispose() {
         setSteppers(false);
         observer.disconnect();
-        input.removeEventListener('input', refresh);
-        input.removeEventListener('change', refresh);
+        for (const field of units) {
+          field.removeEventListener('input', refresh);
+          field.removeEventListener('change', refresh);
+        }
         numberFields.delete(input);
       }
     };
