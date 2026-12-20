@@ -54,8 +54,7 @@ All speeches are recorded for sharing with your members or guests.
 - **Clapping** when the maximum time has been exceeded.
 
 **Color coding:**
--  **Light Green** for speeches that didn't reach the minimum time (-30s), but still qualified in a contest (*ONLY available in reports preview and exports to PDF*).
-- 💚 **Light Green** for speeches that reached the bare minimum.
+- 💚 **Light Green** for speeches that didn't reach the minimum time (-30s), but still qualified in a contest (*ONLY available in reports preview and exports to PDF*).
 - 🟢 **Green**: The minimum time was reached.
 - 🟡 **Yellow**: The optimal time was reached.
 - 🔴 **Red**: The maximum time was reached.
