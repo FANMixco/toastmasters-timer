@@ -49,7 +49,7 @@ This app provides you with different options, for example:
 All speeches are recorded for sharing with your members or guests.
 
 **Special features:**
-- **Vibrating** when a specific segment has been reached (*Available only on devices running iOS, iPadOS, or Android*).
+- **Vibrating** when a specific segment has been reached (*Available only on devices running iOS or Android*).
 - **Beeping** when a specific segment has been reached.
 - **Clapping** when the maximum time has been exceeded.
 
