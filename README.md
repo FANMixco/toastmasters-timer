@@ -11,6 +11,12 @@
 
 The best [Toastmasters Timer][3] for your meetings, it's simple, fast, and accurate. It was developed by [Federico Navarrete][1] from **[The Leader Ship Toastmasters][2]** in Łódź, Poland.
 
+<p align="center">
+  <a href="https://toastmasters.org">
+    <img src="https://i.sstatic.net/TFTH7.jpg" alt="Toastmasters International" height="256">
+  </a>
+</p>
+
 Feel free to level up your meetings using it anywhere at any time in all your meetings!
 
 Do you need some extra ideas on how to use it with [Prezi Video][4]? Check my [YouTube Channel Series][5] and empower your meetings to a New Level ⏫! 
@@ -25,9 +31,7 @@ The Full edition is developed and maintained separately and includes additional 
 
 ## Lite edition features
 
-![toastmasters](https://i.sstatic.net/TFTH7.jpg)
-
-This App provides you with different options, for example:
+This app provides you with different options, for example:
 - Question of the Day (30s).
 - 4 to 6 min (Ice-Breaker).
 - 5 to 7 min (Common).
@@ -45,21 +49,23 @@ This App provides you with different options, for example:
 All speeches are recorded for sharing with your members or guests.
 
 **Special features:**
-- **Vibrating** when a specific segment has been reached (*ONLY available in iOS, Android-based devices, or Windows Tablets*).
-- **Beeping** when a specific segment has been reached (*Desktop ONLY*).
-- **Clapping** when the maximum time has been exceeded (*Desktop ONLY*).
+- **Vibrating** when a specific segment has been reached (*Available only on devices running iOS, iPadOS, or Android*).
+- **Beeping** when a specific segment has been reached.
+- **Clapping** when the maximum time has been exceeded.
 
 **Color coding:**
 -  **Light Green** for speeches that didn't reach the minimum time (-30s), but still qualified in a contest (*ONLY available in reports preview and exports to PDF*).
+- 💚 **Light Green** for speeches that reached the bare minimum.
 - 🟢 **Green**: The minimum time was reached.
 - 🟡 **Yellow**: The optimal time was reached.
 - 🔴 **Red**: The maximum time was reached.
-- **Black** for speeches that exceed the maximum time (+30s or predefined) and are disqualified in a Toastmasters contest (*ONLY available in reports preview*).
+- ⚫ **Black** for speeches that exceed the maximum time (+30s or predefined) and are disqualified in a Toastmasters contest (*ONLY available in reports preview*).
 
 **Extra options:**
 - Export the agenda to PDF.
 - Dark Mode.
-- Easter Eggs.
+- Custom clapping timing.
+- Color blindness support.
 
 **Do you want to see it your own language?** Why don't you join to our **[Community][6]**?
 
