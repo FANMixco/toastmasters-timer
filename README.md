@@ -63,7 +63,7 @@ All speeches are recorded for sharing with your members or guests.
 **Extra options:**
 - Export the agenda to PDF.
 - Dark Mode.
-- Custom clapping timing.
+- Configure clapping time (00:00 to 01:45).
 - Color blindness support.
 
 **Do you want to see it your own language?** Why don't you join to our **[Community][6]**?
