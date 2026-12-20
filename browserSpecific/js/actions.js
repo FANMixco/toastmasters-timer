@@ -5,7 +5,8 @@ const btnEmail = document.getElementById('btnEmail'),
 
 let os = getMobileOperatingSystem();
 let requestWakeLock;
-const canVibrate = typeof navigator.vibrate === 'function';
+// Desktop browsers can expose vibrate() without vibration hardware.
+const canVibrate = (os === 'Android' || os === 'iOS') && typeof navigator.vibrate === 'function';
 const timerSounds = {
     beep: { duration: 1 },
     clapping: { duration: 1.5 }

@@ -16,7 +16,8 @@ const setup = `
     window.addEventListener('error', event => { if (event.message) document.documentElement.dataset.failure ??= event.message; });
     window.alert = () => {}; window.confirm = () => true; window.open = () => null;
     if (${touch}) Object.defineProperty(navigator, 'userAgent', {value: 'Mozilla/5.0 (Android 15; Mobile)'});
-    else Object.defineProperty(navigator, 'vibrate', {value: undefined});
+    else Object.defineProperty(navigator, 'userAgent', {value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'});
+    Object.defineProperty(navigator, 'vibrate', {value: ${process.argv.includes("--no-vibration") ? "undefined" : "ms => window.testVibration = ms"}});
     navigator.serviceWorker.register = () => Promise.resolve();
     localStorage.setItem('currentLang', 'en');
 `;
@@ -161,7 +162,10 @@ const test = `(async () => {
     check(Math.abs(language.getBoundingClientRect().width - language.parentElement.getBoundingClientRect().width) < 1, 'language select fills its field');
     about.close();
     check(css(btnBeep).display !== 'none' && css(btnClap).display !== 'none', 'audio controls available');
-    check((css(btnVibrate).display !== 'none') === (typeof navigator.vibrate === 'function'), 'vibration support');
+    const expectVibration = ${touch && !process.argv.includes('--no-vibration')};
+    check((css(btnVibrate).display !== 'none') === expectVibration, 'vibration visibility');
+    browserStartVibrate();
+    check(window.testVibration === (expectVibration ? 1000 : undefined), 'vibration playback');
     btnBeep.click(); btnClap.click();
     check(getLocalStorageValue('isBeepEnabled') === 'true' && getLocalStorageValue('isClappingEnabled') === 'true', 'sound preferences saved');
     const name = txtSpeaker.value; pauseTimer();
