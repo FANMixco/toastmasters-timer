@@ -58,13 +58,12 @@ All speeches are recorded for sharing with your members or guests.
 - 🟢 **Green**: The minimum time was reached.
 - 🟡 **Yellow**: The optimal time was reached.
 - 🔴 **Red**: The maximum time was reached.
-- ⚫ **Black** for speeches that exceed the maximum time (+30s or predefined) and are disqualified in a Toastmasters contest (*ONLY available in reports preview*).
+- ⚫ **Black** for speeches that exceed the maximum time (+30s or predefined) and are disqualified in a Toastmasters contest (*ONLY available in reports preview and exports to PDF*).
 
 **Extra options:**
 - Export the agenda to PDF.
-- Dark Mode.
 - Configure clapping time (00:00 to 01:45).
-- Color blindness support.
+- Accessibility for people with color blindness. Different colors and text previews.
 
 **Do you want to see it your own language?** Why don't you join to our **[Community][6]**?
 
