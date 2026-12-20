@@ -119,7 +119,7 @@ Several community initiatives are currently open to expand the distribution of t
 |---|---|
 | 🍎 Apple App Store | [#70](https://github.com/FANMixco/toastmasters-timer/issues/70) |
 | 🇪🇺 Alternative iOS marketplaces | [#55](https://github.com/FANMixco/toastmasters-timer/issues/55) |
-| 🇨🇳 Chinese Android marketplaces | [#26](https://github.com/FANMixco/toastmasters-timer/issues/26) |
+| 🇨🇳 Chinese Android and HarmonyOS marketplaces | [#26](https://github.com/FANMixco/toastmasters-timer/issues/26) |
 
 These initiatives focus on distributing the existing Progressive Web App (PWA), potentially using tools such as [PWABuilder](https://www.pwabuilder.com/), rather than recreating the application from scratch.
 
