@@ -15,7 +15,8 @@ assert.ok(browser && fs.existsSync(browser), 'Pass a Chromium headless executabl
 const setup = `
     window.addEventListener('error', event => { if (event.message) document.documentElement.dataset.failure ??= event.message; });
     window.alert = () => {}; window.confirm = () => true; window.open = () => null;
-    HTMLMediaElement.prototype.play = () => Promise.resolve();
+    if (${touch}) Object.defineProperty(navigator, 'userAgent', {value: 'Mozilla/5.0 (Android 15; Mobile)'});
+    else Object.defineProperty(navigator, 'vibrate', {value: undefined});
     navigator.serviceWorker.register = () => Promise.resolve();
     localStorage.setItem('currentLang', 'en');
 `;
@@ -151,10 +152,25 @@ const test = `(async () => {
     const credit = document.querySelector('#bodyTranslators .ui-list__item');
     check(css(credit).paddingTop === '8px', 'translations spacing is preserved');
     document.getElementById('help-tab').click();
+    const gestures = document.querySelector('#tripleTapHelp + table');
+    check([...gestures.querySelectorAll('td:last-child')].every(cell => css(cell).direction === 'ltr' && ['left', 'start'].includes(css(cell).textAlign)), 'gesture descriptions align left');
+    check(document.querySelectorAll('#bodyHelp table')[1] === gestures, 'triple-tap help follows Options');
+    check(gestures.tBodies[0].rows.length === 4 && gestures.textContent.includes('1 minute 45 seconds'), 'four triple-tap actions and grace limit');
+    check([...gestures.querySelectorAll('td')].every(cell => cell.scrollWidth <= cell.clientWidth + 1), 'gesture instructions fit the help table');
     check(document.querySelector('#bodyHelp table').classList.contains('ui-data-table--compact'), 'Help uses the shared compact table');
     check(Math.abs(language.getBoundingClientRect().width - language.parentElement.getBoundingClientRect().width) < 1, 'language select fills its field');
     about.close();
+    check(css(btnBeep).display !== 'none' && css(btnClap).display !== 'none', 'audio controls available');
+    check((css(btnVibrate).display !== 'none') === (typeof navigator.vibrate === 'function'), 'vibration support');
+    btnBeep.click(); btnClap.click();
+    check(getLocalStorageValue('isBeepEnabled') === 'true' && getLocalStorageValue('isClappingEnabled') === 'true', 'sound preferences saved');
     const name = txtSpeaker.value; pauseTimer();
+    for (let i = 0; i < 50 && (!timerSounds.beep.buffer || !timerSounds.clapping.buffer); i++) await wait(50);
+    browserStartBeep(); browserStartClapping();
+    check(timerSounds.beep.source && timerSounds.clapping.source, 'both MP3 cues play');
+    const first = timerSounds.beep.source;
+    browserStartBeep();
+    check(timerSounds.beep.source !== first, 'beep restarts for each cue');
     check(isStarted, 'existing timer starts with custom intervals');
     window.dispatchEvent(new Event('resize')); await wait(550);
     check(isStarted && txtSpeaker.value === name, 'resize preserves the active speech');
@@ -187,7 +203,7 @@ const server = http.createServer((request, response) => {
 });
 server.listen(0, '127.0.0.1', () => {
     const child = spawn(browser, ['--headless=new', '--disable-gpu', '--disable-background-networking', '--no-first-run',
-        '--force-device-scale-factor=1', '--window-size=' + size,
+        '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--force-device-scale-factor=1', '--window-size=' + size,
         ...(touch ? ['--blink-settings=primaryPointerType=2,availablePointerTypes=2'] : []),
         ...(dark ? ['--force-dark-mode'] : []), '--user-data-dir=' + profile, '--dump-dom',
         ...(screenshot ? ['--screenshot=' + path.resolve(screenshot)] : []),

@@ -200,6 +200,8 @@
 #bodyHelp { max-width: 74ch; margin-inline: auto; padding: var(--dialog-body-size) var(--dialog-padding); }
 #bodyAbout p,
 #bodyHelp p { margin: 0 0 10px; line-height: 1.45; }
+#bodyHelp > p { margin-top: 20px; }
+#tripleTapHelp + table td:last-child { text-align: start; }
 #bodyAbout img { vertical-align: middle; }
 #bodyAbout .favIcon { width: 48px; }
 #bodyAbout .superNova { width: 68px; }

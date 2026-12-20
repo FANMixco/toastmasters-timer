@@ -93,7 +93,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=theme-20261218" />
     <link rel="stylesheet" href="css/native-dialogs.min.css?v=theme-20261218" />
     <link rel="stylesheet" href="css/static-dialogs.min.css?v=theme-20261218" />
-    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=result-widths-1" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=help-alignment-1" />
     <link rel="stylesheet" href="css/responsive.min.css?v=theme-20261218" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
@@ -463,6 +463,45 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                                 </tr>
                             </tbody>
                         </table>
+                        <p id="tripleTapHelp" data-tag="tripleTap"></p>
+                        <table class="ui-data-table ui-data-table--compact" aria-labelledby="tripleTapHelp">
+                            <thead>
+                                <tr>
+                                    <th class="centeredText" data-tag="fHeader1"></th>
+                                    <th class="centeredText" data-tag="fHeader2"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="centeredText">
+                                        <img src="img/icons-svg/trophy.svg" alt="" class="about-icons" /><br />
+                                        <span data-tag="iconTrophy"></span>
+                                    </td>
+                                    <td data-tag="tapTrophy"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText">
+                                        <img src="img/icons-svg/yin-yang.svg" alt="" class="about-icons" /><br />
+                                        <span data-tag="iconYinYang"></span>
+                                    </td>
+                                    <td data-tag="tapYinYang"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText">
+                                        <img src="img/icons-svg/volume-high.svg" alt="" class="about-icons" /><br />
+                                        <span data-tag="iconSpeaker"></span>
+                                    </td>
+                                    <td data-tag="tapSpeaker"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText">
+                                        <img src="img/icons-svg/clapping-hands.svg" alt="" class="about-icons" /><br />
+                                        <span data-tag="iconClapping"></span>
+                                    </td>
+                                    <td data-tag="tapClapping"></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
@@ -581,7 +620,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/dialog-polyfill.min.js"></script>
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
-    <script src="browserSpecific/js/actions.min.js?v=timer-cleanup-1"></script>
+    <script src="browserSpecific/js/actions.min.js?v=audio-1"></script>
     <script src="js/components/native-ui.min.js?v=duration-steppers-1"></script>
     <script src="js/app/dialogs.min.js?v=framework-split-20261215"></script>
     <script src="js/app/duration-editor.min.js?v=duration-steppers-1"></script>
