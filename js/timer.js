@@ -691,7 +691,6 @@ btnChampion.addEventListener('click', (event) => {
 
 btnVibrate.addEventListener('click', () => {
     isVibrateEnabled = !isVibrateEnabled;
-    if (isVibrateEnabled) browserStartVibrate(200);
     setVibrateImg();
     setVibrate();
 });
