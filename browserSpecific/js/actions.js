@@ -3,10 +3,15 @@ const btnEmail = document.getElementById('btnEmail'),
     btnDownload = document.getElementById('btnDownload'),
     btnSponsor2Us = document.getElementById('btnSponsor2Us');
 
-let audioBeepElement, audioElementClapping;
 let os = getMobileOperatingSystem();
-let nMobile = (os === "iOS" || os === "Android");
 let requestWakeLock;
+// Desktop browsers can expose vibrate() without vibration hardware.
+const canVibrate = (os === 'Android' || os === 'iOS') && typeof navigator.vibrate === 'function';
+const timerSounds = {
+    beep: { duration: 1 },
+    clapping: { duration: 1.5 }
+};
+let timerAudio;
 
 function browserChangeTitle(currentTime) {
     document.title = currentTime !== '' ? `${currentTime} - Toastmasters Timer` : `Toastmasters Timer`;
@@ -16,38 +21,61 @@ function browserChangeFavIcon(fav) {
     document.querySelector("link[rel*='icon']").href = fav === '' ? `img/favicon-32x32.png` : `img/${fav}.png`;
 }
 
-function browserStartBeep() {
-    if (!nMobile) {
-        if (green === 1 || yellow === 1 || red === 1) {
-            audioBeepElement.play();
-            setTimeout(() => {
-                audioBeepElement.pause();
-            }, 1000);
-        } else {
-            audioBeepElement.pause();
-        }
+async function loadTimerSound(name, sound) {
+    try {
+        const response = await fetch('./browserSpecific/sounds/' + name + '.mp3');
+        if (!response.ok) throw new Error(response.statusText);
+        sound.buffer = await timerAudio.decodeAudioData(await response.arrayBuffer());
+    } catch (error) {
+        console.warn('Cannot load timer sound', name, error);
+    } finally {
+        sound.loading = false;
     }
+}
+
+// Resume directly in the user gesture, before fetching or decoding either cue.
+function browserPrepareAudio() {
+    if (!isBeepEnabled && !isClappingEnabled) return;
+    try {
+        timerAudio ??= new AudioContext();
+        if (timerAudio.state !== 'running') {
+            timerAudio.resume().catch(error => console.warn('Cannot resume timer audio', error));
+        }
+        for (const [name, sound] of Object.entries(timerSounds)) {
+            if (!sound.buffer && !sound.loading) {
+                sound.loading = true;
+                loadTimerSound(name, sound);
+            }
+        }
+    } catch (error) {
+        console.warn('Cannot initialize timer audio', error);
+    }
+}
+
+function playTimerSound(sound) {
+    if (!sound.buffer || timerAudio.state !== 'running') return;
+    sound.source?.stop();
+    const source = timerAudio.createBufferSource();
+    source.buffer = sound.buffer;
+    source.connect(timerAudio.destination);
+    source.start(0, 0, sound.duration);
+    sound.source = source;
+}
+
+function browserStartBeep() {
+    playTimerSound(timerSounds.beep);
 }
 
 function browserStartVibrate() {
-    if ((green === 1 || yellow === 1 || red === 1) && hasVibrator) {
-        navigator.vibrate(1000);
-    }
+    if (canVibrate) navigator.vibrate(1000);
 }
 
 function browserStartClapping() {
-    if (!nMobile) {
-        audioElementClapping.play();
-        setTimeout(() => {
-            audioElementClapping.pause();
-        }, 1500);
-    }
+    playTimerSound(timerSounds.clapping);
 }
 
 function browserStopClapping() {
-    if (!nMobile) {
-        audioElementClapping.pause();
-    }
+    timerSounds.clapping.source?.stop();
 }
 
 function activateWakeLock() {
@@ -73,23 +101,20 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('superContainer').style.removeProperty('display');
 });
 
-if (!nMobile) {
-    audioBeepElement = document.createElement('audio');
-    audioBeepElement.src = './browserSpecific/sounds/beep.mp3';
-    audioBeepElement.load();
-
-    audioElementClapping = document.createElement('audio');
-    audioElementClapping.src = './browserSpecific/sounds/clapping.mp3';
-    audioElementClapping.load();
-
-    document.getElementById('btnVibrate').style.display = 'none';
-
-    document.body.insertBefore(audioBeepElement, document.getElementById("snackbarMsg"));
-    document.body.insertBefore(audioElementClapping, document.getElementById("snackbarMsg"));
-} else {
+if (!canVibrate) document.getElementById('btnVibrate').style.display = 'none';
+if (typeof AudioContext !== 'function') {
     document.getElementById('btnClap').style.display = 'none';
     document.getElementById('btnBeep').style.display = 'none';
 }
+
+// The timer updates the saved preference in the button's click handler.
+document.addEventListener('click', event => {
+    if (event.target.closest?.('#btnBeep, #btnClap')) browserPrepareAudio();
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (timerAudio && !document.hidden && isStarted && !isPaused) browserPrepareAudio();
+});
 
 function browserExport() {
     showSnackbar(lngObject.lblExportMsg);
@@ -218,6 +243,7 @@ btnEmail.addEventListener('click', () => { });
 btnDownload.addEventListener('click', browserExport);
 
 function browserSetTimerRunning(running) {
+    if (running) browserPrepareAudio();
     const button = document.getElementById('bmc-wbtn');
     if (!button) return;
 

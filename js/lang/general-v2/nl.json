@@ -21,6 +21,10 @@
     "copyright1": "Gemaakt met ♥ door ",
     "copyright2": " van ",
     "copyright3": "Vertaald door <a class='externalLinks' href='mailto:vistausss@outlook.com'>Heimen Stoffels</a>",
+    "deleteOne": "Het geselecteerde item verwijderen?",
+    "deleteAllItems": "Alle items verwijderen?",
+    "deleteWarning": "Deze actie kan niet ongedaan worden gemaakt.",
+    "deleteAllPending": "Alle openstaande items verwijderen?",
     "deleteConfirmation": "Wilt u de geselecteerde items verwijderen?",
     "emptyCustom": "De aangepaste tijden zijn 0. Wijzig dit of kies een andere optie.",
     "errorHalf": "De minimale tijd kan niet groter zijn dan of gelijk zijn aan de maximale tijd.",
@@ -94,7 +98,8 @@
     "end": "Einde",
     "actions": "Acties",
     "preAgenda": "Agenda",
-    "confirmEnd": "Weet u zeker dat u de agenda wilt verwijderen? Alle gegevens worden verwijderd. Download indien nodig een back-up voordat u verdergaat.",
+    "confirmEndMeeting": "Deze vergadering beëindigen? De huidige agenda en alle geregistreerde tijden worden definitief verwijderd.",
+    "exportResults": "Exporteren",
     "addSpeaker": "Redenaar toevoegen",
     "updateSpeaker": "Update redenaar",
     "hours-only": "Uren verbergen",
@@ -158,6 +163,7 @@
     "agendaActions": "Agenda-acties",
     "delete": "Verwijderen",
     "supportTimer": "Geef ons een koffie!",
+    "range": "Bereik",
     "displayCustomSpeechNames": "Aangepaste toespraaknamen tonen",
     "displayCustomSpeechNamesDescription": "Vervang het standaard toespraaktype door de aangepaste naam in de toespraakkeuzelijst."
 }

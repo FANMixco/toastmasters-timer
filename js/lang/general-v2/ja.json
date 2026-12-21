@@ -21,6 +21,10 @@
     "copyright1": "♥によって作成されました",
     "copyright2": " より ",
     "copyright3": "",
+    "deleteOne": "選択した項目を削除しますか？",
+    "deleteAllItems": "すべての項目を削除しますか？",
+    "deleteWarning": "この操作は元に戻せません。",
+    "deleteAllPending": "保留中の項目をすべて削除しますか？",
     "deleteConfirmation": "選択した項目を削除しますか？",
     "emptyCustom": "カスタムタイムは0に等しいので、変更するか他のオプションを選択してください。",
     "errorHalf": "最小時間は最大時間以上にはできない。",
@@ -94,7 +98,8 @@
     "end": "終了",
     "actions": "アクション",
     "preAgenda": "アジェンダ",
-    "confirmEnd": "カレンダーを削除してもよろしいですか? すべてのデータが削除されます。続行する前に、必要に応じてバックアップをダウンロードしてください。",
+    "confirmEndMeeting": "この例会を終了しますか？現在の議題とすべての計測時間が完全に削除されます。",
+    "exportResults": "エクスポート",
     "addSpeaker": "演説者を追加",
     "updateSpeaker": "オラトリオの更新",
     "hours-only": "時間を非表示",
@@ -158,6 +163,7 @@
     "agendaActions": "議事進行表の操作",
     "delete": "削除",
     "supportTimer": "コーヒーをおごるよ！",
+    "range": "範囲",
     "displayCustomSpeechNames": "スピーチのカスタム名を表示",
     "displayCustomSpeechNamesDescription": "スピーチの選択欄で、既定のスピーチの種類をカスタム名に置き換えます。"
 }

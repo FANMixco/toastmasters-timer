@@ -10,7 +10,9 @@ const displayOutput = document.querySelector('.display-remain-time'),
     btnVibrate = document.getElementById('btnVibrate'),
     btnClap = document.getElementById('btnClap'),
     btnDelete = document.getElementById('btnDelete'),
+    btnEdit = document.getElementById('btnEdit'),
     btnInvert = document.getElementById('btnInvert'),
+    btnCompress = document.getElementById('btnCompress'),
     btnMultiple = document.getElementById('btnMultiple'),
     btnYesChallenge = document.getElementById('btnYesChallenge'),
     btnYesConfirm = document.getElementById('btnYesConfirm'),
@@ -26,6 +28,7 @@ const displayOutput = document.querySelector('.display-remain-time'),
     dialogTimeTable = document.getElementById('timeTable'),
     dialogWelcome = document.getElementById('welcomeDialog'),
     dialogConfirm = document.getElementById('confirmDialog'),
+    dialogEditSpeaker = document.getElementById('editSpeakerDialog'),
     dialogChanges = document.getElementById('changesDialog'),
     dialogCustomTimes = document.getElementById('customTimes'),
     dialogEasterEgg = document.getElementById('easterEggDialog'),
@@ -43,8 +46,6 @@ const displayOutput = document.querySelector('.display-remain-time'),
     pointer = document.getElementById('e-pointer'),
     speakers = document.getElementById('speakers'),
     ddLang = document.getElementById('ddLang'),
-    invert100 = "invert(100%)",
-    invert0 = "invert(0%)",
     length = Math.PI * 2 * 100,
     fastTransition = 0.2;
 
@@ -84,6 +85,7 @@ let isPaused = false,
     isFirstRun = true,
     clappingStarted = false,
     multipleEnabled = false,
+    isCompressMode = false,
     isNinjaMode = false,
     isTextPreviewMode = false,
     isColorBlindnessEnabled = false;
@@ -125,7 +127,7 @@ let times = [
 let intervalTimer;
 let playEnableTimeout;
 
-var results = [];
+
 
 progressBar.style.strokeDasharray = length;
 
@@ -218,9 +220,9 @@ function resetState() {
     displayTimeLeft(wholeTime);
     wholeTime = 0;
     displayTimeLeft(wholeTime);
-    lastColor = bgColors[selectedColor];
+    lastColor = "white";
     delete document.getElementById('controls').dataset.timerInk;
-    document.body.style.background = lastColor;
+    document.body.style.removeProperty("background");
     clappingStarted = false;
     setInitialValues();
     txtSpeaker.value = '';
@@ -482,6 +484,17 @@ function getNinjaMode() {
         setLocalStorage("isNinjaMode", false);
 }
 
+function getCompressMode() {
+    if (getLocalStorageValue("isCompressMode"))
+        isCompressMode = getLocalStorageValue("isCompressMode") === 'true';
+    else
+        setLocalStorage("isCompressMode", false);
+}
+
+function setCompressMode() {
+    setLocalStorage("isCompressMode", isCompressMode);
+}
+
 function getColorBlindnessMode() {
     if (getLocalStorageValue("isColorBlindnessEnabled"))
         isColorBlindnessEnabled = getLocalStorageValue("isColorBlindnessEnabled") === 'true';
@@ -493,9 +506,7 @@ function switchBgnColors() {
     greenBgnCss = (isColorBlindnessEnabled) ? defGreenCBBgn : defGreenBgn;
     yellowBgnCss = (isColorBlindnessEnabled) ? defYellowCBBgn : defYellowBgn;
     redBgnCss = (isColorBlindnessEnabled) ? defRedCBBgn : defRedBgn;
-}
 
-function setRowColors() {
     document.getElementById('bgnGreen').style.backgroundColor = greenBgnCss;
     document.getElementById('bgnYellow').style.backgroundColor = yellowBgnCss;
     document.getElementById('bgnRed').style.backgroundColor = redBgnCss;
@@ -565,54 +576,6 @@ function setClappingImg() {
         imgClap.src = "img/icons-svg/clapping-off.svg";
     else
         imgClap.src = "img/icons-svg/clapping-hands.svg";
-}
-
-function invertColors() {
-    let memoryGameIframe = document.getElementById('memoryGameIframe');
-    let currentInv = "";
-    document.documentElement.classList.toggle("dark-timer", selectedColor === 1);
-    if (selectedColor === 1) {
-        currentInv = invert100;
-        setInvFilter(dialogTimeTable, invert100);
-        setInvFilter(dialogWelcome, invert100);
-        setInvFilter(dialogConfirm, invert100);
-        setInvFilter(dialogChanges, invert100);
-        setInvFilter(dialogCustomTimes, invert100);
-        setInvFilter(memoryGameIframe, invert100);
-        setInvFilter(dialogEasterEgg, invert100);
-        setInvFilter(speakers, invert100);
-        setInvFilter(dialogAbout, invert100);
-        setInvFilter(document.body, invert100);
-        setBgd(dialogWelcome, bgColors[2]);
-        setBgd(dialogConfirm, bgColors[2]);
-        setBgd(dialogChanges, bgColors[2]);
-        setBgd(dialogCustomTimes, bgColors[2]);
-        setBgd(dialogTimeTable, bgColors[2]);
-    }
-    else {
-        currentInv = invert0;
-        setInvFilter(dialogTimeTable, invert0);
-        setInvFilter(dialogWelcome, invert0);
-        setInvFilter(dialogConfirm, invert0);
-        setInvFilter(dialogChanges, invert0);
-        setInvFilter(dialogCustomTimes, invert0);
-        setInvFilter(memoryGameIframe, invert0);
-        setInvFilter(dialogEasterEgg, invert0);
-        setInvFilter(speakers, invert0);
-        setInvFilter(dialogAbout, invert0);
-        setInvFilter(document.body, invert0);
-        setBgd(dialogWelcome, bgColors[0]);
-        setBgd(dialogConfirm, bgColors[0]);
-        setBgd(dialogChanges, bgColors[0]);
-        setBgd(dialogCustomTimes, bgColors[0]);
-        setBgd(dialogTimeTable, bgColors[0]);
-    }
-
-    [].forEach.call(document.getElementsByClassName("noInvert"), (el) => {
-        setInvFilter(el, currentInv);
-    });
-
-    setBgd(document.body, lastColor);
 }
 
 function storeTime(isTimeStored) {
@@ -762,6 +725,23 @@ btnSave.addEventListener('click', saveChanges);
 
 btnTimeTable.addEventListener('click', countTimetable);
 
+btnEdit.addEventListener('click', () => {
+    const ids = getSelectedIDs();
+    if (!multipleEnabled || ids.length !== 1) return;
+    editingSpeakerId = ids[0];
+    const name = document.getElementById('tr' + editingSpeakerId).cells[1].textContent;
+    document.getElementById('txtEditSpeaker').value = name;
+    dialogEditSpeaker.showModal();
+});
+
+document.getElementById('btnSaveEditSpeaker').addEventListener('click', () => {
+    setNewSpeaker(document.getElementById('txtEditSpeaker').value);
+});
+
+dialogEditSpeaker.querySelector('.close').addEventListener('click', () => {
+    dialogEditSpeaker.close();
+});
+
 btnDelete.addEventListener('click', deleteTimetable);
 
 btnYesChallenge.addEventListener('click', () => {
@@ -789,12 +769,10 @@ btnInvert.addEventListener('click', (event) => {
         switchBgnColors();
     }
 
-    selectedColor = (selectedColor === 0) ? selectedColor = 1 : selectedColor = 0;
+    selectedColor = selectedColor === 0 ? 1 : 0;
 
-    lastColor = bgColors[selectedColor];
     setSelectedColor();
-    invertColors();
-    timeDialogInvert(selectedColor);
+    applyTheme();
 });
 
 btnYesChanges.addEventListener('click', () => {
@@ -818,18 +796,40 @@ txtAvg.addEventListener('click', () => {
     setNewTime('txtAvg', txtAvg.value);
 });
 
+btnCompress.addEventListener('click', () => {
+    isCompressMode = !isCompressMode;
+    document.getElementById('imgCompress').src = isCompressMode
+        ? 'img/icons-svg/expand.svg'
+        : 'img/icons-svg/compress.svg';
+    setCompressMode();
+    btnCompress.setAttribute("aria-pressed", isCompressMode);
+    updateResultDisplay();
+});
+
+function syncResultSelection() {
+    const total = speakers.querySelectorAll('.result-checkbox').length;
+    const selected = getSelectedIDs().length;
+
+    tickAll.hidden = total <= 1;
+    tickAll.checked = total > 1 && selected === total;
+    tickAll.indeterminate = selected > 0 && selected < total;
+
+    btnEdit.classList.toggle(
+        'hiddenObject',
+        !multipleEnabled || selected !== 1
+    );
+}
 
 btnMultiple.addEventListener('click', () => {
-    tickAll.checked = true;
-    setResultChecks(true);
-    if (!multipleEnabled) {
-        imgMultiple.src = "img/icons-svg/checkbox-blank-outline.svg";
-        showCheckBoxes();
-    } else {
-        imgMultiple.src = "img/icons-svg/checkbox-outline.svg";
-        hideCheckBoxes();
-    }
     multipleEnabled = !multipleEnabled;
+
+    setResultChecks(true);
+
+    imgMultiple.src = "img/icons-svg/" +
+        (multipleEnabled ? "checkbox-blank-outline.svg" : "checkbox-outline.svg");
+    syncResultCheckboxes();
+
+    syncResultSelection();
 });
 
 dialogTimeTable.querySelector('.close').addEventListener('click', () => {
@@ -885,11 +885,13 @@ getClapping();
 getContestMode();
 getSelectedColor();
 getNinjaMode();
+getCompressMode();
+btnCompress.setAttribute('aria-pressed', isCompressMode);
+document.getElementById('imgCompress').src = isCompressMode ? 'img/icons-svg/expand.svg' : 'img/icons-svg/compress.svg';
 getColorBlindnessMode();
 switchBgnColors();
 getTextPreviewMode();
 getFirstRun();
-setRowColors();
 
 setContestImg();
 setVibrateImg();
@@ -900,75 +902,21 @@ setSelectedColor();
 setDateFormat();
 initializeDB(currentDB, latestDB);
 
-lastColor = bgColors[selectedColor];
-invertColors();
+applyTheme();
 
-// Shared page sizing; existing close and action elements retain their handlers.
-const compactDialogPage = window.matchMedia('(max-width: 600px), (max-height: 480px)');
-const touchLandscapeDialogPage = window.matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 480px)');
-const responsiveDialogs = document.querySelectorAll('.ui-dialog--header-actions[data-dialog-size]');
-function syncDialogPageLayouts() {
-    responsiveDialogs.forEach(dialog => {
-        const fullScreen = dialog.dataset.dialogSize === 'touch-landscape'
-            ? touchLandscapeDialogPage.matches : compactDialogPage.matches;
-        dialog.classList.toggle('dialog-page-active', fullScreen);
-    });
-}
-compactDialogPage.addEventListener('change', syncDialogPageLayouts);
-touchLandscapeDialogPage.addEventListener('change', syncDialogPageLayouts);
-syncDialogPageLayouts();
-
-document.querySelectorAll('.dialog-close-icon').forEach(button => {
-    const dialog = button.closest('dialog');
-    const close = dialog.querySelector('button.close');
-    button.setAttribute('aria-labelledby', close.id);
-    button.addEventListener('click', () => close.click());
-    if (dialog === dialogCustomTimes) {
-        dialog.addEventListener('cancel', event => {
-            event.preventDefault();
-            closeCustomDialog();
-        });
-    }
-});
-
-const aboutTabs = Array.from(dialogAbout.querySelectorAll('[role="tab"]'));
-
-function activateAboutTab(index) {
-    aboutTabs.forEach((tab, tabIndex) => {
-        const active = tabIndex === index;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-    });
-    aboutTabs[index].focus();
-}
-
-aboutTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activateAboutTab(index));
-    tab.addEventListener('keydown', event => {
-        const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
-        let next;
-        if (step) {
-            const direction = getComputedStyle(tab).direction === 'rtl' ? -1 : 1;
-            next = (index + step * direction + aboutTabs.length) % aboutTabs.length;
-        } else if (event.key === 'Home') {
-            next = 0;
-        } else if (event.key === 'End') {
-            next = aboutTabs.length - 1;
-        } else {
-            return;
-        }
-        event.preventDefault();
-        activateAboutTab(next);
-    });
-});
+initializeTimerDialogs();
 
 checkMode();
 
-tickAll.addEventListener('change', () => setResultChecks(tickAll.checked));
+tickAll.addEventListener('change', () => {
+    setResultChecks(tickAll.checked);
+    syncResultSelection();
+});
 
 speakers.addEventListener('change', event => {
-    if (event.target.matches('.result-checkbox')) tickAll.checked = !speakers.querySelector('.result-checkbox:not(:checked)');
+    if (event.target.matches('.result-checkbox')) {
+        syncResultSelection();
+    }
 });
 
 function hideKeyboard(element) {
@@ -979,21 +927,22 @@ function hideKeyboard(element) {
     }, 100);
 }
 
-document.addEventListener("keydown", (zEvent) => {
-    if (zEvent.ctrlKey && (zEvent.key === "p" || zEvent.key === "P")) {
-        pauseTimer();
-    }
-});
+document.addEventListener("keydown", (event) => {
+    if (!event.shiftKey || event.ctrlKey || event.altKey || event.metaKey ||
+            event.repeat || event.isComposing || event.defaultPrevented) return;
+    if (event.target.isContentEditable ||
+            event.target.closest?.("input, textarea, select, dialog, [role='textbox']")) return;
 
-document.addEventListener("keydown", (zEvent) => {
-    if (zEvent.ctrlKey && (zEvent.key === "s" || zEvent.key === "S")) {
-        btnStop.click();
-    }
-});
-
-document.addEventListener("keydown", (zEvent) => {
-    if (zEvent.ctrlKey && (zEvent.key === "r" || zEvent.key === "R")) {
-        btnRestart.click();
+    switch (event.key.toLowerCase()) {
+        case "p":
+            if (!btnPause.disabled) pauseTimer();
+            break;
+        case "s":
+            btnStop.click();
+            break;
+        case "r":
+            btnRestart.click();
+            break;
     }
 });
 

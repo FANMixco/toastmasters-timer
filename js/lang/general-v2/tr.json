@@ -21,6 +21,10 @@
     "copyright1": "♥ ile oluşturuldu, ",
     "copyright2": " tarafından ",
     "copyright3": "",
+    "deleteOne": "Seçili öğe silinsin mi?",
+    "deleteAllItems": "Tüm öğeler silinsin mi?",
+    "deleteWarning": "Bu işlem geri alınamaz.",
+    "deleteAllPending": "Bekleyen tüm öğeler silinsin mi?",
     "deleteConfirmation": "Seçilen öğeleri silmek istiyor musunuz?",
     "emptyCustom": "Özel zamanlar 0'a eşittir. Lütfen bunları değiştirin veya başka bir seçenek seçin.",
     "errorHalf": "Minimum süre maksimum süreden büyük veya eşit olamaz.",
@@ -94,7 +98,8 @@
     "end": "Son",
     "actions": "Eylemler",
     "preAgenda": "Gündem",
-    "confirmEnd": "Takvimi silmek istediğinizden emin misiniz? Tüm veriler silinecektir. Devam etmeden önce gerekirse bir yedek indirin.",
+    "confirmEndMeeting": "Toplantı sonlandırılsın mı? Geçerli gündem ve kaydedilen tüm süreler kalıcı olarak silinecek.",
+    "exportResults": "Dışa aktar",
     "addSpeaker": "Konuşmacı ekle",
     "updateSpeaker": "Hatip'i Güncelle",
     "hours-only": "Saatleri gizle",
@@ -159,6 +164,7 @@
     "delete": "Sil",
     "supportTimer": "Bize bir kahve ısmarla!",
     "any-topic": "Herhangi bir konu",
+    "range": "Aralık",
     "displayCustomSpeechNames": "Özel konuşma adlarını göster",
     "displayCustomSpeechNamesDescription": "Konuşma seçicisinde varsayılan konuşma türünü özel adla değiştirir."
 }

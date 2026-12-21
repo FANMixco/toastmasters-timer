@@ -3,8 +3,18 @@ let hasCustomChange = false;
 
 (function () {
     const fields = ['txtH', 'txtM', 'txtS'].map(id => document.getElementById(id));
+    const [hours, minutes] = fields;
+    const defaultMinuteMax = Number(minutes.max);
     const setButton = document.getElementById('btnSetTime');
     const title = document.getElementById('setTimeTitle');
+    // Application policy: only duration fields opt into touch steppers.
+    const touchPointers = matchMedia('(any-pointer: coarse)');
+    const steppers = fields.map((field, index) => UIControls.mountNumberInput(field, {
+        higherUnits: fields.slice(0, index).reverse()
+    }));
+    const syncSteppers = () => steppers.forEach(control => control.setSteppers(touchPointers.matches));
+    touchPointers.addEventListener('change', syncSteppers);
+    syncSteppers();
     let destination;
     let limit;
 
@@ -13,6 +23,7 @@ let hasCustomChange = false;
             const number = Number(values[index]);
             field.value = Number.isInteger(number) && number >= 0 && number <= Number(field.max) ? number : 0;
         });
+        steppers.forEach(control => control.refresh());
     }
 
     window.setNewTime = function (inputText, currentText, maxSeconds, hoursDisabled) {
@@ -20,17 +31,14 @@ let hasCustomChange = false;
         destination = inputText ? document.getElementById(inputText) : null;
         limit = maxSeconds;
         const clapping = !inputText;
-        fields[0].disabled = Boolean(hoursDisabled);
+        hours.disabled = Boolean(hoursDisabled);
+        minutes.max = hoursDisabled && maxSeconds
+            ? Math.min(defaultMinuteMax, Math.floor(maxSeconds / 60))
+            : defaultMinuteMax;
         title.textContent = clapping ? lngObject?.clapping ?? "Clapping" : lngObject?.setTime ?? "Set time";
         setButton.textContent = clapping ? lngObject?.save ?? "Save" : lngObject?.set ?? "Set";
         writeFields(String(currentText || '').split(':'));
         dialogSetTime.showModal();
-    };
-
-    window.timeDialogInvert = function (option) {
-        const inverted = option === 1;
-        setInvFilter(dialogSetTime, inverted ? invert100 : invert0);
-        setBgd(dialogSetTime, bgColors[inverted ? 2 : 0]);
     };
 
     setButton.addEventListener('click', function () {

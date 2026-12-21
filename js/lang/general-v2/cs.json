@@ -21,6 +21,10 @@
     "copyright1": "Vytvořeno s láskou ♥ ",
     "copyright2": " z ",
     "copyright3": "Přeloženo <a class='externalLinks' href='https://supernovaic.com'>Edgar Regalado</a>",
+    "deleteOne": "Smazat vybranou položku?",
+    "deleteAllItems": "Smazat všechny položky?",
+    "deleteWarning": "Tuto akci nelze vrátit zpět.",
+    "deleteAllPending": "Smazat všechny čekající položky?",
     "deleteConfirmation": "Chcete odstranit vybrané položky?",
     "emptyCustom": "Zvolené časy jsou 0. Změňte jej nebo zvolte jinou možnost.",
     "errorHalf": "Minimální doba nemůže být větší nebo rovna maximální době.",
@@ -94,7 +98,8 @@
     "end": "Konec",
     "actions": "Akce",
     "preAgenda": "Denní program",
-    "confirmEnd": "Opravdu chcete kalendář smazat? Všechna data budou smazána. Před pokračováním si v případě potřeby stáhněte zálohu.",
+    "confirmEndMeeting": "Ukončit schůzku? Aktuální program a všechny zaznamenané časy budou trvale odstraněny.",
+    "exportResults": "Exportovat",
     "addSpeaker": "Přidat řečníka",
     "updateSpeaker": "Aktualizovat řečníka",
     "hours-only": "Skrýt hodiny",
@@ -158,6 +163,7 @@
     "agendaActions": "Akce agendy",
     "delete": "Smazat",
     "supportTimer": "Kupte nám kafičku!",
+    "range": "Rozsah",
     "displayCustomSpeechNames": "Zobrazovat vlastní názvy projevů",
     "displayCustomSpeechNamesDescription": "Nahradit výchozí typ projevu vlastním názvem ve výběru projevů."
 }

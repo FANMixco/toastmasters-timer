@@ -21,6 +21,10 @@
     "copyright1": "Creato con ♥ da ",
     "copyright2": " da ",
     "copyright3": "Tradotto per <a class='externalLinks' href='https://www.researchgate.net/profile/Luisa-Castellanos-4'>Luisa Castellanos</a>",
+    "deleteOne": "Eliminare l’elemento selezionato?",
+    "deleteAllItems": "Eliminare tutti gli elementi?",
+    "deleteWarning": "Questa azione è irreversibile.",
+    "deleteAllPending": "Eliminare tutti gli elementi in sospeso?",
     "deleteConfirmation": "Vuoi eliminare gli elementi selezionati?",
     "emptyCustom": "I tempi personalizzati sono 0. Si prega di cambiarlo o scegliere un'altra opzione.",
     "errorHalf": "Il tempo minimo non può essere maggiore o uguale al tempo massimo.",
@@ -94,7 +98,8 @@
     "end": "Fine",
     "actions": "Azioni",
     "preAgenda": "Ordine del giorno",
-    "confirmEnd": "Vuoi davvero eliminare il calendario? Tutti i dati saranno eliminati. Scarica un backup se necessario prima di continuare.",
+    "confirmEndMeeting": "Terminare questa riunione? L’ordine del giorno attuale e tutti i tempi registrati verranno eliminati definitivamente.",
+    "exportResults": "Esporta",
     "addSpeaker": "Aggiungi oratore/trice",
     "updateSpeaker": "Aggiorna oratore/trice",
     "hours-only": "Nascondi le ore",
@@ -159,6 +164,7 @@
     "delete": "Elimina",
     "supportTimer": "Compraci un caffè!",
     "help": "Guida",
+    "range": "Intervallo",
     "displayCustomSpeechNames": "Mostra i nomi personalizzati dei discorsi",
     "displayCustomSpeechNamesDescription": "Sostituisci il tipo di discorso predefinito con il nome personalizzato nel selettore dei discorsi."
 }

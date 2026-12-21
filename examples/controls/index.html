@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Framework controls · Examples</title>
+    <link rel="stylesheet" href="../../css/native-ui.css">
+    <link rel="stylesheet" href="../../css/native-dialogs.css">
+    <link rel="stylesheet" href="../../css/static-dialogs.css">
+    <link rel="stylesheet" href="examples.css">
+    <script defer src="../../js/components/native-ui.js"></script>
+    <script defer src="examples.js"></script>
+</head>
+<body>
+    <header class="examples-intro">
+        <p class="eyebrow">BASIC TIMER / FRAMEWORK</p>
+        <h1>Controls, together.</h1>
+        <p>Interactive examples using the existing framework styles and runtime. All changes here stay on this page.</p>
+        <nav aria-label="Examples">
+            <a href="#fields">Fields</a><a href="#buttons">Buttons</a><a href="#tables">Tables</a><a href="#tabs">Tabs</a><a href="#dialogs">Dialogs</a>
+        </nav>
+    </header>
+    <main>
+        <section id="fields" class="example-card">
+            <p class="eyebrow">01 / INPUT</p><h2>Fields</h2>
+            <p>Shared shells for text, selects, numbers and a duration with an adjacent action.</p>
+            <p><label class="example-check"><input class="ui-checkbox" id="example-steppers" type="checkbox"> Enable numeric steppers</label></p>
+            <div class="example-grid" data-sample>
+                <div class="ui-textfield">
+                    <input class="ui-textfield__input" id="example-name" type="text" placeholder=" ">
+                    <label class="ui-textfield__label" for="example-name">Name</label>
+                </div>
+                <div class="ui-textfield">
+                    <input class="ui-textfield__input" id="example-disabled" type="text" value="Read only example" disabled>
+                    <label class="ui-textfield__label" for="example-disabled">Disabled</label>
+                </div>
+                <div class="ui-textfield ui-textfield--with-action">
+                    <select class="ui-textfield__input" id="example-select" aria-label="Example type">
+                        <option value="standard">Standard</option><option value="custom">Custom</option>
+                    </select>
+                    <button class="ui-button ui-button--icon example-icon" id="example-select-action" type="button" aria-label="Edit custom duration" hidden>
+                        <img src="../../img/icons-svg/av-timer.svg" alt="">
+                    </button>
+                </div>
+                <div class="ui-textfield">
+                    <input class="ui-textfield__input ui-textfield__input--numeric" id="example-number" type="number" min="0" max="10" step="0.25" value="3" aria-label="Number of items">
+                </div>
+                <div class="ui-textfield ui-textfield--duration">
+                    <input class="ui-textfield__input" id="example-duration" type="text" value="00:05:00" readonly aria-label="Duration">
+                    <button class="ui-button ui-textfield__accessory" type="button" data-open="duration-example" aria-label="Edit duration">
+                        <img src="../../img/icons-svg/av-timer.svg" alt="">
+                    </button>
+                </div>
+            </div>
+            <p id="example-number-events" role="status">Number: 0 to 10, step 0.25. Type directly or enable the buttons.</p>
+            <details><summary>Markup</summary><pre><code></code></pre></details>
+        </section>
+        <section id="buttons" class="example-card">
+            <p class="eyebrow">02 / ACTION</p><h2>Buttons &amp; checkboxes</h2>
+            <div class="example-row" data-sample>
+                <button class="ui-button" type="button" id="example-notify">Show message</button>
+                <button class="ui-button" type="button" disabled>Disabled</button>
+                <label class="example-check"><input class="ui-checkbox" type="checkbox" checked> Enabled</label>
+                <label class="example-check"><input class="ui-checkbox" type="checkbox" disabled> Disabled</label>
+            </div>
+            <details><summary>Markup</summary><pre><code></code></pre></details>
+        </section>
+        <section id="tables" class="example-card">
+            <p class="eyebrow">03 / DATA</p><h2>Tables</h2>
+            <p>The standard table with a selection column. The compact variant below allows longer text to wrap.</p>
+            <div data-sample>
+                <div class="example-table-scroll">
+                    <table class="ui-data-table ui-data-table--auto" id="example-table">
+                        <thead><tr><th class="timer-check-cell"><input class="ui-checkbox" type="checkbox" id="example-select-all" aria-label="Select all rows"></th><th scope="col" class="ui-data-table__cell--non-numeric">Name</th><th scope="col">Duration</th></tr></thead>
+                        <tbody>
+                            <tr><td class="timer-check-cell"><input class="ui-checkbox" type="checkbox" aria-label="Select opening"></td><td class="ui-data-table__cell--non-numeric">Opening</td><td>01:00</td></tr>
+                            <tr><td class="timer-check-cell"><input class="ui-checkbox" type="checkbox" aria-label="Select presentation"></td><td class="ui-data-table__cell--non-numeric">Presentation</td><td>05:00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <table class="ui-data-table ui-data-table--compact">
+                    <thead><tr><th scope="col" class="ui-data-table__cell--non-numeric">Variant</th><th scope="col" class="ui-data-table__cell--non-numeric">Purpose</th></tr></thead>
+                    <tbody><tr><td class="ui-data-table__cell--non-numeric">Compact</td><td class="ui-data-table__cell--non-numeric">Long descriptions wrap naturally inside the available space.</td></tr></tbody>
+                </table>
+            </div>
+            <p id="example-selection" role="status">0 rows selected</p>
+            <details><summary>Markup</summary><pre><code></code></pre></details>
+        </section>
+        <section id="tabs" class="example-card">
+            <p class="eyebrow">04 / NAVIGATION</p><h2>Tabs</h2>
+            <p>Try Left/Right, Home and End with a tab focused. Each tab group has its own state.</p>
+            <div class="ui-tabs" data-sample data-example-tabs>
+                <div class="ui-tabs__tab-bar" role="tablist" aria-label="Control information">
+                    <button class="ui-tabs__tab" type="button" aria-controls="example-overview" aria-selected="true">Overview</button>
+                    <button class="ui-tabs__tab" type="button" aria-controls="example-details">Details</button>
+                </div>
+                <div class="ui-tabs__panel example-panel" id="example-overview"><p>Tabs switch panels using <code>UIControls.mountTabs</code>.</p></div>
+                <div class="ui-tabs__panel example-panel" id="example-details" hidden><p>Labels, panel content and actions belong to the caller.</p></div>
+            </div>
+            <details><summary>Markup</summary><pre><code></code></pre></details>
+        </section>
+        <section id="dialogs" class="example-card">
+            <p class="eyebrow">05 / DIALOG</p><h2>Dialogs</h2>
+            <p>Resize the page while a dialog is open. Responsive dialogs fill compact screens; the confirmation stays compact with explicit Yes/No actions.</p>
+            <div class="example-row">
+                <button class="ui-button" type="button" data-open="responsive-example">Responsive with X</button>
+                <button class="ui-button" type="button" data-open="confirm-example">Yes / No, without X</button>
+                <button class="ui-button" type="button" data-open="tabs-example">Tabs &amp; header action</button>
+                <button class="ui-button" type="button" data-open="static-example">Static markup</button>
+            </div>
+            <div class="dialog-samples" data-sample>
+                <dialog class="ui-dialog" id="responsive-example" aria-labelledby="responsive-title" data-dialog-size="page">
+                    <h2 class="ui-dialog__title" id="responsive-title">Responsive dialog</h2>
+                    <div class="ui-dialog__content" tabindex="-1" autofocus><p>The framework supplies the X, responsive header, scrolling and size policy.</p><p>The caller supplies the title, content and close callback. Escape and a backdrop click close this example.</p></div>
+                    <div class="ui-dialog__actions"><button class="ui-button" type="button" data-close>Close</button></div>
+                </dialog>
+                <dialog class="ui-dialog" id="confirm-example" aria-labelledby="confirm-title" data-dialog-close="none">
+                    <h2 class="ui-dialog__title" id="confirm-title">Continue?</h2>
+                    <div class="ui-dialog__content"><p>An explicit choice, with no X. Escape and backdrop clicks leave this example open.</p></div>
+                    <div class="ui-dialog__actions"><button class="ui-button" type="button" data-answer="yes">Yes</button><button class="ui-button" type="button" data-answer="no">No</button></div>
+                </dialog>
+                <dialog class="ui-dialog" id="tabs-example" aria-labelledby="tabs-title" data-dialog-size="page">
+                    <h2 class="ui-dialog__title" id="tabs-title">Tabbed dialog</h2>
+                    <div class="ui-dialog__content" tabindex="-1" autofocus>
+                        <div class="ui-tabs" data-example-tabs>
+                            <div class="ui-tabs__tab-bar" role="tablist" aria-label="Dialog information">
+                                <button class="ui-tabs__tab" type="button" aria-controls="dialog-overview" aria-selected="true">Overview</button><button class="ui-tabs__tab" type="button" aria-controls="dialog-details">Details</button>
+                            </div>
+                            <div class="ui-tabs__panel example-panel" id="dialog-overview"><p>This group is independent of the tabs on the page.</p></div>
+                            <div class="ui-tabs__panel example-panel" id="dialog-details" hidden><p>On compact screens, Apply moves to the top bar. The framework restores it to the footer on larger screens.</p></div>
+                        </div>
+                    </div>
+                    <div class="ui-dialog__actions"><button class="ui-button" type="button" data-dialog-header-action data-apply>Apply</button><button class="ui-button" type="button" data-close>Close</button></div>
+                </dialog>
+                <dialog class="ui-dialog ui-dialog--static ui-dialog--header-actions" id="static-example" aria-labelledby="static-title" data-dialog-size="page">
+                    <header class="dialog-header"><button class="ui-button dialog-close-icon" type="button" data-close aria-label="Close"></button><h2 class="ui-dialog__title" id="static-title">Static markup</h2></header>
+                    <div class="ui-dialog__content" tabindex="-1" autofocus><p>The basic timer's static renderer uses caller-provided header markup with the same dialog controller.</p></div>
+                    <div class="ui-dialog__actions"><button class="ui-button" type="button" data-dialog-header-action data-close>Done</button></div>
+                </dialog>
+            </div>
+            <details><summary>Dialog markup</summary><pre><code></code></pre></details>
+        </section>
+    </main>
+    <dialog class="ui-dialog" id="duration-example" aria-labelledby="duration-title" data-dialog-close="none">
+        <h2 class="ui-dialog__title" id="duration-title">Edit duration</h2>
+        <form id="example-duration-form">
+            <div class="example-grid duration-fields">
+                <label>Hours<input class="ui-textfield__input ui-textfield__input--numeric" name="hours" type="number" min="0" max="99" step="1" required></label>
+                <label>Minutes<input class="ui-textfield__input ui-textfield__input--numeric" name="minutes" type="number" min="0" max="59" step="1" required></label>
+                <label>Seconds<input class="ui-textfield__input ui-textfield__input--numeric" name="seconds" type="number" min="0" max="59" step="1" required></label>
+            </div>
+        </form>
+        <div class="ui-dialog__actions ui-dialog__actions--split"><button class="ui-button ui-dialog__action--start" type="button" id="example-clear-duration">Clear</button><button class="ui-button" type="button" data-close>Cancel</button><button class="ui-button" type="submit" form="example-duration-form">Set</button></div>
+    </dialog>
+    <div class="ui-snackbar" id="example-message" role="status" aria-live="polite"></div>
+    <footer class="examples-footer">Framework examples only · No saved settings or timer data</footer>
+</body>
+</html>

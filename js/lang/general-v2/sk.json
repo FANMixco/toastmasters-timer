@@ -21,6 +21,10 @@
     "copyright1": "Vytvorené pomocou ♥ od ",
     "copyright2": " z ",
     "copyright3": "",
+    "deleteOne": "Odstrániť vybranú položku?",
+    "deleteAllItems": "Odstrániť všetky položky?",
+    "deleteWarning": "Túto akciu nemožno vrátiť späť.",
+    "deleteAllPending": "Odstrániť všetky čakajúce položky?",
     "deleteConfirmation": "Chcete odstrániť vybraté položky?",
     "emptyCustom": "Vlastné časy sú rovné 0. Zmeňte ich alebo vyberte inú možnosť.",
     "errorHalf": "Minimálny čas nemôže byť väčší alebo rovný maximálnemu času.",
@@ -94,7 +98,8 @@
     "end": "Koniec",
     "akcie": "Akcie",
     "preAgenda": "Agenda",
-    "confirmEnd": "Naozaj chcete odstrániť kalendár? Všetky údaje budú vymazané. Pred pokračovaním si v prípade potreby stiahnite zálohu.",
+    "confirmEndMeeting": "Ukončiť stretnutie? Aktuálny program a všetky zaznamenané časy sa natrvalo odstránia.",
+    "exportResults": "Exportovať",
     "addSpeaker": "Pridať rečníka",
     "updateSpeaker": "Aktualizovať rečníka",
     "hours-only": "Skryť hodiny",
@@ -159,6 +164,7 @@
     "delete": "Odstrániť",
     "supportTimer": "Kúpte nám kávu!",
     "actions": "Akcie",
+    "range": "Rozsah",
     "displayCustomSpeechNames": "Zobrazovať vlastné názvy prejavov",
     "displayCustomSpeechNamesDescription": "Nahradiť predvolený typ prejavu vlastným názvom vo výbere prejavov."
 }

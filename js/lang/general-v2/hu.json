@@ -21,6 +21,10 @@
     "copyright1": "♥-vel készítette:",
     "copyright2": ", ",
     "copyright3": "",
+    "deleteOne": "Törli a kijelölt elemet?",
+    "deleteAllItems": "Törli az összes elemet?",
+    "deleteWarning": "Ez a művelet nem vonható vissza.",
+    "deleteAllPending": "Törli az összes függőben lévő elemet?",
     "deleteConfirmation": "Törölni szeretné a kiválasztott elemeket?",
     "emptyCustom": "Az egyéni idők egyenlőek 0-val. Kérjük, módosítsa őket, vagy válasszon másik lehetőséget.",
     "errorHalf": "A minimális idő nem lehet nagyobb vagy egyenlő a maximális idővel.",
@@ -94,7 +98,8 @@
     "end": "Vége",
     "actions": "Akciók",
     "preAgenda": "Napirend",
-    "confirmEnd": "Biztosan törli a naptárt? Minden adat törlődik. A folytatás előtt töltsön le egy biztonsági másolatot, ha szükséges.",
+    "confirmEndMeeting": "Befejezi a találkozót? Az aktuális napirend és az összes rögzített idő véglegesen törlődik.",
+    "exportResults": "Exportálás",
     "addSpeaker": "Szónok hozzáadása",
     "updateSpeaker": "Szónok frissítése",
     "hours-only": "Órák elrejtése",
@@ -159,6 +164,7 @@
     "delete": "Törlés",
     "supportTimer": "Vegyél nekünk egy kávét!",
     "clapping": "Taps",
+    "range": "Tartomány",
     "displayCustomSpeechNames": "Egyéni beszédnevek megjelenítése",
     "displayCustomSpeechNamesDescription": "A beszédválasztóban az alapértelmezett beszédtípus helyett az egyéni név jelenjen meg."
 }

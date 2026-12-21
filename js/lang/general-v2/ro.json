@@ -21,6 +21,10 @@
     "copyright1": "Creat cu ♥ de ",
     "copyright2": " de la ",
     "copyright3": "",
+    "deleteOne": "Ștergeți elementul selectat?",
+    "deleteAllItems": "Ștergeți toate elementele?",
+    "deleteWarning": "Această acțiune nu poate fi anulată.",
+    "deleteAllPending": "Ștergeți toate elementele în așteptare?",
     "deleteConfirmation": "Doriți să ștergeți elementele selectate?",
     "emptyCustom": "Timpurile personalizate sunt egale cu 0. Vă rugăm să le schimbați sau să alegeți o altă opțiune.",
     "errorHalf": "Timpul minim nu poate fi mai mare sau egal cu timpul maxim.",
@@ -94,7 +98,8 @@
     "end": "Sfârșit",
     "actions": "Acțiuni",
     "preAgenda": "Agendă",
-    "confirmEnd": "Sigur doriți să ștergeți calendarul? Toate datele vor fi șterse. Descărcați o copie de rezervă dacă este necesar înainte de a continua.",
+    "confirmEndMeeting": "Încheiați această întâlnire? Agenda curentă și toate duratele înregistrate vor fi șterse definitiv.",
+    "exportResults": "Exportă",
     "addSpeaker": "Adăugați orator",
     "updateSpeaker": "Actualizează orator",
     "hours-only": "Ascunde orele",
@@ -158,6 +163,7 @@
     "agendaActions": "Acțiuni pentru agendă",
     "delete": "Șterge",
     "supportTimer": "Cumpără-ne o cafea!",
+    "range": "Interval",
     "displayCustomSpeechNames": "Afișează numele personalizate ale discursurilor",
     "displayCustomSpeechNamesDescription": "Înlocuiește tipul implicit de discurs cu numele personalizat în selectorul de discursuri."
 }

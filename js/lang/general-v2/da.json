@@ -21,6 +21,10 @@
     "copyright1": "Skabt med ♥ af ",
     "copyright2": "fra",
     "copyright3": "",
+    "deleteOne": "Slet det valgte element?",
+    "deleteAllItems": "Slet alle elementer?",
+    "deleteWarning": "Denne handling kan ikke fortrydes.",
+    "deleteAllPending": "Slet alle ventende elementer?",
     "deleteConfirmation": "Vil du slette de valgte elementer?",
     "emptyCustom": "Tilpassede tider er lig med 0. Rediger dem, eller vælg en anden mulighed.",
     "errorHalf": "Minimumstid kan ikke være større end eller lig med maksimal tid.",
@@ -94,7 +98,8 @@
     "end": "Slut",
     "actions": "Handlinger",
     "preAgenda": "Dagsorden",
-    "confirmEnd": "Er du sikker på, at du vil slette kalenderen? Alle data vil blive slettet. Download om nødvendigt en sikkerhedskopi, før du fortsætter.",
+    "confirmEndMeeting": "Afslut dette møde? Den aktuelle dagsorden og alle registrerede tider slettes permanent.",
+    "exportResults": "Eksportér",
     "addSpeaker": "Tilføj taler",
     "updateSpeaker": "Opdatering af taler",
     "hours-only": "Skjul timer",
@@ -158,6 +163,7 @@
     "agendaActions": "Dagsordenshandlinger",
     "delete": "Slet",
     "supportTimer": "Køb en kop kaffe til os!",
+    "range": "Interval",
     "displayCustomSpeechNames": "Vis brugerdefinerede talenavne",
     "displayCustomSpeechNamesDescription": "Erstat standardtaletypen med det brugerdefinerede navn i talevælgeren."
 }
