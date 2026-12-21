@@ -163,5 +163,7 @@
     "agendaActions": "إجراءات الأجندة",
     "delete": "حذف",
     "supportTimer": "اشتر لنا قهوة",
-    "range": "النطاق"
+    "range": "النطاق",
+    "displayCustomSpeechNames": "عرض أسماء الخطب المخصصة",
+    "displayCustomSpeechNamesDescription": "استبدال نوع الخطاب الافتراضي بالاسم المخصص في محدد الخطب."
 }

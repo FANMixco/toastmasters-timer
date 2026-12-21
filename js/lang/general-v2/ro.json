@@ -163,5 +163,7 @@
     "agendaActions": "Acțiuni pentru agendă",
     "delete": "Șterge",
     "supportTimer": "Cumpără-ne o cafea!",
-    "range": "Interval"
+    "range": "Interval",
+    "displayCustomSpeechNames": "Afișează numele personalizate ale discursurilor",
+    "displayCustomSpeechNamesDescription": "Înlocuiește tipul implicit de discurs cu numele personalizat în selectorul de discursuri."
 }

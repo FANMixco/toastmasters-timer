@@ -163,5 +163,7 @@
     "agendaActions": "Дії з порядком денним",
     "delete": "Видалити",
     "supportTimer": "Купіть нам кави!",
-    "range": "Інтервал"
+    "range": "Інтервал",
+    "displayCustomSpeechNames": "Показувати власні назви промов",
+    "displayCustomSpeechNamesDescription": "Замінювати стандартний тип промови власною назвою у списку вибору промов."
 }

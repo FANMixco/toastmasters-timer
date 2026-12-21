@@ -164,5 +164,7 @@
     "delete": "Удалить",
     "supportTimer": "Купи нам кофе!",
     "extrasTitle": "Дополнительно",
-    "range": "Диапазон"
+    "range": "Диапазон",
+    "displayCustomSpeechNames": "Показывать пользовательские названия речей",
+    "displayCustomSpeechNamesDescription": "Заменять стандартный тип речи пользовательским названием в списке выбора речей."
 }

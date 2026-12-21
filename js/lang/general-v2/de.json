@@ -164,5 +164,7 @@
     "delete": "Löschen",
     "supportTimer": "Kaufen Sie fϋr uns einen Kaffee!",
     "editSpeaker": "Redner bearbeiten",
-    "range": "Bereich"
+    "range": "Bereich",
+    "displayCustomSpeechNames": "Eigene Redenamen anzeigen",
+    "displayCustomSpeechNamesDescription": "Ersetzt den vorgegebenen Redetyp in der Redeauswahl durch den eigenen Namen."
 }

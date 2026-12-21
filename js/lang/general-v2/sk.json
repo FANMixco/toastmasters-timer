@@ -164,5 +164,7 @@
     "delete": "Odstrániť",
     "supportTimer": "Kúpte nám kávu!",
     "actions": "Akcie",
-    "range": "Rozsah"
+    "range": "Rozsah",
+    "displayCustomSpeechNames": "Zobrazovať vlastné názvy prejavov",
+    "displayCustomSpeechNamesDescription": "Nahradiť predvolený typ prejavu vlastným názvom vo výbere prejavov."
 }

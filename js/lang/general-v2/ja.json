@@ -163,5 +163,7 @@
     "agendaActions": "議事進行表の操作",
     "delete": "削除",
     "supportTimer": "コーヒーをおごるよ！",
-    "range": "範囲"
+    "range": "範囲",
+    "displayCustomSpeechNames": "スピーチのカスタム名を表示",
+    "displayCustomSpeechNamesDescription": "スピーチの選択欄で、既定のスピーチの種類をカスタム名に置き換えます。"
 }

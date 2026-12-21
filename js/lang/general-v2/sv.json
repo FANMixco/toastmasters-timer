@@ -163,5 +163,7 @@
     "agendaActions": "Dagordningsåtgärder",
     "delete": "Ta bort",
     "supportTimer": "Köp en kaffe till oss!",
-    "range": "Intervall"
+    "range": "Intervall",
+    "displayCustomSpeechNames": "Visa anpassade talnamn",
+    "displayCustomSpeechNamesDescription": "Ersätt standardtypen av tal med det anpassade namnet i talväljaren."
 }

@@ -164,5 +164,7 @@
     "delete": "Sil",
     "supportTimer": "Bize bir kahve ısmarla!",
     "any-topic": "Herhangi bir konu",
-    "range": "Aralık"
+    "range": "Aralık",
+    "displayCustomSpeechNames": "Özel konuşma adlarını göster",
+    "displayCustomSpeechNamesDescription": "Konuşma seçicisinde varsayılan konuşma türünü özel adla değiştirir."
 }

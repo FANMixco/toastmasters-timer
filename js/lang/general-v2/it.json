@@ -164,5 +164,7 @@
     "delete": "Elimina",
     "supportTimer": "Compraci un caffè!",
     "help": "Guida",
-    "range": "Intervallo"
+    "range": "Intervallo",
+    "displayCustomSpeechNames": "Mostra i nomi personalizzati dei discorsi",
+    "displayCustomSpeechNamesDescription": "Sostituisci il tipo di discorso predefinito con il nome personalizzato nel selettore dei discorsi."
 }

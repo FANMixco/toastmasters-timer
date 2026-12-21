@@ -164,5 +164,7 @@
     "delete": "Excluir",
     "supportTimer": "Compre um café para nós!",
     "translators": "Tradutores",
-    "range": "Intervalo"
+    "range": "Intervalo",
+    "displayCustomSpeechNames": "Mostrar nomes personalizados dos discursos",
+    "displayCustomSpeechNamesDescription": "Substitua o tipo de discurso padrão pelo nome personalizado no seletor de discursos."
 }

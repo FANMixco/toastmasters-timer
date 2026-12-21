@@ -164,5 +164,7 @@
     "delete": "Törlés",
     "supportTimer": "Vegyél nekünk egy kávét!",
     "clapping": "Taps",
-    "range": "Tartomány"
+    "range": "Tartomány",
+    "displayCustomSpeechNames": "Egyéni beszédnevek megjelenítése",
+    "displayCustomSpeechNamesDescription": "A beszédválasztóban az alapértelmezett beszédtípus helyett az egyéni név jelenjen meg."
 }

@@ -163,5 +163,7 @@
     "agendaActions": "Actions de l’ordre du jour",
     "delete": "Supprimer",
     "supportTimer": "Offrez-nous un café !",
-    "range": "Plage"
+    "range": "Plage",
+    "displayCustomSpeechNames": "Afficher les noms personnalisés des discours",
+    "displayCustomSpeechNamesDescription": "Remplacer le type de discours par défaut par le nom personnalisé dans le sélecteur de discours."
 }

@@ -164,5 +164,7 @@
     "delete": "Hapus",
     "supportTimer": "Belikan kami kopi!",
     "ninja-mode": "Mode ninja",
-    "range": "Rentang"
+    "range": "Rentang",
+    "displayCustomSpeechNames": "Tampilkan nama pidato khusus",
+    "displayCustomSpeechNamesDescription": "Ganti jenis pidato bawaan dengan nama khusus di pemilih pidato."
 }

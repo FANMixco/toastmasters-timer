@@ -163,5 +163,7 @@
     "agendaActions": "Dagsordenshandlinger",
     "delete": "Slet",
     "supportTimer": "Køb en kop kaffe til os!",
-    "range": "Interval"
+    "range": "Interval",
+    "displayCustomSpeechNames": "Vis brugerdefinerede talenavne",
+    "displayCustomSpeechNamesDescription": "Erstat standardtaletypen med det brugerdefinerede navn i talevælgeren."
 }

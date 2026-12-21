@@ -163,5 +163,7 @@
     "agendaActions": "Agenda actions",
     "delete": "Delete",
     "supportTimer": "Buy us a coffee!",
-    "range": "Range"
+    "range": "Range",
+    "displayCustomSpeechNames": "Display custom speech names",
+    "displayCustomSpeechNamesDescription": "Replace the default speech type with the custom name in the speech selector."
 }

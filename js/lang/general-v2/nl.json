@@ -163,5 +163,7 @@
     "agendaActions": "Agenda-acties",
     "delete": "Verwijderen",
     "supportTimer": "Geef ons een koffie!",
-    "range": "Bereik"
+    "range": "Bereik",
+    "displayCustomSpeechNames": "Aangepaste toespraaknamen tonen",
+    "displayCustomSpeechNamesDescription": "Vervang het standaard toespraaktype door de aangepaste naam in de toespraakkeuzelijst."
 }

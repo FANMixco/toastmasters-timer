@@ -163,5 +163,7 @@
     "agendaActions": "Działania dotyczące agendy",
     "delete": "Usuń",
     "supportTimer": "Kup nam kawę!",
-    "range": "Zakres"
+    "range": "Zakres",
+    "displayCustomSpeechNames": "Wyświetlaj własne nazwy przemówień",
+    "displayCustomSpeechNamesDescription": "Zastąp domyślny typ przemówienia własną nazwą na liście wyboru przemówień."
 }

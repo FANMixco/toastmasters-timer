@@ -164,5 +164,7 @@
     "delete": "删除",
     "supportTimer": "给我们买杯咖啡！",
     "editSpeaker": "编辑演讲者",
-    "range": "范围"
+    "range": "范围",
+    "displayCustomSpeechNames": "显示自定义演讲名称",
+    "displayCustomSpeechNamesDescription": "在演讲选择器中用自定义名称替换默认演讲类型。"
 }
