@@ -201,7 +201,17 @@
 #bodyAbout p,
 #bodyHelp p { margin: 0 0 10px; line-height: 1.45; }
 #bodyHelp > p { margin-top: 20px; }
-#tripleTapHelp + table td:last-child { text-align: start; }
+#bodyHelp td[data-tag^="help"],
+#tripleTapHelp + table td:last-child { text-align: start; overflow-wrap: anywhere; }
+#bodyHelp .about-icons { width: 32px; height: 32px; margin: 0; flex: none; }
+#bodyHelp .help-shortcut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 8px;
+}
+#bodyHelp .help-shortcut span { display: flex; white-space: nowrap; }
 #bodyAbout img { vertical-align: middle; }
 #bodyAbout .favIcon { width: 48px; }
 #bodyAbout .superNova { width: 68px; }

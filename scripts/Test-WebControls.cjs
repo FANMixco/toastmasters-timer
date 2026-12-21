@@ -52,6 +52,22 @@ const test = `(async () => {
     }
     check(document.querySelector('#superContainer').checkVisibility(), 'main timer visible');
     check(!document.querySelector('#extrasDialog, #preAgenda, #personalPresets, #switch-meeting-panel'), 'web editions retain their smaller feature set');
+    const bar = document.getElementById('options');
+    const more = () => document.getElementById('btnMoreOptions');
+    const toolbarButtons = [...bar.querySelectorAll('.btnAction')].filter(b => b !== more() && b.style.display !== 'none');
+    const gap = parseFloat(css(bar).columnGap);
+    const needsMore = ${touch} && matchMedia('(orientation: portrait)').matches &&
+        toolbarButtons.length * (toolbarButtons[0].getBoundingClientRect().width + gap) - gap > bar.getBoundingClientRect().width;
+    check(!!more() === needsMore, 'overflow only on crowded mobile portrait bars');
+    if (needsMore) {
+        const last = toolbarButtons.at(-1);
+        check(!last.offsetWidth && more().offsetTop === toolbarButtons[0].offsetTop, 'one collapsed row');
+        more().click();
+        check(last.offsetWidth && last.offsetTop > more().offsetTop, 'more reveals additional actions');
+        more().click();
+        check(!last.offsetWidth, 'more collapses additional actions');
+        more().click();
+    }
     const main = document.querySelector('#cmbSpeechType'), shell = main.parentElement;
     const language = document.querySelector('#ddLang');
     check(css(main).appearance === 'none' && css(language).appearance === 'none', 'main and language selects use the same component');
@@ -153,6 +169,11 @@ const test = `(async () => {
     const credit = document.querySelector('#bodyTranslators .ui-list__item');
     check(css(credit).paddingTop === '8px', 'translations spacing is preserved');
     document.getElementById('help-tab').click();
+    const helpIcons = [...document.querySelectorAll('#bodyHelp .about-icons')];
+    check(helpIcons.length === 18 && helpIcons.every(img => img.naturalWidth && img.offsetWidth >= 32), 'full-size help icons load');
+    const legend = document.querySelectorAll('#bodyHelp td[data-tag^="help"]');
+    check(legend.length === 10 && [...legend].every(cell => cell.textContent && cell.textContent !== 'undefined'), 'toolbar descriptions');
+    check([...document.querySelectorAll('#bodyHelp .help-shortcut')].every(box => box.firstElementChild.querySelector('img') && box.scrollWidth <= box.clientWidth + 1), 'shortcut icons fit');
     const gestures = document.querySelector('#tripleTapHelp + table');
     check([...gestures.querySelectorAll('td:last-child')].every(cell => css(cell).direction === 'ltr' && ['left', 'start'].includes(css(cell).textAlign)), 'gesture descriptions align left');
     check(document.querySelectorAll('#bodyHelp table')[1] === gestures, 'triple-tap help follows Options');

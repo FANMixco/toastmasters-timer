@@ -90,10 +90,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     </script>
     <link rel="stylesheet" href="css/timer.min.css?v=theme-20261218" />
     <link rel="stylesheet" href="css/native-ui.min.css?v=tab-icons-20261218" />
-    <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=toolbar-1" />
     <link rel="stylesheet" href="css/native-dialogs.min.css?v=theme-20261218" />
     <link rel="stylesheet" href="css/static-dialogs.min.css?v=theme-20261218" />
-    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=help-alignment-1" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=help-icons-1" />
     <link rel="stylesheet" href="css/responsive.min.css?v=theme-20261218" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
@@ -424,21 +424,30 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="centeredText">Shift + P<br /><img src="img/icons-svg/play-gray.svg"
-                                            loading="lazy" alt="play" class="about-icons" height="13" width="20" /><img
-                                            src="img/icons-svg/pause-gray.svg" alt="pause" class="about-icons"
-                                            height="13" width="20" /></td>
+                                    <td class="centeredText">
+                                        <div class="help-shortcut">
+                                            <span><img src="img/icons-svg/play-gray.svg" alt="" class="about-icons" /><img src="img/icons-svg/pause-gray.svg" alt="" class="about-icons" /></span>
+                                            <span>Shift + P</span>
+                                        </div>
+                                    </td>
                                     <td class="centeredText" data-tag="feature1"></td>
                                 </tr>
                                 <tr>
-                                    <td class="centeredText">Shift + S<br /><img src="img/icons-svg/stop-gray.svg"
-                                            loading="lazy" alt="stop" class="about-icons" height="13" width="20" /></td>
+                                    <td class="centeredText">
+                                        <div class="help-shortcut">
+                                            <span><img src="img/icons-svg/stop-gray.svg" alt="" class="about-icons" /></span>
+                                            <span>Shift + S</span>
+                                        </div>
+                                    </td>
                                     <td class="centeredText" data-tag="feature2"></td>
                                 </tr>
                                 <tr>
-                                    <td class="centeredText">Shift + R<br /><img
-                                            src="img/icons-svg/restart-gray.svg" loading="lazy" alt="restart"
-                                            class="about-icons" height="13" width="20" /></td>
+                                    <td class="centeredText">
+                                        <div class="help-shortcut">
+                                            <span><img src="img/icons-svg/restart-gray.svg" alt="" class="about-icons" /></span>
+                                            <span>Shift + R</span>
+                                        </div>
+                                    </td>
                                     <td class="centeredText" data-tag="feature3"></td>
                                 </tr>
                                 <tr>
@@ -461,6 +470,46 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                                     <td style="background-color: black"></td>
                                     <td class="centeredText" data-tag="feature8"></td>
                                 </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/trophy.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpChampionOn"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/trophy-broken.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpChampionOff"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/timetable.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpAgenda"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/yin-yang.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpTheme"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/volume-high.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpBeepOn"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/volume-off.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpBeepOff"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/clapping-hands.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpClapOn"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/clapping-off.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpClapOff"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/vibrate.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpVibrateOn"></td>
+                                </tr>
+                                <tr>
+                                    <td class="centeredText"><img src="img/icons-svg/vibrate-off.svg" alt="" class="about-icons" /></td>
+                                    <td data-tag="helpVibrateOff"></td>
+                                </tr>
                             </tbody>
                         </table>
                         <p id="tripleTapHelp" data-tag="tripleTap"></p>
@@ -474,29 +523,29 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
                             <tbody>
                                 <tr>
                                     <td class="centeredText">
-                                        <img src="img/icons-svg/trophy.svg" alt="" class="about-icons" /><br />
-                                        <span data-tag="iconTrophy"></span>
+                                        <img src="img/icons-svg/trophy.svg" alt="" class="about-icons" />
+                                        <span class="visually-hidden" data-tag="iconTrophy"></span>
                                     </td>
                                     <td data-tag="tapTrophy"></td>
                                 </tr>
                                 <tr>
                                     <td class="centeredText">
-                                        <img src="img/icons-svg/yin-yang.svg" alt="" class="about-icons" /><br />
-                                        <span data-tag="iconYinYang"></span>
+                                        <img src="img/icons-svg/yin-yang.svg" alt="" class="about-icons" />
+                                        <span class="visually-hidden" data-tag="iconYinYang"></span>
                                     </td>
                                     <td data-tag="tapYinYang"></td>
                                 </tr>
                                 <tr>
                                     <td class="centeredText">
-                                        <img src="img/icons-svg/volume-high.svg" alt="" class="about-icons" /><br />
-                                        <span data-tag="iconSpeaker"></span>
+                                        <img src="img/icons-svg/volume-high.svg" alt="" class="about-icons" />
+                                        <span class="visually-hidden" data-tag="iconSpeaker"></span>
                                     </td>
                                     <td data-tag="tapSpeaker"></td>
                                 </tr>
                                 <tr>
                                     <td class="centeredText">
-                                        <img src="img/icons-svg/clapping-hands.svg" alt="" class="about-icons" /><br />
-                                        <span data-tag="iconClapping"></span>
+                                        <img src="img/icons-svg/clapping-hands.svg" alt="" class="about-icons" />
+                                        <span class="visually-hidden" data-tag="iconClapping"></span>
                                     </td>
                                     <td data-tag="tapClapping"></td>
                                 </tr>
@@ -630,7 +679,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="js/db/customDBActions.min.js?v=result-widths-1"></script>
     <script src="js/lib/fadeTo.min.js" defer></script>
     <script src="js/timer.min.js?v=shortcuts-20261218"></script>
-    <script src="browserSpecific/js/extras.min.js?v=theme-20261218"></script>
+    <script src="browserSpecific/js/extras.min.js?v=toolbar-1"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.14/jspdf.plugin.autotable.min.js"
         defer></script>

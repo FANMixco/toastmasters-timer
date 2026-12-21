@@ -139,3 +139,53 @@ if (typeof navigator.serviceWorker !== 'undefined') {
         update();
     }
 })();
+
+// Keep the mobile portrait toolbar on one line until the user expands it.
+(() => {
+    if (os !== 'Android' && os !== 'iOS') return;
+
+    const bar = document.getElementById('options');
+    const actions = [...bar.querySelectorAll('.btnAction')].filter(button => button.style.display !== 'none');
+    const portrait = matchMedia('(orientation: portrait)');
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.id = 'btnMoreOptions';
+    more.className = 'btnAction';
+    more.setAttribute('aria-label', 'More options');
+    more.innerHTML = '<img src="browserSpecific/img/icons/dots-horizontal.svg" alt="">';
+
+    function expand(open) {
+        more.setAttribute('aria-expanded', String(open));
+    }
+
+    function layout() {
+        const width = bar.getBoundingClientRect().width;
+        if (!width) return;
+        const gap = parseFloat(getComputedStyle(bar).columnGap);
+        const size = actions[0].getBoundingClientRect().width;
+        const slots = Math.max(1, Math.floor((width + gap) / (size + gap)));
+        if (!portrait.matches || slots >= actions.length) {
+            more.remove();
+            return;
+        }
+        const firstExtra = actions[slots - 1];
+        if (more.nextElementSibling === firstExtra) return;
+        firstExtra.before(more);
+        more.setAttribute('aria-controls', actions.slice(slots - 1).map(button => button.id).join(' '));
+        expand(false);
+    }
+
+    more.addEventListener('click', () => expand(more.getAttribute('aria-expanded') !== 'true'));
+    bar.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && more.isConnected && more.getAttribute('aria-expanded') === 'true') {
+            expand(false);
+            more.focus();
+        }
+    });
+    const observer = new ResizeObserver(() => requestAnimationFrame(layout));
+    observer.observe(bar);
+    observer.observe(actions[0]);
+    window.addEventListener('DOMContentLoaded', layout);
+    portrait.addEventListener('change', layout);
+    layout();
+})();

@@ -80,3 +80,5 @@
     font-size: inherit;
     font-family: inherit;
 }
+
+#options #btnMoreOptions[aria-expanded="false"] ~ .btnAction { display: none; }
