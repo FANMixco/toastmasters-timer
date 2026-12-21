@@ -66,25 +66,8 @@ function browserStartBeep() {
     playTimerSound(timerSounds.beep);
 }
 
-const vibrationDebug = new URLSearchParams(location.search).has('debugVibration');
-
 function browserStartVibrate(duration = 1000) {
-    let result = 'Unavailable';
-    try {
-        if (canVibrate) result = navigator.vibrate(duration) ? 'Accepted' : 'Rejected';
-    } catch (error) {
-        result = error.name;
-        console.warn('Vibration request failed', error);
-    }
-    if (vibrationDebug) {
-        showSnackbar(`${result} · ${duration} ms · ${document.visibilityState} · activation ${navigator.userActivation?.hasBeenActive}`, 5000);
-    }
-}
-
-if (vibrationDebug) {
-    window.addEventListener('load', () => {
-        showSnackbar(`Vibration test · ${os} · API ${typeof navigator.vibrate} · enabled ${isVibrateEnabled}`, 3000);
-    });
+    if (canVibrate) navigator.vibrate(duration);
 }
 
 function browserStartClapping() {
