@@ -66,8 +66,8 @@ function browserStartBeep() {
     playTimerSound(timerSounds.beep);
 }
 
-function browserStartVibrate() {
-    if (canVibrate) navigator.vibrate(1000);
+function browserStartVibrate(duration = 1000) {
+    if (canVibrate) navigator.vibrate(duration);
 }
 
 function browserStartClapping() {
