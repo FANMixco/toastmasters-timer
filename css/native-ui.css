@@ -326,3 +326,4 @@ body { background-color: var(--ui-background); }
     text-decoration: none;
     text-transform: none;
 }
+.ui-dialog .ui-button.ui-button--tonal { padding-inline: 1em; }
