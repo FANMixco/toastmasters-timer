@@ -56,7 +56,7 @@ I never imagined that a small initiative to help keep my club running would one 
 
 ## Leadership beyond recognition
 
-A few months later, during my online interview with the District Leadership Committee (DLC) as a candidate for the Area Director position in District 108, I was asked why I wanted to take on that responsibility.
+A few months later, during my online interview with the District Leadership Committee (DLC) as a candidate for the Area Director position in the new District 108, I was asked why I wanted to take on that responsibility.
 
 My answer was simple:
 > I wanted to prevent my clubs from collapsing during the transition to Pathways.
