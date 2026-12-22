@@ -55,9 +55,11 @@ This app provides you with different options, for example:
 All speeches are recorded for sharing with your members or guests.
 
 **Special features:**
-- **Vibrating** when a specific segment has been reached (*Available only on devices running iOS or Android*).
-- **Beeping** when a specific segment has been reached.
-- **Clapping** when the maximum time has been exceeded.
+- **Vibration** at each color change in supported Android browsers.
+- **Beeps** at each color change.
+- **Applause** after the grace period, 30 seconds past red by default.
+
+[Test the web timer and troubleshoot vibration, sound, or hidden controls](TROUBLESHOOTING.md)
 
 **Color coding:**
 - 💚 **Light Green** for speeches that didn't reach the minimum time (-30s), but still qualified in a contest (*ONLY available in reports preview and exports to PDF*).
