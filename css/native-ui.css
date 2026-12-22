@@ -303,6 +303,10 @@ select.ui-textfield__input option { color: var(--ui-text); background: var(--dia
 }
 body { background-color: var(--ui-background); }
 
+.ui-dialog .ui-button.ui-button--tonal {
+    width: fit-content;
+    margin-inline: auto;
+}
 .ui-dialog .ui-button.ui-button--tonal,
 .ui-button-group--tonal > a {
     display: flex;
