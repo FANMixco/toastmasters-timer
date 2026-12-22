@@ -6,8 +6,6 @@ When I arrived in Poland in 2014 as an immigrant from El Salvador, The Leader Sh
 
 I will never forget the day I discovered it. After a year of trying to integrate into Polish society, I noticed that an old friend from Ukraine, Danilo, was interested in attending a Facebook event celebrating the 100th meeting of a club called The Leader Ship Toastmasters. He had previously left Łódź for financial reasons, and with his departure, I had lost the company of my only friend in the city.
 
-![memory](https://raw.githubusercontent.com/FANMixco/toastmasters-timer/refs/heads/master/memory.jpg)
-
 I decided to attend simply because I wanted to see him again after several months. However, it was not an easy decision. The only other event where I could socialize and practice my Polish took place on the same day and at the same time: Thursdays at 7 p.m. Having barely any friends or contacts in Poland, I was reluctant to give up one of my few opportunities to meet people.
 
 On my way to the event, HERE Maps on my old [Lumia](https://en.wikipedia.org/wiki/Nokia_Lumia) sent me to the wrong location. I was already frustrated and disappointed by several things in my life, particularly the feeling that all my efforts to integrate into Polish society had been in vain.
@@ -26,13 +24,16 @@ They won my heart, and I decided to join the club without a second thought.
 
 I will always be grateful to Iwona Haak and Walid Boukhalfa, who opened their doors to a stranger at a time when finding acceptance in a foreign land seemed almost impossible.
 
+![The 100th meeting of The Leader Ship Toastmasters](memory.jpg)
+
 ## Leadership beyond recognition
 
-When I became a district officer and served as Area Director in District 108, I was asked why I wanted to take on that responsibility.
+Years later, when I became a district officer and served as Area Director in District 108, I was asked why I wanted to take on that responsibility.
 
-My answer was simple: I wanted to prevent my clubs from collapsing during the transition to Pathways.
+My answer was simple:
+> I wanted to prevent my clubs from collapsing during the transition to Pathways.
 
-At the beginning of my Toastmasters journey, I did not even know what a Distinguished Toastmaster was or what a DCP (Distinguished Club Program) point represented for around two or three years, serving four boards. Those achievements were never my motivation.
+During the first two or three years of my Toastmasters journey, despite serving on four club executive committees, I did not even know what a Distinguished Toastmaster was or what a DCP (Distinguished Club Program) point represented. Those achievements were never my motivation.
 
 My ambition was that, regardless of whether I eventually lived in Australia, Canada, New Zealand or anywhere else in the world, I could look back and proudly see that the clubs I had served had survived, prospered and succeeded beyond my own involvement.
 
@@ -40,7 +41,7 @@ Leadership, to me, was about ensuring that something continued to exist after I 
 
 ## Preserving a legacy
 
-Although I could not save The Leader Ship during its final chapter as its president in 2024, I decided that its name would continue to live through the Toastmasters Timer.
+Although I could not save The Leader Ship during its final chapter in 2024, when I served as its president, I decided to keep its name alive through the Toastmasters Timer.
 
 That is why the application carries the name of my original club rather than my personal Toastmasters distinctions.
 
