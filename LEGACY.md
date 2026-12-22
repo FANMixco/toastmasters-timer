@@ -2,9 +2,11 @@
 
 Every edition of the Toastmasters Timer carries a dedication to [The Leader Ship Toastmasters](https://www.facebook.com/TheLeaderShipToastmasters/), my original club in [Łódź](https://en.wikipedia.org/wiki/%C5%81%C3%B3d%C5%BA), Poland. This attribution is not accidental, nor is it simply a reference to where the application originated.
 
+When I arrived in Poland in 2014 as an immigrant from El Salvador, I spent almost a year struggling to integrate, feeling lost and searching for a sense of belonging in a foreign country.
+
 It was not until the autumn of 2015 that I discovered The Leader Ship Toastmasters, a community that, over time, would become my second family. For years, I spent every Thursday there, exploring new ideas, delivering speeches, making new friends, serving the community, and taking on different roles.
 
-I had finally found a place where I was accepted for who I was, without being judged for where I came from. I had found a sense of belonging in a foreign land where I could barely tell the difference between *sześć* and *cześć*.
+I had finally found a place where I was accepted for who I was, without being judged for where I came from. I had found a sense of belonging in a foreign land where I could barely tell the difference between *sześć* (six) and *cześć* (hi).
 
 Many would say that I wore multiple hats, each filled with its own collection of magic tricks 🪄.
 
@@ -30,9 +32,31 @@ I will always be grateful to Iwona Haak and Walid Boukhalfa, who opened their do
 
 ![The 100th meeting of The Leader Ship Toastmasters](memory.jpg)
 
+## The birth of Toastmasters Timer
+
+The [Toastmasters Timer](https://github.com/FANMixco/toastmasters-timer-legacy) was born between late 2017 and early 2018, during a period when many of our members were away for the Christmas and New Year holidays.
+
+It was not the first time our club had faced such a challenge. During a previous summer, I had often taken on three, four, or even five roles in a single meeting. That was one of the reasons people knew me as the person who wore multiple hats. My priority was to keep the club alive, welcome as many people as possible, and keep the magic going, regardless of how many members were available.
+
+At the time, I was serving as Vice President Education, and once again, we were struggling to fill all the meeting roles. I began wondering whether technology could help us reduce some of that workload.
+
+The Timer role seemed like a natural starting point. Although it could not be fully automated, I realized that I could simplify it considerably. As a web developer, I asked myself a simple question:
+
+> What if I could build a website that would automatically display the appropriate timing colors on my tablet, without having to manually synchronize the stopwatch and the timing cards?
+
+And that is how the Toastmasters Timer was born.
+
+When I arrived at the next meeting, everyone was surprised to discover that I had developed a timer for our club.
+
+Its simplicity was perhaps its greatest advantage. It was a website hosted on GitHub, accessible without installing dedicated software, purchasing a license, or dealing with complicated configurations. Anyone with a compatible web browser could use it. It eventually supported Polish and became a regular timing tool in our club and others.
+
+What began as a practical solution to a shortage of volunteers gradually evolved into an application serving Toastmasters around the world.
+
+I never imagined that a small initiative to help keep my club running would one day become one of the ways in which its legacy would survive.
+
 ## Leadership beyond recognition
 
-Years later, when I became a district officer and served as Area Director in District 108, I was asked why I wanted to take on that responsibility.
+A few months later, during my online interview as a candidate for the Area Director position in District 108, I was asked why I wanted to take on that responsibility.
 
 My answer was simple:
 > I wanted to prevent my clubs from collapsing during the transition to Pathways.
@@ -55,6 +79,6 @@ Until then, wherever this application is used, whether in a small club meeting o
 
 This is my way of honoring the community that once welcomed me.
 
-**Federico Navarrete, DTM**  
+**Federico Navarrete**  
 Creator of the Toastmasters Timer  
 Former President of The Leader Ship Toastmasters
