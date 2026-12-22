@@ -2,9 +2,9 @@
 
 Every edition of the Toastmasters Timer carries a dedication to [The Leader Ship Toastmasters](https://www.facebook.com/TheLeaderShipToastmasters/), my original club in [Łódź](https://en.wikipedia.org/wiki/%C5%81%C3%B3d%C5%BA), Poland. This attribution is not accidental, nor is it simply a reference to where the application originated.
 
-When I arrived in Poland in 2014 as an immigrant from El Salvador, The Leader Ship became one of the first places where I found friendship, acceptance, and a sense of belonging in a foreign country.
+It was not until the autumn of 2015 that I discovered The Leader Ship Toastmasters, a community that, over time, would become my second family. For years, I spent every Thursday there, exploring new ideas, delivering speeches, making new friends, serving the community, and taking on different roles. I had finally found a place where I belonged in a foreign land where I could barely tell the difference between *sześć* and *cześć*. Many would say that I wore multiple hats, each filled with its own collection of magic tricks 🪄.
 
-I will never forget the day I discovered it. After a year of trying to integrate into Polish society, I noticed that an old friend from Ukraine, Danilo, was interested in attending a Facebook event celebrating the 100th meeting of a club called The Leader Ship Toastmasters. He had previously left Łódź for financial reasons, and with his departure, I had lost the company of my only friend in the city.
+I will never forget the day I discovered it. After nearly a year of trying to integrate into Polish society, I noticed that an old friend from Ukraine, Danilo, was interested in attending a Facebook event celebrating the 100th meeting of a club called The Leader Ship Toastmasters. He had previously left Łódź for financial reasons, and with his departure, I had lost the company of my only friend in the city.
 
 I decided to attend simply because I wanted to see him again after several months. However, it was not an easy decision. The only other event where I could socialize and practice my Polish took place on the same day and at the same time: Thursdays at 7 p.m. Having barely any friends or contacts in Poland, I was reluctant to give up one of my few opportunities to meet people.
 
