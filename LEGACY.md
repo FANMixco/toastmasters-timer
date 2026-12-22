@@ -122,6 +122,8 @@ I would also like to express my gratitude to the remarkable individuals I encoun
 - Andy Highton
 - Karolina Wrońska-Boukhalfa
 - Katarzyna Wojdalska
+- Iwona Haak
+- Walid Boukhalfa
 
 And, of course, to Danilo, whose interest in a Facebook event inadvertently led me to discover a community that would change my life.
 
