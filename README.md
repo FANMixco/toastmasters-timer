@@ -21,6 +21,12 @@ Feel free to level up your meetings using it anywhere at any time in all your me
 
 Do you need some extra ideas on how to use it with [Prezi Video][4]? Check my [YouTube Channel Series][5] and empower your meetings to a New Level ⏫! 
 
+### Our Legacy
+
+The Toastmasters Timer proudly preserves the name of The Leader Ship Toastmasters in Łódź, Poland, the club where this journey began.
+
+[Discover the story behind this dedication.](LEGACY.md)
+
 ## Open source and project scope
 
 This repository contains the source code of **Toastmasters Timer Lite**, the open source edition of Toastmasters Timer.
