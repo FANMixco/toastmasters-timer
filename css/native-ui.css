@@ -302,3 +302,23 @@ select.ui-textfield__input option { color: var(--ui-text); background: var(--dia
     --control-highlight: #80cbc4;
 }
 body { background-color: var(--ui-background); }
+
+.ui-dialog .ui-button.ui-button--tonal,
+.ui-button-group--tonal > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px;
+    border-radius: 8px;
+    background: rgba(128, 128, 128, .12);
+    color: var(--control-highlight);
+    font: 500 var(--dialog-body-size, var(--dialog-body, 1rem))/1.5 var(--control-font);
+    overflow-wrap: anywhere;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+}
