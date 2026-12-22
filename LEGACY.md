@@ -82,3 +82,51 @@ This is my way of honoring the community that once welcomed me.
 **Federico Navarrete**  
 Creator of the Toastmasters Timer  
 Former President of The Leader Ship Toastmasters
+
+---
+
+## Acknowledgements: The People Behind the Legacy
+
+Although this legacy carries the name of The Leader Ship Toastmasters, it would be incomplete without recognizing some of the individuals who shaped my journey throughout my years in Toastmasters.
+
+### Friendship Beyond Toastmasters
+
+To my dear friends, whose friendships extended far beyond Toastmasters:
+
+- Jędrzej Hasiura
+- Radosław Dąbrowski
+- Adam Michalski
+- Gerardo García-Alvarado
+
+### Lessons That Transcended Toastmasters
+
+**Marta Goss**, who taught me the importance of trusting others and asking for help. One day, she asked me a seemingly simple question in Spanish: “So, Federico, why didn't you ask for help? Here, everyone is a Toastie Friend.” Those words challenged my reluctance to seek help and taught me a lesson that extended far beyond Toastmasters.
+
+**Justyna Szumińska**, who believed in my abilities and offered me the opportunity to succeed her as Area Director, opening a new chapter in my leadership journey.
+
+**Tomasz Sobiesak**, who taught me to embrace every opportunity to speak, a lesson that has accompanied me throughout my public speaking journey.
+
+**Piotr Chimko**, who welcomed me under his wing and gave me the opportunity to serve within the newly established District 108.
+
+### Fellow Travellers
+
+I would also like to express my gratitude to the remarkable individuals I encountered along the way, particularly:
+
+- Bogdan Aldea
+- Elżbieta Filutowicz
+- Barbara Kolęda
+- Gabriela Roivainen
+- Anders Olvin
+- Piotr Skobel
+- Roy Coughlan
+- Andy Highton
+- Karolina Wrońska-Boukhalfa
+- Katarzyna Wojdalska
+
+And, of course, to Danilo, whose interest in a Facebook event inadvertently led me to discover a community that would change my life.
+
+To all the other Toastmasters members I had the privilege of meeting and serving across different clubs, districts and countries over the years, thank you.
+
+Whether through friendship, encouragement, trust, shared experiences or a simple conversation, each of you contributed in your own way to the person I became.
+
+This legacy belongs not only to a club but also to the people who gave it meaning.
