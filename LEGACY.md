@@ -10,9 +10,9 @@ I had finally found a place where I was accepted for who I was, without being ju
 
 Many would say that I wore multiple hats, each filled with its own collection of magic tricks 🪄.
 
-I will never forget the day I discovered it. After nearly a year of trying to integrate into Polish society, I noticed that an old friend from Ukraine, Danilo, was interested in attending a Facebook event celebrating the 100th meeting of a club called The Leader Ship Toastmasters. He had previously left Łódź for financial reasons, and with his departure, I had lost the company of my only friend in the city.
+I will never forget the day I discovered it. I noticed that an old friend from Ukraine, Danilo, was interested in attending a Facebook event celebrating the 100th meeting of a club called The Leader Ship Toastmasters.
 
-I decided to attend simply because I wanted to see him again after several months. However, it was not an easy decision. The only other event where I could socialize and practice my Polish took place on the same day and at the same time: Thursdays at 7 p.m. Having barely any friends or contacts in Poland, I was reluctant to give up one of my few opportunities to meet people.
+At the time, I had no idea what [Toastmasters](https://www.toastmasters.org/) was, nor did I look into it beforehand. I decided to attend simply because I wanted to see my friend again after several months. However, it was not an easy decision. The only other event where I could socialize and practice my Polish took place on the same day and at the same time: Thursdays at 7 p.m. Having barely any friends or contacts in Poland, I was reluctant to give up one of my few opportunities to meet people.
 
 On my way to the event, HERE Maps on my old [Lumia](https://en.wikipedia.org/wiki/Nokia_Lumia) sent me to the wrong location. I was already frustrated and disappointed by several things in my life, particularly the feeling that all my efforts to integrate into Polish society had been in vain.
 
@@ -56,7 +56,7 @@ I never imagined that a small initiative to help keep my club running would one 
 
 ## Leadership beyond recognition
 
-A few months later, during my online interview as a candidate for the Area Director position in District 108, I was asked why I wanted to take on that responsibility.
+A few months later, during my online interview with the District Leadership Committee (DLC) as a candidate for the Area Director position in District 108, I was asked why I wanted to take on that responsibility.
 
 My answer was simple:
 > I wanted to prevent my clubs from collapsing during the transition to Pathways.
