@@ -51,6 +51,6 @@ Until then, wherever this application is used, whether in a small club meeting o
 
 This is my way of honoring the community that once welcomed me.
 
-**Federico Navarrete**  
+**Federico Navarrete, DTM**  
 Creator of the Toastmasters Timer  
 Former President of The Leader Ship Toastmasters
