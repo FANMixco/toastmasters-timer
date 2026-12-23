@@ -100,7 +100,7 @@ The Full edition is a separately maintained, proprietary edition that provides a
 
 | Google Play | Microsoft Store |
 |:---:|:---:|
-|[![Google Play](https://img.shields.io/badge/Google_Play-25K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer)|![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-1K%2B_downloads-0078D4?logo=windows&logoColor=white)|
+|[![Google Play](https://img.shields.io/badge/Google_Play-25K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer)|![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-3K%2B_downloads-0078D4?logo=windows&logoColor=white)|
 |[![Google Play](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-google-play.svg)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer) | [![Microsoft Store](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-microsoft-store.svg)](https://apps.microsoft.com/detail/9n9rhqms0nwg) |
 
 ### 🌐 Web edition
