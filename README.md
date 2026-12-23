@@ -90,7 +90,7 @@ The Lite edition is the open source version of Toastmasters Timer, providing ess
 
 | Google Play | Galaxy Store | Amazon Appstore | Huawei AppGallery |
 |:---:|:---:|:---:|:---:|
-|[![Google Play](https://img.shields.io/badge/Google_Play-1K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=app.web.tm_timer_a31ad.twa)|![Galaxy Store](https://img.shields.io/badge/Galaxy_Store-5K%2B_downloads-1428A0?logo=samsung&logoColor=white)|![Amazon Appstore](https://img.shields.io/badge/Amazon_Appstore-50%2B_downloads-FF9900?logo=amazon&logoColor=white)|![AppGallery](https://img.shields.io/badge/AppGallery-1K%2B_downloads-C8102E?logo=huawei&logoColor=white)|
+|[![Google Play](https://img.shields.io/badge/Google_Play-1K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=app.web.tm_timer_a31ad.twa)|![Galaxy Store](https://img.shields.io/badge/Galaxy_Store-7K%2B_downloads-1428A0?logo=samsung&logoColor=white)|![Amazon Appstore](https://img.shields.io/badge/Amazon_Appstore-50%2B_downloads-FF9900?logo=amazon&logoColor=white)|![AppGallery](https://img.shields.io/badge/AppGallery-1K%2B_downloads-C8102E?logo=huawei&logoColor=white)|
 |[![Google Play](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-google-play.svg)](https://play.google.com/store/apps/details?id=app.web.tm_timer_a31ad.twa) | [![Galaxy Store](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-galaxy-store.svg)](https://apps.samsung.com/appquery/appDetail.as?appId=app.web.tm_timer_a31ad.twa) | [![Amazon Appstore](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-amazon-appstore.svg)](https://www.amazon.com/dp/B096443PSR) | [![Huawei AppGallery](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-huawei-appgallery.svg)](https://appgallery.huawei.com/app/C104367963) |
 
 ### ⭐ Full edition
@@ -100,7 +100,7 @@ The Full edition is a separately maintained, proprietary edition that provides a
 
 | Google Play | Microsoft Store |
 |:---:|:---:|
-|[![Google Play](https://img.shields.io/badge/Google_Play-25K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer)|![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-1K%2B_downloads-0078D4?logo=windows&logoColor=white)|
+|[![Google Play](https://img.shields.io/badge/Google_Play-25K%2B_downloads-34A853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer)|![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-3K%2B_downloads-0078D4?logo=windows&logoColor=white)|
 |[![Google Play](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-google-play.svg)](https://play.google.com/store/apps/details?id=tk.supernova.tmtimer.tk.supernova.tmtimer) | [![Microsoft Store](https://raw.githubusercontent.com/FANMixco/federiconavarrete/master/img/stores_badges/button-microsoft-store.svg)](https://apps.microsoft.com/detail/9n9rhqms0nwg) |
 
 ### 🌐 Web edition
