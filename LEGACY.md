@@ -56,10 +56,10 @@ I never imagined that a small initiative to help keep my club running would one 
 
 ## Leadership beyond recognition
 
-A few months later, during my online interview with the District Leadership Committee (DLC) as a candidate for the Area Director position in the new District 108, I was asked why I wanted to take on that responsibility.
+A few months later, during my online interview with the District Leadership Committee (DLC) as a candidate for the Area Director position in the newly established District 108, I was asked why I wanted to take on that responsibility.
 
 My answer was simple:
-> I wanted to prevent my clubs from collapsing during the transition to Pathways.
+> I wanted to prevent my clubs from collapsing during the transition to [Pathways](https://www.toastmasters.org/education/pathways).
 
 During the first two or three years of my Toastmasters journey, despite serving on four club executive committees, I did not even know what a Distinguished Toastmaster was or what a DCP (Distinguished Club Program) point represented. Those achievements were never my motivation.
 
@@ -100,13 +100,13 @@ To my dear friends, whose friendships extended far beyond Toastmasters:
 
 ### Lessons That Transcended Toastmasters
 
-**Marta Goss**, who taught me the importance of trusting others and asking for help. One day, she asked me a seemingly simple question in Spanish: “So, Federico, why didn't you ask for help? Here, everyone is a Toastie Friend.” Those words challenged my reluctance to seek help and taught me a lesson that extended far beyond Toastmasters.
+**Marta Goss**, who taught me the importance of trusting others and asking for help. During my first time as Toastmaster of the evening, she asked me a seemingly simple question in Spanish: “So, Federico, why didn't you ask for help? Here, everyone is a Toastie Friend.” Those words challenged my reluctance to seek help and taught me a lesson that extended far beyond Toastmasters.
 
 **Justyna Szumińska**, who believed in my abilities and offered me the opportunity to succeed her as Area Director, opening a new chapter in my leadership journey.
 
 **Tomasz Sobiesak**, who taught me to embrace every opportunity to speak, a lesson that has accompanied me throughout my public speaking journey.
 
-**Piotr Chimko**, who welcomed me under his wing and gave me the opportunity to serve within the newly established District 108.
+**Piotr Chimko**, who accepted me under his wing and gave me the opportunity to serve within the newly established District 108.
 
 ### Fellow Travellers
 
