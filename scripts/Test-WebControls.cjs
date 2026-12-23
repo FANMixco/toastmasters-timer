@@ -7,12 +7,14 @@ const http = require('node:http');
 const { spawn } = require('node:child_process');
 const browser = process.argv[2], size = process.argv[3] || '412,915', readable = process.argv.includes('--source');
 const touch = process.argv.includes('--touch');
+const keyboard = process.argv.includes('--keyboard');
 const dark = process.argv.includes('--dark');
 const screenshot = process.argv.find(arg => arg.startsWith('--screenshot='))?.slice('--screenshot='.length);
 const root = path.resolve(__dirname, '..');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-web-controls-'));
 assert.ok(browser && fs.existsSync(browser), 'Pass a Chromium headless executable.');
 const setup = `
+    if (${keyboard}) Object.defineProperty(screen.orientation, 'type', {value: 'portrait-primary'});
     window.addEventListener('error', event => { if (event.message) document.documentElement.dataset.failure ??= event.message; });
     window.alert = () => {}; window.confirm = () => true; window.open = () => null;
     if (${touch}) Object.defineProperty(navigator, 'userAgent', {value: 'Mozilla/5.0 (Android 15; Mobile)'});
@@ -56,9 +58,12 @@ const test = `(async () => {
     const more = () => document.getElementById('btnMoreOptions');
     const toolbarButtons = [...bar.querySelectorAll('.btnAction')].filter(b => b !== more() && b.style.display !== 'none');
     const gap = parseFloat(css(bar).columnGap);
-    const needsMore = ${touch} && matchMedia('(orientation: portrait)').matches &&
+    if (${keyboard}) check(innerWidth > innerHeight && document.documentElement.classList.contains('touch-portrait'),
+        'keyboard test requires a short viewport on a portrait touch device');
+    const needsMore = ${touch} && (${keyboard} || matchMedia('(orientation: portrait)').matches) &&
         toolbarButtons.length * (toolbarButtons[0].getBoundingClientRect().width + gap) - gap > bar.getBoundingClientRect().width;
     check(!!more() === needsMore, 'overflow only on crowded mobile portrait bars');
+    if (${keyboard}) check(needsMore, 'keyboard test requires a crowded toolbar');
     if (needsMore) {
         const last = toolbarButtons.at(-1);
         check(!last.offsetWidth && more().offsetTop === toolbarButtons[0].offsetTop, 'one collapsed row');

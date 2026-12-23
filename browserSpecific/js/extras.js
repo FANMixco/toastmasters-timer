@@ -164,7 +164,9 @@ if (typeof navigator.serviceWorker !== 'undefined') {
         const gap = parseFloat(getComputedStyle(bar).columnGap);
         const size = actions[0].getBoundingClientRect().width;
         const slots = Math.max(1, Math.floor((width + gap) / (size + gap)));
-        if (!portrait.matches || slots >= actions.length) {
+        // The soft keyboard can make a portrait phone's viewport landscape.
+        const portraitLayout = portrait.matches || document.documentElement.classList.contains('touch-portrait');
+        if (!portraitLayout || slots >= actions.length) {
             more.remove();
             return;
         }
