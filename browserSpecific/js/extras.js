@@ -1,6 +1,3 @@
-// Detects if device is in standalone mode
-const isInStandaloneMode = () => ('standalone' in window.navigator) && (window.navigator.standalone);
-
 var browserResult = new UAParser().getResult();
 
 (() => {
@@ -14,9 +11,17 @@ var browserResult = new UAParser().getResult();
         alert('Unsupported Browser. Please download a modern browser like Chrome or Firefox');
 
     setTimeout(() => {
-        // Checks if should display install popup notification:
-        if (os === "iOS" && !isInStandaloneMode())
-            showSnackbar(lngObject.installiOS, 3000);
+        // iPadOS can request desktop sites with a Macintosh user agent.
+        const appleMobile = os === 'iOS' ||
+            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        if (appleMobile && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+            // @khmyznikov/pwa-install 0.7.0
+            import('../../js/lib/pwa-install/pwa-install.bundle.js').then(() => {
+                const installer = document.createElement('pwa-install');
+                installer.setAttribute('manifest-url', 'manifest.json');
+                document.body.appendChild(installer);
+            }).catch(error => console.warn('Could not load install instructions', error));
+        }
 
         try {
             if (lngObject.copyright3) {
