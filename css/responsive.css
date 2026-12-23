@@ -152,3 +152,17 @@
     .timer-setup { align-self: start; }
     #circleCntrls { margin-block: 8px; }
 }
+
+dialog#easterEggDialog:not(.dialog-page-active) {
+    width: calc(100% - 28px);
+    height: calc(100% - 28px);
+}
+
+@media (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2) {
+    dialog.ui-dialog--header-actions.dialog-page-active[data-dialog-size="page"] {
+        inset: env(viewport-segment-top 0 0) auto auto env(viewport-segment-left 0 0);
+        margin: 0;
+        width: env(viewport-segment-width 0 0);
+        height: env(viewport-segment-height 0 0);
+    }
+}

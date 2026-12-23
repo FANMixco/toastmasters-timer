@@ -88,13 +88,13 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             else window.addEventListener('resize', syncTouchOrientation);
         })();
     </script>
-    <link rel="stylesheet" href="css/timer.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/timer.min.css?v=mirror-1" />
     <link rel="stylesheet" href="css/native-ui.min.css?v=tonal-3" />
     <link rel="stylesheet" href="browserSpecific/css/extras.min.css?v=tonal-1" />
     <link rel="stylesheet" href="css/native-dialogs.min.css?v=theme-20261218" />
     <link rel="stylesheet" href="css/static-dialogs.min.css?v=theme-20261218" />
-    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=help-icons-1" />
-    <link rel="stylesheet" href="css/responsive.min.css?v=theme-20261218" />
+    <link rel="stylesheet" href="css/timer-dialogs.min.css?v=mirror-2" />
+    <link rel="stylesheet" href="css/responsive.min.css?v=mirror-2" />
     <link rel="manifest" href="manifest.json" />
     <script src="js/lib/translate.min.js"></script>
     <script src="js/lib/devicedetector-min.js?v=parity-1"></script>
@@ -590,10 +590,10 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
             <button id="btnSetTime" type="button" class="ui-button ui-button--primary" data-tag="set"></button>
         </div>
     </dialog>
-    <dialog class="ui-dialog ui-dialog--static fullscreen-dialog-iframe fullscreen-dialog" id="easterEggDialog">
-        <div class="fakeContainer">
-            <input class="fakeTxt" type="text" readonly />
-        </div>
+    <dialog class="ui-dialog ui-dialog--static ui-dialog--header-actions fullscreen-dialog-iframe fullscreen-dialog" data-dialog-size="page" id="easterEggDialog" aria-labelledby="easterEggLink">
+        <header class="dialog-header" tabindex="-1" autofocus>
+            <button class="dialog-close-icon" type="button" aria-label="Close"></button>
+        </header>
         <div class="ui-dialog__content">
             <div>
                 <iframe allowfullscreen="" loading="lazy" src="https://tstories.federiconavarrete.com/memory-game.html?embed=1" title="Timeless Stories Memory Game" id="memoryGameIframe">
@@ -670,7 +670,7 @@ https://goo.gl/forms/JArck4uzbGGmTuG72
     <script src="browserSpecific/js/getOS.min.js"></script>
     <script src="browserSpecific/js/ua-parser.min.js"></script>
     <script src="browserSpecific/js/actions.min.js?v=audio-2"></script>
-    <script src="js/components/native-ui.min.js?v=duration-steppers-1"></script>
+    <script src="js/components/native-ui.min.js?v=mirror-2"></script>
     <script src="js/app/dialogs.min.js?v=framework-split-20261215"></script>
     <script src="js/app/duration-editor.min.js?v=duration-steppers-1"></script>
     <script src="js/lib/darkModeHandler.min.js?v=theme-20261218"></script>

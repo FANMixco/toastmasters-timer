@@ -14,6 +14,14 @@ const root = path.resolve(__dirname, '..');
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tm-web-controls-'));
 assert.ok(browser && fs.existsSync(browser), 'Pass a Chromium headless executable.');
 const setup = `
+    const originalMatchMedia = window.matchMedia.bind(window);
+    window.matchMedia = query => {
+        const media = originalMatchMedia(query);
+        if (query.includes('viewport-segments')) {
+            Object.defineProperty(media, 'matches', {get: () => query.includes(window.testFold + '-viewport-segments') || originalMatchMedia(query).matches});
+        }
+        return media;
+    };
     if (${keyboard}) Object.defineProperty(screen.orientation, 'type', {value: 'portrait-primary'});
     window.addEventListener('error', event => { if (event.message) document.documentElement.dataset.failure ??= event.message; });
     window.alert = () => {}; window.confirm = () => true; window.open = () => null;
@@ -154,6 +162,49 @@ const test = `(async () => {
     const pageTitle = header.querySelector('[data-dialog-page-title]');
     check(pageTitle && pageTitle.checkVisibility() === about.classList.contains('dialog-page-active'), 'About title appears only in the full-screen header');
     if (innerWidth <= 600 || innerHeight <= 480) { const rect = about.getBoundingClientRect(); check(Math.abs(rect.width - innerWidth) < 1 && Math.abs(rect.height - innerHeight) < 1, 'About fills compact screens: '+[rect.width,rect.height,innerWidth,innerHeight,css(about).width,css(about).height]); }
+    document.getElementById('easterEggLink').click(); await frame();
+    const mirror = document.getElementById('easterEggDialog');
+    const game = document.getElementById('memoryGameIframe').getBoundingClientRect();
+    const footer = document.getElementById('footerEasterEgg').getBoundingClientRect();
+    const mirrorHeader = mirror.querySelector('.dialog-header');
+    const mirrorClose = mirrorHeader.querySelector('.dialog-close-icon');
+    const page = about.classList.contains('dialog-page-active');
+    check(mirror.open && game.height > 0 && mirrorClose.checkVisibility() === page, 'mirror uses shared close control');
+    if (page) {
+        check(mirrorHeader.offsetHeight === 64 && !mirrorHeader.textContent.trim() &&
+            !document.getElementById('btnCloseIframe').checkVisibility(), 'mirror uses close-only app bar without footer close');
+        check(game.left === 0 && game.top === 64 && game.width === innerWidth && game.bottom === innerHeight, 'game fills area below app bar');
+    } else {
+        check(Math.abs(game.bottom - footer.top) < 1, 'desktop game reaches the close bar');
+    }
+    // Headless Chromium exposes a single screen. Exercise the actual segment
+    // rules with fixed first-pane dimensions for both hinge orientations.
+    const responsive = [...document.styleSheets].find(sheet => sheet.href?.includes('/responsive.'));
+    for (const axis of ['horizontal', 'vertical']) {
+        const width = axis === 'horizontal' ? Math.floor(innerWidth / 2) - 5 : innerWidth;
+        const height = axis === 'vertical' ? Math.floor(innerHeight / 2) - 5 : innerHeight;
+        const simulation = document.createElement('style');
+        simulation.textContent = [...responsive.cssRules]
+            .filter(rule => rule.conditionText?.includes(axis + '-viewport-segments'))
+            .flatMap(rule => [...rule.cssRules]).map(rule => rule.cssText).join(' ')
+            .replaceAll('env(viewport-segment-width 0 0)', width + 'px')
+            .replaceAll('env(viewport-segment-height 0 0)', height + 'px')
+            .replaceAll('env(viewport-segment-left 0 0)', '0px')
+            .replaceAll('env(viewport-segment-top 0 0)', '0px');
+        document.head.append(simulation);
+        window.testFold = axis;
+        window.dispatchEvent(new Event('resize'));
+        for (const dialog of [about, mirror]) {
+            const rect = dialog.getBoundingClientRect();
+            check(rect.left === 0 && rect.top === 0 && rect.width === width && rect.height === height,
+                dialog.id + ' fits first ' + axis + ' segment');
+        }
+        simulation.remove();
+        delete window.testFold;
+        window.dispatchEvent(new Event('resize'));
+    }
+    (page ? mirrorClose : document.getElementById('btnCloseIframe')).click();
+    check(!mirror.open && about.open, 'closing the game returns to About');
     const actions = document.getElementById('divCloseAbout'), actionButton = document.getElementById('btnSponsor2Us');
     const compact = matchMedia('(max-width: 600px), (max-height: 480px)').matches;
     if (compact) {

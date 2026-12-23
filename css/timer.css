@@ -129,24 +129,6 @@ a[disabled] {
 	padding-left: 0!important;
 }
 
-.fullscreen-dialog {
-	height: calc(100% - 28px) !important;
-	width: calc(100% - 28px) !important;
-	overflow-x: hidden;
-	overflow-y: hidden;
-}
-
-.fakeTxt {
-	width: 0px;
-	height: 0px;
-	outline: none;
-	border: transparent;
-}
-
-.fakeTxt:focus {
-	outline: none;
-}
-
 .e-c-base {
 	fill: none;
 	stroke: #B6B6B6;

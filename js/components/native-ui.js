@@ -46,7 +46,7 @@
     const generated = options.generateHeader !== false,
       footer = dialog.querySelector('.ui-dialog__actions');
     const queries = {
-      page: '(max-width: 600px), (max-height: 480px)',
+      page: '(max-width: 600px), (max-height: 480px), (horizontal-viewport-segments: 2), (vertical-viewport-segments: 2)',
       'touch-landscape': '(orientation: landscape) and (pointer: coarse) and (max-height: 480px)',
       'compact-landscape': '(max-width: 600px) and (orientation: landscape), (max-height: 480px) and (orientation: landscape)'
     };

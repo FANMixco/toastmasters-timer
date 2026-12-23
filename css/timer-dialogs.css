@@ -46,7 +46,7 @@
 }
 #divSpeakers { min-height: 0; overflow: auto; }
 /* Shared dialog sizing and actions. */
-:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog) {
+:is(#welcomeDialog, #setTimeDialog, #customTimes, #aboutDialog, #easterEggDialog) {
     --dialog-body: max(16px, 1rem);
     --dialog-body-size: var(--dialog-body);
     --dialog-target-size: max(44px, calc(var(--dialog-body) * 2.75));
