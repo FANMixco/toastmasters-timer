@@ -101,8 +101,40 @@ const test = `(async () => {
             'duration accessory fits and is centered in ' + direction);
     }
     document.documentElement.dir = 'ltr';
+    function checkSegments(dialogs, fullscreen = false) {
+        // Headless Chromium exposes a single screen. Exercise the actual segment
+        // rules with fixed first-pane dimensions for both hinge orientations.
+        const responsive = [...document.styleSheets].find(sheet => sheet.href?.includes('/responsive.'));
+        for (const axis of ['horizontal', 'vertical']) {
+            const width = axis === 'horizontal' ? Math.floor(innerWidth / 2) - 5 : innerWidth;
+            const height = axis === 'vertical' ? Math.floor(innerHeight / 2) - 5 : innerHeight;
+            const simulation = document.createElement('style');
+            simulation.textContent = [...responsive.cssRules]
+                .filter(rule => rule.conditionText?.includes(axis + '-viewport-segments'))
+                .flatMap(rule => [...rule.cssRules]).map(rule => rule.cssText).join(' ')
+                .replaceAll('env(viewport-segment-width 0 0)', width + 'px')
+                .replaceAll('env(viewport-segment-height 0 0)', height + 'px')
+                .replaceAll('env(viewport-segment-right 0 0)', width + 'px')
+                .replaceAll('env(viewport-segment-bottom 0 0)', height + 'px')
+                .replaceAll('env(viewport-segment-left 0 0)', '0px')
+                .replaceAll('env(viewport-segment-top 0 0)', '0px');
+            document.head.append(simulation);
+            window.testFold = axis;
+            window.dispatchEvent(new Event('resize'));
+            for (const dialog of dialogs) {
+                const rect = dialog.getBoundingClientRect();
+                const fits = rect.left >= 0 && rect.top >= 0 && rect.right <= width && rect.bottom <= height;
+                check(rect.width > 0 && rect.height > 0 && fits && (!fullscreen || (rect.width === width && rect.height === height)),
+                    dialog.id + ' fits first ' + axis + ' segment');
+            }
+            simulation.remove();
+            delete window.testFold;
+            window.dispatchEvent(new Event('resize'));
+        }
+    }
     txtMin.click();
     check(dialogSetTime.open, 'readonly duration uses the existing editor');
+    checkSegments([dialogCustomTimes, dialogSetTime]);
     for (const id of ['txtH', 'txtM', 'txtS']) {
         const number = document.getElementById(id);
         check(number.classList.contains('ui-textfield__input--numeric') && css(number).borderBottomStyle === 'solid' && css(number).paddingTop === '0px',
@@ -113,6 +145,16 @@ const test = `(async () => {
     check(!dialogSetTime.open && txtMin.value === '00:01:00', 'setting a duration writes the selected input');
     txtAvg.value = '00:02:00'; txtMax.value = '00:03:00'; btnSave.click();
     check(!dialogCustomTimes.open && minimum === 60 && average === 120 && maximum === 180, 'saving custom timing retains validation and timer behavior');
+
+    function tripleClick(button, pointerType, counts) {
+        for (const detail of counts) {
+            button.dispatchEvent(new PointerEvent('click', { bubbles: true, pointerType, detail }));
+        }
+    }
+    tripleClick(btnClap, 'mouse', [1, 1, 1]);
+    check(dialogSetTime.open, 'three mouse clicks open Clapping even when browser counts reset');
+    checkSegments([dialogSetTime]);
+    dialogSetTime.querySelector('.close').click();
 
     addNewTime('Checkbox test', 'Speech', '00:01:00', '00:02:00', '00:03:00', '00:02:30', 'green', false);
     addNewTime('Second speaker', 'Speech', '00:01:00', '00:02:00', '00:03:00', '00:02:30', 'green', false);
@@ -177,32 +219,7 @@ const test = `(async () => {
     } else {
         check(Math.abs(game.bottom - footer.top) < 1, 'desktop game reaches the close bar');
     }
-    // Headless Chromium exposes a single screen. Exercise the actual segment
-    // rules with fixed first-pane dimensions for both hinge orientations.
-    const responsive = [...document.styleSheets].find(sheet => sheet.href?.includes('/responsive.'));
-    for (const axis of ['horizontal', 'vertical']) {
-        const width = axis === 'horizontal' ? Math.floor(innerWidth / 2) - 5 : innerWidth;
-        const height = axis === 'vertical' ? Math.floor(innerHeight / 2) - 5 : innerHeight;
-        const simulation = document.createElement('style');
-        simulation.textContent = [...responsive.cssRules]
-            .filter(rule => rule.conditionText?.includes(axis + '-viewport-segments'))
-            .flatMap(rule => [...rule.cssRules]).map(rule => rule.cssText).join(' ')
-            .replaceAll('env(viewport-segment-width 0 0)', width + 'px')
-            .replaceAll('env(viewport-segment-height 0 0)', height + 'px')
-            .replaceAll('env(viewport-segment-left 0 0)', '0px')
-            .replaceAll('env(viewport-segment-top 0 0)', '0px');
-        document.head.append(simulation);
-        window.testFold = axis;
-        window.dispatchEvent(new Event('resize'));
-        for (const dialog of [about, mirror]) {
-            const rect = dialog.getBoundingClientRect();
-            check(rect.left === 0 && rect.top === 0 && rect.width === width && rect.height === height,
-                dialog.id + ' fits first ' + axis + ' segment');
-        }
-        simulation.remove();
-        delete window.testFold;
-        window.dispatchEvent(new Event('resize'));
-    }
+    checkSegments([about, mirror], true);
     (page ? mirrorClose : document.getElementById('btnCloseIframe')).click();
     check(!mirror.open && about.open, 'closing the game returns to About');
     const actions = document.getElementById('divCloseAbout'), actionButton = document.getElementById('btnSponsor2Us');
@@ -257,6 +274,17 @@ const test = `(async () => {
     check(isStarted && txtSpeaker.value === name, 'resize preserves the active speech');
     pauseTimer(); check(isPaused, 'existing timer pauses');
     btnRestart.click(); check(!isStarted, 'existing timer resets');
+    for (const [button, enabled] of [
+        [btnChampion, () => isNinjaMode],
+        [btnBeep, () => isTextPreviewMode],
+        [btnInvert, () => isColorBlindnessEnabled]
+    ]) {
+        const before = enabled();
+        tripleClick(button, 'mouse', [1, 1, 1]);
+        check(enabled() !== before, button.id + ' mouse shortcut');
+        tripleClick(button, 'touch', [1, 2, 3]);
+        check(enabled() === before, button.id + ' touch shortcut');
+    }
     btnAbout.click(); document.getElementById('translators-tab').click();
     await wait(350); await frame();
     check(css(about).opacity === '1', 'dialog opening animation completes');

@@ -668,8 +668,25 @@ document.getElementById('easterEggLink').addEventListener('click', () => {
     dialogEasterEgg.showModal();
 });
 
+// Native click counts can restart when an icon changes between activations.
+let shortcutTarget, shortcutTime = 0, shortcutCount = 0;
+function isTripleClick(event) {
+    if (!event.detail || event.button !== 0) {
+        shortcutCount = 0;
+        return false;
+    }
+    if (event.currentTarget !== shortcutTarget || event.timeStamp - shortcutTime > 600) {
+        shortcutCount = 0;
+    }
+    shortcutTarget = event.currentTarget;
+    shortcutTime = event.timeStamp;
+    if (++shortcutCount < 3) return false;
+    shortcutCount = 0;
+    return true;
+}
+
 btnChampion.addEventListener('click', (event) => {
-    if (event.detail === 3) {
+    if (isTripleClick(event)) {
         isNinjaMode = !isNinjaMode;
 
         if (isNinjaMode)
@@ -696,7 +713,7 @@ btnVibrate.addEventListener('click', () => {
 });
 
 btnBeep.addEventListener('click', (event) => {
-    if (event.detail === 3) {
+    if (isTripleClick(event)) {
         isTextPreviewMode = !isTextPreviewMode;
 
         if (isTextPreviewMode)
@@ -712,7 +729,7 @@ btnBeep.addEventListener('click', (event) => {
 });
 
 btnClap.addEventListener('click', (event) => {
-    if (event.detail === 3) {
+    if (isTripleClick(event)) {
         setNewTime(null, getTimeStamp(clappingTime), 105, true);
     } else {
         isClappingEnabled = !isClappingEnabled;
@@ -757,7 +774,7 @@ btnYesChallenge.addEventListener('click', () => {
 btnYesConfirm.addEventListener('click', deleteByIDs);
 
 btnInvert.addEventListener('click', (event) => {
-    if (event.detail === 3) {
+    if (isTripleClick(event)) {
         isColorBlindnessEnabled = !isColorBlindnessEnabled;
 
         if (isColorBlindnessEnabled)

@@ -118,7 +118,8 @@
         left: calc(env(viewport-segment-left 0 0) + env(viewport-segment-width 0 0) / 2);
         max-width: calc(env(viewport-segment-width 0 0) - 24px);
     }
-    dialog.ui-dialog {
+    dialog.ui-dialog,
+    dialog.ui-dialog:is(#setTimeDialog, #customTimes) {
         right: calc(100vw - env(viewport-segment-right 0 0));
         left: env(viewport-segment-left 0 0);
         max-width: calc(env(viewport-segment-width 0 0) - 16px);
@@ -129,7 +130,8 @@
         bottom: calc(100dvh - env(viewport-segment-bottom 0 0) + 12px);
         max-height: calc(env(viewport-segment-height 0 0) - 24px);
     }
-    dialog.ui-dialog {
+    dialog.ui-dialog,
+    dialog.ui-dialog:is(#setTimeDialog, #customTimes) {
         top: env(viewport-segment-top 0 0);
         bottom: calc(100dvh - env(viewport-segment-bottom 0 0));
         max-height: calc(env(viewport-segment-height 0 0) - 16px);
