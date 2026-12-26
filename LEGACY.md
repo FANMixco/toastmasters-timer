@@ -40,6 +40,8 @@ It was not the first time our club had faced such a challenge. During a previous
 
 At the time, I was serving as Vice President Education, and once again, we were struggling to fill all the meeting roles. I began wondering whether technology could help us reduce some of that workload.
 
+![A meeting of The Leader Ship Toastmasters](memory2.jpg)
+
 The Timer role seemed like a natural starting point. Although it could not be fully automated, I realized that I could simplify it considerably. As a web developer, I asked myself a simple question:
 
 > What if I could build a website that would automatically display the appropriate timing colors on my tablet, without having to manually synchronize the stopwatch and the timing cards?
@@ -93,10 +95,10 @@ Although this legacy carries the name of The Leader Ship Toastmasters, it would 
 
 To my dear friends, whose friendships extended far beyond Toastmasters:
 
-- Jędrzej Hasiura
-- Radosław Dąbrowski
-- Adam Michalski
-- Gerardo García-Alvarado
+- [Jędrzej Hasiura](https://www.linkedin.com/in/jedrzej-hasiura/)
+- [Radosław Dąbrowski](https://www.linkedin.com/in/radoslaw-dabrowski-dtm-2a59085/)
+- [Adam Michalski](https://www.linkedin.com/in/adam-michalski-5584831/)
+- [Gerardo García-Alvarado](https://www.linkedin.com/in/gerardogarciaalvarado/)
 
 ### Lessons That Transcended Toastmasters
 
@@ -120,6 +122,7 @@ I would also like to express my gratitude to the remarkable individuals I encoun
 - Piotr Skobel
 - Roy Coughlan
 - Andy Highton
+- Anastasia Derecha
 - Karolina Wrońska-Boukhalfa
 - Katarzyna Wojdalska
 - Iwona Haak
