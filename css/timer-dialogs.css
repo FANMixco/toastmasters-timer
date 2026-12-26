@@ -4,10 +4,6 @@
     outline-offset: -2px;
 }
 
-@media (hover: none) {.btnAction:hover,
-.btnPopUp:hover,
-#pause:hover { opacity: 1; }
-}
 #timeTable { --dialog-width: calc(var(--dialog-body) * 50); }
 #timeTable > .ui-dialog__content {
     display: flex;

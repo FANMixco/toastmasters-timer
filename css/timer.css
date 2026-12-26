@@ -77,19 +77,19 @@ a[disabled] {
 
 /*background-color: #E8E8E8; border-radius: 50%; */
 
-.pause:hover {
-	opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+	.pause:hover,
+	.play:hover,
+	.btnAction:hover,
+	.btnPopUp:hover {
+		opacity: 0.8;
+	}
 }
 
-.play:hover {
-	opacity: 0.8;
-}
-
-.btnAction:hover {
-	opacity: 0.8;
-}
-
-.btnPopUp:hover {
+.pause:active,
+.play:active,
+.btnAction:active,
+.btnPopUp:active {
 	opacity: 0.8;
 }
 
