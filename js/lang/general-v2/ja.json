@@ -175,5 +175,13 @@
     "supportTimer": "コーヒーをおごるよ！",
     "range": "範囲",
     "displayCustomSpeechNames": "スピーチのカスタム名を表示",
-    "displayCustomSpeechNamesDescription": "スピーチの選択欄で、既定のスピーチの種類をカスタム名に置き換えます。"
+    "displayCustomSpeechNamesDescription": "スピーチの選択欄で、既定のスピーチの種類をカスタム名に置き換えます。",
+    "showAgendaAutomation": "進行表に自動計時の設定を表示",
+    "advanceAgenda": "制限時間になったら次のスピーチを開始",
+    "repeatAgenda": "停止するまで進行表を繰り返す",
+    "continueAgenda": "次のスピーチを開始",
+    "restartSequence": "進行表を最初から開始",
+    "agendaCycle": "サイクル",
+    "agendaNext": "次",
+    "openAgendaLibrary": "議題ライブラリを開く"
 }

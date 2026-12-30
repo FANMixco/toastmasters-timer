@@ -175,5 +175,13 @@
     "supportTimer": "Geef ons een koffie!",
     "range": "Bereik",
     "displayCustomSpeechNames": "Aangepaste toespraaknamen tonen",
-    "displayCustomSpeechNamesDescription": "Vervang het standaard toespraaktype door de aangepaste naam in de toespraakkeuzelijst."
+    "displayCustomSpeechNamesDescription": "Vervang het standaard toespraaktype door de aangepaste naam in de toespraakkeuzelijst.",
+    "showAgendaAutomation": "Automatische tijdmeting in de agenda tonen",
+    "advanceAgenda": "Volgende toespraak starten als de tijd om is",
+    "repeatAgenda": "Agenda herhalen tot je stopt",
+    "continueAgenda": "Volgende toespraak starten",
+    "restartSequence": "Agenda opnieuw starten",
+    "agendaCycle": "Ronde",
+    "agendaNext": "Hierna",
+    "openAgendaLibrary": "Agendabibliotheek openen"
 }

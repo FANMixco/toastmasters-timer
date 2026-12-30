@@ -176,5 +176,13 @@
     "editSpeaker": "Redner bearbeiten",
     "range": "Bereich",
     "displayCustomSpeechNames": "Eigene Redenamen anzeigen",
-    "displayCustomSpeechNamesDescription": "Ersetzt den vorgegebenen Redetyp in der Redeauswahl durch den eigenen Namen."
+    "displayCustomSpeechNamesDescription": "Ersetzt den vorgegebenen Redetyp in der Redeauswahl durch den eigenen Namen.",
+    "showAgendaAutomation": "Automatische Zeitsteuerung im Ablaufplan anzeigen",
+    "advanceAgenda": "Nächste Rede bei Zeitablauf starten",
+    "repeatAgenda": "Ablauf bis zum Stopp wiederholen",
+    "continueAgenda": "Nächste Rede starten",
+    "restartSequence": "Ablauf neu starten",
+    "agendaCycle": "Runde",
+    "agendaNext": "Danach",
+    "openAgendaLibrary": "Agenda-Bibliothek öffnen"
 }

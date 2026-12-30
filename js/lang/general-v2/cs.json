@@ -175,5 +175,13 @@
     "supportTimer": "Kupte nám kafičku!",
     "range": "Rozsah",
     "displayCustomSpeechNames": "Zobrazovat vlastní názvy projevů",
-    "displayCustomSpeechNamesDescription": "Nahradit výchozí typ projevu vlastním názvem ve výběru projevů."
+    "displayCustomSpeechNamesDescription": "Nahradit výchozí typ projevu vlastním názvem ve výběru projevů.",
+    "showAgendaAutomation": "Zobrazit automatické časování programu",
+    "advanceAgenda": "Spustit další řeč po vypršení času",
+    "repeatAgenda": "Opakovat program až do zastavení",
+    "continueAgenda": "Spustit další řeč",
+    "restartSequence": "Spustit program znovu",
+    "agendaCycle": "Cyklus",
+    "agendaNext": "Další",
+    "openAgendaLibrary": "Otevřít knihovnu programů"
 }

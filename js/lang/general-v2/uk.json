@@ -175,5 +175,13 @@
     "supportTimer": "Купіть нам кави!",
     "range": "Інтервал",
     "displayCustomSpeechNames": "Показувати власні назви промов",
-    "displayCustomSpeechNamesDescription": "Замінювати стандартний тип промови власною назвою у списку вибору промов."
+    "displayCustomSpeechNamesDescription": "Замінювати стандартний тип промови власною назвою у списку вибору промов.",
+    "showAgendaAutomation": "Показати автоматичний таймер у порядку денному",
+    "advanceAgenda": "Починати наступну промову після завершення часу",
+    "repeatAgenda": "Повторювати порядок денний до зупинки",
+    "continueAgenda": "Почати наступну промову",
+    "restartSequence": "Почати порядок денний заново",
+    "agendaCycle": "Цикл",
+    "agendaNext": "Далі",
+    "openAgendaLibrary": "Відкрити бібліотеку порядків денних"
 }

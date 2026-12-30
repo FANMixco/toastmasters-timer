@@ -175,5 +175,13 @@
     "supportTimer": "커피 한 잔 사주세요!",
     "range": "범위",
     "displayCustomSpeechNames": "사용자 지정 연설 이름 표시",
-    "displayCustomSpeechNamesDescription": "연설 선택기에서 기본 연설 유형을 사용자 지정 이름으로 바꿉니다."
+    "displayCustomSpeechNamesDescription": "연설 선택기에서 기본 연설 유형을 사용자 지정 이름으로 바꿉니다.",
+    "showAgendaAutomation": "안건에 자동 시간 설정 표시",
+    "advanceAgenda": "제한 시간이 되면 다음 연설 시작",
+    "repeatAgenda": "중지할 때까지 안건 반복",
+    "continueAgenda": "다음 연설 시작",
+    "restartSequence": "안건 다시 시작",
+    "agendaCycle": "주기",
+    "agendaNext": "다음",
+    "openAgendaLibrary": "안건 라이브러리 열기"
 }

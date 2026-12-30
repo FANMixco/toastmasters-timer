@@ -176,5 +176,13 @@
     "extrasTitle": "Дополнительно",
     "range": "Диапазон",
     "displayCustomSpeechNames": "Показывать пользовательские названия речей",
-    "displayCustomSpeechNamesDescription": "Заменять стандартный тип речи пользовательским названием в списке выбора речей."
+    "displayCustomSpeechNamesDescription": "Заменять стандартный тип речи пользовательским названием в списке выбора речей.",
+    "showAgendaAutomation": "Показать настройки автоматического таймера в повестке",
+    "advanceAgenda": "Начинать следующую речь по истечении времени",
+    "repeatAgenda": "Повторять повестку до остановки",
+    "continueAgenda": "Начать следующую речь",
+    "restartSequence": "Начать повестку заново",
+    "agendaCycle": "Цикл",
+    "agendaNext": "Далее",
+    "openAgendaLibrary": "Открыть библиотеку повесток"
 }

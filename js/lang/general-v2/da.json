@@ -175,5 +175,13 @@
     "supportTimer": "Køb en kop kaffe til os!",
     "range": "Interval",
     "displayCustomSpeechNames": "Vis brugerdefinerede talenavne",
-    "displayCustomSpeechNamesDescription": "Erstat standardtaletypen med det brugerdefinerede navn i talevælgeren."
+    "displayCustomSpeechNamesDescription": "Erstat standardtaletypen med det brugerdefinerede navn i talevælgeren.",
+    "showAgendaAutomation": "Vis automatisk tidtagning for dagsordenen",
+    "advanceAgenda": "Start næste tale ved tidsgrænsen",
+    "repeatAgenda": "Gentag dagsordenen indtil stop",
+    "continueAgenda": "Start næste tale",
+    "restartSequence": "Genstart dagsorden",
+    "agendaCycle": "Runde",
+    "agendaNext": "Næste",
+    "openAgendaLibrary": "Åbn dagsordensbiblioteket"
 }

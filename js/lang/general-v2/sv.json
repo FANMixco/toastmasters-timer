@@ -175,5 +175,13 @@
     "supportTimer": "Köp en kaffe till oss!",
     "range": "Intervall",
     "displayCustomSpeechNames": "Visa anpassade talnamn",
-    "displayCustomSpeechNamesDescription": "Ersätt standardtypen av tal med det anpassade namnet i talväljaren."
+    "displayCustomSpeechNamesDescription": "Ersätt standardtypen av tal med det anpassade namnet i talväljaren.",
+    "showAgendaAutomation": "Visa automatisk tidtagning i dagordningen",
+    "advanceAgenda": "Starta nästa tal när tiden är ute",
+    "repeatAgenda": "Upprepa dagordningen tills du stoppar",
+    "continueAgenda": "Starta nästa tal",
+    "restartSequence": "Starta om dagordningen",
+    "agendaCycle": "Omgång",
+    "agendaNext": "Nästa",
+    "openAgendaLibrary": "Öppna dagordningsbiblioteket"
 }

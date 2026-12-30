@@ -175,5 +175,13 @@
     "supportTimer": "¡Compranos un café!",
     "range": "Rango",
     "displayCustomSpeechNames": "Mostrar nombres de discursos personalizados",
-    "displayCustomSpeechNamesDescription": "Sustituye el tipo de discurso predeterminado por el nombre personalizado en el selector de discursos."
+    "displayCustomSpeechNamesDescription": "Sustituye el tipo de discurso predeterminado por el nombre personalizado en el selector de discursos.",
+    "showAgendaAutomation": "Mostrar controles automáticos en la agenda",
+    "advanceAgenda": "Iniciar el siguiente discurso al agotarse el tiempo",
+    "repeatAgenda": "Repetir la agenda hasta detenerla",
+    "continueAgenda": "Iniciar siguiente discurso",
+    "restartSequence": "Reiniciar agenda",
+    "agendaCycle": "Ciclo",
+    "agendaNext": "Siguiente",
+    "openAgendaLibrary": "Abrir biblioteca de agendas"
 }

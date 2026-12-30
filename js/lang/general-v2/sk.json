@@ -176,5 +176,13 @@
     "actions": "Akcie",
     "range": "Rozsah",
     "displayCustomSpeechNames": "Zobrazovať vlastné názvy prejavov",
-    "displayCustomSpeechNamesDescription": "Nahradiť predvolený typ prejavu vlastným názvom vo výbere prejavov."
+    "displayCustomSpeechNamesDescription": "Nahradiť predvolený typ prejavu vlastným názvom vo výbere prejavov.",
+    "showAgendaAutomation": "Zobraziť automatické časovanie programu",
+    "advanceAgenda": "Spustiť ďalší prejav po uplynutí času",
+    "repeatAgenda": "Opakovať program až do zastavenia",
+    "continueAgenda": "Spustiť ďalší prejav",
+    "restartSequence": "Spustiť program odznova",
+    "agendaCycle": "Cyklus",
+    "agendaNext": "Ďalej",
+    "openAgendaLibrary": "Otvoriť knižnicu programov"
 }

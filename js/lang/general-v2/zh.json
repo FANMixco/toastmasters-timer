@@ -176,5 +176,13 @@
     "editSpeaker": "编辑演讲者",
     "range": "范围",
     "displayCustomSpeechNames": "显示自定义演讲名称",
-    "displayCustomSpeechNamesDescription": "在演讲选择器中用自定义名称替换默认演讲类型。"
+    "displayCustomSpeechNamesDescription": "在演讲选择器中用自定义名称替换默认演讲类型。",
+    "showAgendaAutomation": "在议程中显示自动计时选项",
+    "advanceAgenda": "时间到时开始下一场演讲",
+    "repeatAgenda": "循环议程直到停止",
+    "continueAgenda": "开始下一场演讲",
+    "restartSequence": "重新开始议程",
+    "agendaCycle": "循环",
+    "agendaNext": "下一项",
+    "openAgendaLibrary": "打开议程库"
 }

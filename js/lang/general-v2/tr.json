@@ -176,5 +176,13 @@
     "any-topic": "Herhangi bir konu",
     "range": "Aralık",
     "displayCustomSpeechNames": "Özel konuşma adlarını göster",
-    "displayCustomSpeechNamesDescription": "Konuşma seçicisinde varsayılan konuşma türünü özel adla değiştirir."
+    "displayCustomSpeechNamesDescription": "Konuşma seçicisinde varsayılan konuşma türünü özel adla değiştirir.",
+    "showAgendaAutomation": "Gündemde otomatik zamanlama ayarlarını göster",
+    "advanceAgenda": "Süre dolunca sonraki konuşmayı başlat",
+    "repeatAgenda": "Durdurulana kadar gündemi tekrarla",
+    "continueAgenda": "Sonraki konuşmayı başlat",
+    "restartSequence": "Gündemi yeniden başlat",
+    "agendaCycle": "Tur",
+    "agendaNext": "Sıradaki",
+    "openAgendaLibrary": "Gündem kitaplığını aç"
 }

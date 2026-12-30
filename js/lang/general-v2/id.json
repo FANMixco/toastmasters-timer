@@ -176,5 +176,13 @@
     "ninja-mode": "Mode ninja",
     "range": "Rentang",
     "displayCustomSpeechNames": "Tampilkan nama pidato khusus",
-    "displayCustomSpeechNamesDescription": "Ganti jenis pidato bawaan dengan nama khusus di pemilih pidato."
+    "displayCustomSpeechNamesDescription": "Ganti jenis pidato bawaan dengan nama khusus di pemilih pidato.",
+    "showAgendaAutomation": "Tampilkan pengaturan waktu otomatis di agenda",
+    "advanceAgenda": "Mulai pidato berikutnya saat waktu habis",
+    "repeatAgenda": "Ulangi agenda hingga dihentikan",
+    "continueAgenda": "Mulai pidato berikutnya",
+    "restartSequence": "Mulai ulang agenda",
+    "agendaCycle": "Siklus",
+    "agendaNext": "Berikutnya",
+    "openAgendaLibrary": "Buka pustaka agenda"
 }

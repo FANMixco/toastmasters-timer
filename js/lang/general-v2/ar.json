@@ -175,5 +175,13 @@
     "supportTimer": "اشتر لنا قهوة",
     "range": "النطاق",
     "displayCustomSpeechNames": "عرض أسماء الخطب المخصصة",
-    "displayCustomSpeechNamesDescription": "استبدال نوع الخطاب الافتراضي بالاسم المخصص في محدد الخطب."
+    "displayCustomSpeechNamesDescription": "استبدال نوع الخطاب الافتراضي بالاسم المخصص في محدد الخطب.",
+    "showAgendaAutomation": "إظهار إعدادات التوقيت التلقائي في جدول الأعمال",
+    "advanceAgenda": "بدء الخطاب التالي عند انتهاء الوقت",
+    "repeatAgenda": "تكرار جدول الأعمال حتى الإيقاف",
+    "continueAgenda": "بدء الخطاب التالي",
+    "restartSequence": "إعادة جدول الأعمال",
+    "agendaCycle": "الدورة",
+    "agendaNext": "التالي",
+    "openAgendaLibrary": "فتح مكتبة جداول الأعمال"
 }

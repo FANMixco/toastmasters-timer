@@ -176,5 +176,13 @@
     "clapping": "Taps",
     "range": "Tartomány",
     "displayCustomSpeechNames": "Egyéni beszédnevek megjelenítése",
-    "displayCustomSpeechNamesDescription": "A beszédválasztóban az alapértelmezett beszédtípus helyett az egyéni név jelenjen meg."
+    "displayCustomSpeechNamesDescription": "A beszédválasztóban az alapértelmezett beszédtípus helyett az egyéni név jelenjen meg.",
+    "showAgendaAutomation": "Automatikus időzítés megjelenítése a napirendben",
+    "advanceAgenda": "Következő beszéd indítása az idő lejártakor",
+    "repeatAgenda": "Napirend ismétlése leállításig",
+    "continueAgenda": "Következő beszéd indítása",
+    "restartSequence": "Napirend újrakezdése",
+    "agendaCycle": "Ciklus",
+    "agendaNext": "Következő",
+    "openAgendaLibrary": "Napirendtár megnyitása"
 }

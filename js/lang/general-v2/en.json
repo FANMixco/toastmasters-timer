@@ -175,5 +175,13 @@
     "supportTimer": "Buy us a coffee!",
     "range": "Range",
     "displayCustomSpeechNames": "Display custom speech names",
-    "displayCustomSpeechNamesDescription": "Replace the default speech type with the custom name in the speech selector."
+    "displayCustomSpeechNamesDescription": "Replace the default speech type with the custom name in the speech selector.",
+    "showAgendaAutomation": "Show automatic timing controls in the pre-planned agenda",
+    "advanceAgenda": "Start the next speech at the time limit",
+    "repeatAgenda": "Repeat agenda until stopped",
+    "continueAgenda": "Start next speech",
+    "restartSequence": "Restart agenda",
+    "agendaCycle": "Cycle",
+    "agendaNext": "Next",
+    "openAgendaLibrary": "Open agenda library"
 }

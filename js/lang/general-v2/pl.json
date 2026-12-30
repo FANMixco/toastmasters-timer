@@ -175,5 +175,13 @@
     "supportTimer": "Kup nam kawę!",
     "range": "Zakres",
     "displayCustomSpeechNames": "Wyświetlaj własne nazwy przemówień",
-    "displayCustomSpeechNamesDescription": "Zastąp domyślny typ przemówienia własną nazwą na liście wyboru przemówień."
+    "displayCustomSpeechNamesDescription": "Zastąp domyślny typ przemówienia własną nazwą na liście wyboru przemówień.",
+    "showAgendaAutomation": "Pokaż automatyczny pomiar czasu w agendzie",
+    "advanceAgenda": "Rozpocznij kolejną mowę po upływie czasu",
+    "repeatAgenda": "Powtarzaj agendę do zatrzymania",
+    "continueAgenda": "Rozpocznij kolejną mowę",
+    "restartSequence": "Zacznij agendę od nowa",
+    "agendaCycle": "Cykl",
+    "agendaNext": "Następnie",
+    "openAgendaLibrary": "Otwórz bibliotekę planów spotkań"
 }

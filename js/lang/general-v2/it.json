@@ -176,5 +176,13 @@
     "help": "Guida",
     "range": "Intervallo",
     "displayCustomSpeechNames": "Mostra i nomi personalizzati dei discorsi",
-    "displayCustomSpeechNamesDescription": "Sostituisci il tipo di discorso predefinito con il nome personalizzato nel selettore dei discorsi."
+    "displayCustomSpeechNamesDescription": "Sostituisci il tipo di discorso predefinito con il nome personalizzato nel selettore dei discorsi.",
+    "showAgendaAutomation": "Mostra i controlli automatici nell’agenda",
+    "advanceAgenda": "Avvia il discorso successivo allo scadere del tempo",
+    "repeatAgenda": "Ripeti l’agenda fino allo stop",
+    "continueAgenda": "Avvia discorso successivo",
+    "restartSequence": "Riavvia agenda",
+    "agendaCycle": "Ciclo",
+    "agendaNext": "Poi",
+    "openAgendaLibrary": "Apri la raccolta delle agende"
 }

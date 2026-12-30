@@ -175,5 +175,13 @@
     "supportTimer": "Offrez-nous un café !",
     "range": "Plage",
     "displayCustomSpeechNames": "Afficher les noms personnalisés des discours",
-    "displayCustomSpeechNamesDescription": "Remplacer le type de discours par défaut par le nom personnalisé dans le sélecteur de discours."
+    "displayCustomSpeechNamesDescription": "Remplacer le type de discours par défaut par le nom personnalisé dans le sélecteur de discours.",
+    "showAgendaAutomation": "Afficher le minutage automatique de l’ordre du jour",
+    "advanceAgenda": "Lancer le discours suivant à la fin du temps imparti",
+    "repeatAgenda": "Répéter l’ordre du jour jusqu’à l’arrêt",
+    "continueAgenda": "Lancer le discours suivant",
+    "restartSequence": "Recommencer l’ordre du jour",
+    "agendaCycle": "Cycle",
+    "agendaNext": "Ensuite",
+    "openAgendaLibrary": "Ouvrir la bibliothèque des ordres du jour"
 }

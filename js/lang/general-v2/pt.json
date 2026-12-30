@@ -176,5 +176,13 @@
     "translators": "Tradutores",
     "range": "Intervalo",
     "displayCustomSpeechNames": "Mostrar nomes personalizados dos discursos",
-    "displayCustomSpeechNamesDescription": "Substitua o tipo de discurso padrão pelo nome personalizado no seletor de discursos."
+    "displayCustomSpeechNamesDescription": "Substitua o tipo de discurso padrão pelo nome personalizado no seletor de discursos.",
+    "showAgendaAutomation": "Mostrar controlos automáticos na agenda",
+    "advanceAgenda": "Iniciar o próximo discurso quando o tempo acabar",
+    "repeatAgenda": "Repetir a agenda até parar",
+    "continueAgenda": "Iniciar próximo discurso",
+    "restartSequence": "Reiniciar agenda",
+    "agendaCycle": "Ciclo",
+    "agendaNext": "A seguir",
+    "openAgendaLibrary": "Abrir biblioteca de agendas"
 }
